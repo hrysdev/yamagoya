@@ -1,50 +1,73 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# 山小屋マップ Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. 段階的に開発する
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+- 開発は Data → App → MCP の順で進める。MVP は Data（データセットを JSON で出力すること）とする。
+- 各段階は、その段階に入るときに Spec Kit で設計し、設計書の PR がマージされてから実装する。先の段階の設計を前倒ししない。
+- Data の出力（JSON の契約）は App と MCP の共通の入力になる。契約を設計するときは、App と MCP がどう使うかを想定として書く。ただし、App と MCP の設計はしない。
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+理由: 後の段階の設計は、前の段階の成果を見てから決めるほうが手戻りが少ない。
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. 生データだけを扱う
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+- Data の段階では、サイトなどから取れる値を、書かれたまま構造化する。書かれていないことを推論で補わない。
+- 推論や集計で得られるもの（情報が古いかどうかの判定、当年の営業の有無の推定など）は、Data の出力に含めない。使う側（App・MCP）の段階で扱う。
+- 取れない値は、一般的な欠損値（JSON の `null`）とする。出典に「なし」と明示されている値は、欠損値と区別して「なし」として持つ。
+- 施設の識別子や種別のように自分たちで付ける値は、管理項目として出典から取る値と区別する。
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+理由: Data が推論を含むと、値が正しいかを出典と照らして検証できなくなる。
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. 出典を必ず持つ
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- 出典から取った値には、値ごとに出典 URL と取得日時を付ける。出典に適用年や適用期間が書かれていれば、それも持つ。
+- LLM や検索サービスの回答の文章を、値の出典にしない。出典は、値が書かれている元のページとする。
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+理由: 山の情報は誤りが安全に関わる。利用者が元の情報を確かめられることを最優先にする。
+
+### IV. 地域を固定しない
+
+- MVP の対象は関東の1都6県だが、正式版では日本全国に広げる。特定の地域を前提にした作りにしない。
+- 施設がどの都道府県にあるかは、施設の住所で判定する。
+
+理由: 対象を全国に広げるときに、作り直しを避ける。
+
+### V. 取得先の規約を守る
+
+- 公式サイトは、利用規約と robots.txt を確認したページだけを取得する。確認日と取得範囲を記録する。
+- OpenStreetMap のデータは ODbL に従い、帰属を記録する。
+- LLM や検索サービスは、その利用条件の範囲で使う。
+- 実データ（OSM や公式サイトから取得したデータ）と秘密情報は、リポジトリにコミットしない。
+
+理由: 取得先の規約に反すると、データセットそのものが使えなくなる。
+
+### VI. 検証できる形で作る
+
+- 受け入れ条件は、自動テストで確かめられる形で書き、テストで確かめる。
+- 外部サイトや LLM からの抽出は、期待値が分かっているテスト用の固定データで検証する。テストは外部のサービスに接続せずに通る。
+- 収録率のようにデータの質を表す指標は、データセットとは別の評価結果として、何度でも測り直せるようにする。
+
+理由: 外部のデータと LLM は結果が揺らぐので、固定データで再現できないと品質を保てない。
+
+## 技術とツール
+
+- モノレポとし、Data は Python（uv）、Web は TypeScript（pnpm）で作る。
+- ツールはグローバルにインストールしない。ランタイム（Python、Node.js、uv、pnpm）のバージョンは mise で固定する。
+- lint・format・test のツールは、uv や pnpm の dev 依存としてプロジェクト内に固定する。たまにしか使わない CLI は、インストールせずに都度実行する。
+
+## 開発の流れ
+
+- 機能は Spec Kit の手順（specify → clarify → plan → tasks → analyze → implement）で進める。
+- 設計書にない振る舞いは実装しない。設計の抜けや矛盾を見つけたら、実装を進めずに spec の未決事項に書き、人間に確認する。
+- spec と plan は、書いたモデルとは別のモデルがレビューする。設計書の PR は、人間の承認を得てからマージする。
+- Issue・PR・コミットの書き方とレビューの手順は、AGENTS.md に従う。
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- この constitution は、ほかの開発の慣習より優先する。plan を作るときは、各原則に反していないかを確かめる。
+- 原則に反する設計が必要なときは、plan にその理由と、より単純な案を採らなかった理由を書く。
+- constitution の変更は、設計書と同じく別のモデルのレビューと人間の承認を得て、単独の PR でマージする。
+- 版はセマンティックバージョニングに従う。原則の削除や意味の変更は MAJOR、原則や節の追加は MINOR、言い回しの修正は PATCH とする。
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-05 | **Last Amended**: 2026-12-05

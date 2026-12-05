@@ -2,7 +2,7 @@
 
 ## 設計書駆動の開発
 
-要件と設計は `specs/` に置き、実装の唯一の根拠にする。プロダクト全体の要件は `specs/000-product/` に、機能ごとの spec・plan・tasks は `specs/<番号>-<機能名>/` に置く。開発原則は `.specify/memory/constitution.md` に従う。
+要件と設計は `specs/` に置き、実装の唯一の根拠にする。機能ごとの spec・plan・tasks は `specs/<番号>-<機能名>/` に置く。開発原則は `.specify/memory/constitution.md` に従う。
 
 機能は GitHub Spec Kit の次の手順で進める。
 
