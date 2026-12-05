@@ -31,6 +31,6 @@
 
 ## Notes
 
-- 取得元（OpenStreetMap、Gemini の Grounding、無料の LLM）は利用者が決めた前提なので、Assumptions に置き、機能要件には書いていない。
+- 取得元（OpenStreetMap、Gemini の Grounding、無料の LLM）は利用者が決めた制約なので、そう明記して Assumptions に置き、機能要件には書いていない。
 - 出力形式の JSON と JSON Schema、robots.txt は、利用者が決めた要件として機能要件に残している。
-- [NEEDS CLARIFICATION] が3件残っている（住所の粒度、収録率の比較対象、再取得に失敗したときの前回の値）。ユーザーストーリーの優先順位（P2 を収録率にした点）も確認待ち。回答を反映してから `/speckit-clarify` または `/speckit-plan` に進む。
+- [NEEDS CLARIFICATION] が4件残っている（対象に含める施設の境界、住所の粒度、収録率の比較対象、再取得に失敗したときの前回の値）。ユーザーストーリーの優先順位（P2 を収録率にした点）も確認待ち。回答を反映してから `/speckit-clarify` または `/speckit-plan` に進む。
