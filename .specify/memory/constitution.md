@@ -1,50 +1,52 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# 山小屋マップ Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. 必要になるまで作らない
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+- 設計書と実装の対象は、その spec の受け入れ条件を満たすために必要な作業に限る。複数の実装 PR に共通する基盤も、その受け入れ条件に必要なら含めてよい。
+- 実装の予定がない機能の要件・設計・拡張の仕組みを、先回りして書かない・作らない。
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+理由: 予定のない機能を見込んだ設計は、前提が変わったときにまとめて無駄になる。
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. 取得したデータの意味を変えない
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+- 外部から取得した値は、出典に書かれた意味を保って持つ。書かれていないことを推論で補わない。
+- どの値も、出典と取得した時点を追跡できるようにする。
+- 値が取れなかった場合と、出典が「なし」と明示している場合を区別できるようにする。
+- 値の表し方（型、欠損の表現、単位や表記の変換規則）は、機能ごとのデータの契約で決める。
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+理由: 値が正しいかを、出典と照らしていつでも確かめられるようにする。
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. 取得先の規約を守る
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- 外部のサイト・データ・サービスは、その利用規約・ライセンス・robots.txt の範囲で使う。
+- 取得先ごとに、適用される条件と確認した結果を記録し、plan から参照できるようにする。
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+理由: 規約に反して集めたデータは、使えなくなる。
+
+### IV. 再現できる形で検証する
+
+- 外部のサイト・API・LLM などの外部依存を含む処理の自動テストは、固定の入力と期待値を使い、外部に接続せずに通るようにする。
+
+理由: 外部依存の結果は揺らぐので、固定の入力で再現できないと品質を保てない。
+
+## Additional Constraints
+
+- 使う言語・ライブラリ・ツールは、機能ごとの plan で決める。
+- ツールの導入とバージョンの固定、実データと秘密情報の扱いは、AGENTS.md に従う。
+
+## Development Workflow
+
+- Spec Kit の各コマンドの仕様と成果物の形式は、採用しているバージョンの公式の定義に従う。
+- このリポジトリでのコマンドの実行順序、設計書と実装の関係（設計書のマージの順序、実装中に見つけた設計の変更の扱い）、レビューと承認、Issue・PR・コミットの書き方は、AGENTS.md に従う。
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- この constitution は、ほかの開発の慣習より優先する。
+- plan では、Spec Kit の標準どおり、テンプレートの Constitution Check で原則ごとの適合を確かめ、原則に反する設計が必要なときは Complexity Tracking に理由を書く。
+- constitution の変更は単独の PR で行い、レビューと承認は AGENTS.md の設計書の PR と同じ扱いとする。
+- 版はセマンティックバージョニングに従う。原則の削除や意味の変更は MAJOR、原則や節の追加と、既存の規定と両立する実質的な拡張は MINOR、言い回しの修正は PATCH とする。
+- Ratified は、この constitution を最初にマージした日とする。
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-06
