@@ -25,6 +25,8 @@ Claude Code では `/speckit-<名前>`、Codex では `$speckit-<名前>` で呼
 
 依存の更新は Dependabot で行う。依存のマニフェスト（`pyproject.toml`、`package.json`）や GitHub Actions のワークフローを初めて追加する PR で、同じ PR で `.github/dependabot.yml` にそのエコシステムを追加する。
 
+ルートの `CLAUDE.md` は `@AGENTS.md` だけを書き、このファイルを読み込む。Claude Code は既定の設定では、`CLAUDE.md` や `CLAUDE.local.md` があると `AGENTS.md` を直接読まないので、個人用の `CLAUDE.local.md` を置いても規約が読まれるようにするためである。エージェント向けの規約はこのファイルにだけ書き、`CLAUDE.md` には書かない。
+
 ディレクトリ構成や開発に使うコマンドを変えた PR では、同じ PR でこの AGENTS.md も更新する。
 
 ## Issue・PR・コミットの書き方
