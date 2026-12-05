@@ -1,6 +1,7 @@
 name: 機能の実装
 description: spec のある機能を実装する
 title: "feat(<scope>): "
+labels: ["feat"]
 body:
   - type: markdown
     attributes:
