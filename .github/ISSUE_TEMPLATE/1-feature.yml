@@ -1,0 +1,37 @@
+name: 機能
+description: spec のある機能を実装する
+title: "feat(<scope>): "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        タイトルは `feat(<scope>): <要約>`。scope は `data` または `web`。
+        spec がまだない機能は、先に「設計変更」の Issue を立ててください。
+  - type: input
+    id: spec
+    attributes:
+      label: spec
+      description: 対応する設計書のパス
+      placeholder: specs/001-hut-dataset/spec.md
+    validations:
+      required: true
+  - type: input
+    id: criteria
+    attributes:
+      label: ユーザーストーリー・受け入れ条件
+      description: 000 または spec の ID
+      placeholder: US-01 / AC-01
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: この Issue の範囲
+      description: spec のうち、この Issue で実装する部分（tasks.md のタスク番号など）
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 補足
+      description: 依存する Issue・PR、懸念点など

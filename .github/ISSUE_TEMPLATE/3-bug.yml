@@ -1,0 +1,36 @@
+name: 不具合
+description: 設計書どおりに動かない
+title: "fix(<scope>): "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        タイトルは `fix(<scope>): <要約>`。scope は `data` または `web`。
+        設計書そのものが誤っている場合は「設計変更」の Issue を使ってください。
+  - type: textarea
+    id: actual
+    attributes:
+      label: 起きていること
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待する動作
+      description: "根拠になる spec と受け入れ条件の ID（例: specs/004-hut-detail/spec.md AC-02b）"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現手順
+      placeholder: |
+        1.
+        2.
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: 環境
+      description: コミット、ブラウザ、データセットのバージョンなど
