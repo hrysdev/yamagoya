@@ -27,6 +27,8 @@ Claude Code では `/speckit-<名前>`、Codex では `$speckit-<名前>` で呼
 
 ルートの `CLAUDE.md` は `@AGENTS.md` だけを書き、このファイルを読み込む。Claude Code は既定の設定では、`CLAUDE.md` や `CLAUDE.local.md` があると `AGENTS.md` を直接読まないので、個人用の `CLAUDE.local.md` を置いても規約が読まれるようにするためである。エージェント向けの規約はこのファイルにだけ書き、`CLAUDE.md` には書かない。
 
+`README.md` は [Standard Readme](https://github.com/RichardLitt/standard-readme/blob/main/spec.md) の仕様に従う。仕様の節だけを使い、独自の節は作らない。本文は日本語で書く。見出しは、仕様の例外として、翻訳せずに仕様の英語の名前のままにする。冒頭の短い説明は、GitHub のリポジトリの Description と同じにする。
+
 ディレクトリ構成や開発に使うコマンドを変えた PR では、同じ PR でこの AGENTS.md も更新する。
 
 ## Issue・PR・コミットの書き方
