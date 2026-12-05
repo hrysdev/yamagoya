@@ -1,6 +1,7 @@
 name: その他のタスク
 description: 設定・依存・CI・リファクタリングなど、機能以外の作業
 title: "chore(repo): "
+labels: ["task"]
 body:
   - type: markdown
     attributes:
