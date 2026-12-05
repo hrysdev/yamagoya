@@ -23,6 +23,8 @@ Claude Code では `/speckit-<名前>`、Codex では `$speckit-<名前>` で呼
 
 ツールはグローバルにインストールしない。`uv tool install`、`npm install -g`、`pip install` は使わない。ランタイム（Python、Node.js、uv、pnpm）のバージョンは mise で固定する。lint・format・test のツールは、uv や pnpm の dev 依存としてプロジェクト内に固定する。たまにしか使わない CLI は、インストールせずに都度実行する。Spec Kit の CLI は `uvx --from git+https://github.com/github/spec-kit.git@v1.4.7 specify <command>` で実行する。
 
+依存の更新は Dependabot で行う。依存のマニフェスト（`pyproject.toml`、`package.json`）や GitHub Actions のワークフローを初めて追加する PR で、同じ PR で `.github/dependabot.yml` にそのエコシステムを追加する。
+
 ディレクトリ構成や開発に使うコマンドを変えた PR では、同じ PR でこの AGENTS.md も更新する。
 
 ## Issue・PR・コミットの書き方
