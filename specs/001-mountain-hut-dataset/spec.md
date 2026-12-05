@@ -1,6 +1,6 @@
 # Feature Specification: 関東の山の施設データセット
 
-**Feature Branch**: `spec/001-hut-dataset`
+**Feature Branch**: `spec/001-mountain-hut-dataset`
 
 **Created**: 2026-12-05
 
