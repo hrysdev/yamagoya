@@ -21,10 +21,15 @@ mise.local.toml
 .mise.local.toml
 
 # ==== AI エージェントのローカル設定 ====
-# スキル（.claude/skills, .agents/skills）は共有するのでコミットする
+# スキル（.claude/skills, .agents/skills）と、Codex のプロジェクト設定
+# （.codex/config.toml・hooks・rules）は共有するのでコミットする。
 .claude/settings.local.json
 .claude/*.local.*
-.codex/
+# CLAUDE.local.md は CLAUDE.md に追加で読まれる個人用の指示。
+CLAUDE.local.md
+# AGENTS.override.md は Codex が同じディレクトリの AGENTS.md の代わりに読む。
+# 置くと共有の規約が読まれなくなるので、個人の一時的な上書きにだけ使う。
+AGENTS.override.md
 # Spec Kit のマシン固有の状態は .specify/.gitignore で除外済み
 
 # ==== Python（uv） ====
