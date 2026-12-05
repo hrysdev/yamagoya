@@ -1,0 +1,26 @@
+name: その他のタスク
+description: 設定・依存・CI・リファクタリングなど、機能以外の作業
+title: "chore(repo): "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        タイトルは `<type>(<scope>): <要約>`。type は `chore` / `refactor` / `test` / `ci` / `docs` から選ぶ。
+  - type: textarea
+    id: what
+    attributes:
+      label: やること
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 理由
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: 完了条件
+    validations:
+      required: true
