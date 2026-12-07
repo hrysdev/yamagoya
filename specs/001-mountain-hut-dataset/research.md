@@ -110,7 +110,7 @@
 | データの型と JSON Schema | pydantic v2 | モデルから JSON Schema を作れ、LLM の strict スキーマにも使える。 |
 | 出力の検証 | jsonschema | 公開する JSON Schema で出力を確かめる（spec FR-020）。 |
 | HTTP | httpx | タイムアウトと転送の制御（転送先を追わない、FR-008）がしやすい。テストで差し替えやすい。 |
-| 本文の取り出し | trafilatura | HTML から本文だけを取り出し、LLM への入力を減らす。 |
+| 本文の取り出し | trafilatura | HTML から本文だけを取り出し、LLM への入力を減らす。予約先のリンクを取り出せるよう、リンクの URL は残す。 |
 | robots.txt | 標準ライブラリ urllib.robotparser | 追加の依存が要らない。 |
 | 人の記録の読み書き | PyYAML | 人が手で編集する記録を、読みやすい形で持てる。 |
 | 市区町村の一覧の読み込み | openpyxl | 総務省の一覧が Excel で提供されている（11.）。 |
