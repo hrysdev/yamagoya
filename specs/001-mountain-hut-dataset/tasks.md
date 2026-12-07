@@ -58,7 +58,7 @@ description: "Task list for 関東の山小屋データセット"
 - [ ] T012 [P] 取得範囲の判定（data-model.md 共通の型.取得範囲）を `data/src/yamagoya_data/sources/scope.py` に作る
 - [ ] T013 作業データの保存先（`YAMAGOYA_WORKDIR`、既定 `~/.local/share/yamagoya-map/`）と、YAML・JSON・JSON Lines の読み書きを `data/src/yamagoya_data/workdir.py` に作る（research.md の7.）
 - [ ] T014 人が書く記録の型を `data/src/yamagoya_data/models/records.py` に作る。必須の項目と値の範囲は次の data-model.md の項目に従う: 人が追加する候補.候補 ID・見つけた場所の URL・見つかったときの名前・根拠・日時、候補の採否.採否・根拠・日時・施設 ID、同一性の判定.候補 ID の組・判定・根拠・日時、公式ページの対応.URL・公式性の根拠・施設・規約の確認・公式サイトとして出す、座標の記録.OSM の候補の選択・地理院地図の座標、競合の選択.施設 ID・項目・組の値・選んだ値・根拠・日時、種別の分類と付与.分類・付与、比較対象.版・取得日・対象範囲・出典・施設・重複の判定・対応、LLM の選定の正解.取得 ID・施設 ID・項目・値
-- [ ] T015 機械が書く記録の型を `data/src/yamagoya_data/models/machine.py` に作る。項目は次の data-model.md の項目に従う: OSM の取り込み（完了した日時と問い合わせ）、候補.候補 ID・見つけた方法・OSM の分類で見つかったか・見つけた場所の URL・見つかったときの名前・見つかったときの座標・取得日時、取得の記録.取得 ID・URL・日時・結果・理由・原文、抽出の記録.値 ID・施設 ID・項目・値・引用・適用年・適用期間・料金のプラン・単位・設備名、市区町村の一覧（市区町村名と都道府県名の組、取得日時、出典 URL）
+- [ ] T015 機械が書く記録の型を `data/src/yamagoya_data/models/machine.py` に作る。項目は次の data-model.md の項目に従う: OSM の取り込み（完了した日時と問い合わせ）、候補.候補 ID・見つけた方法・OSM の分類で見つかったか・見つけた場所の URL・見つかったときの名前・見つかったときの座標・取得日時・検索語・検索の日時、取得の記録.取得 ID・URL・日時・結果・理由・原文、抽出の記録.値 ID・施設 ID・項目・値・引用・適用年・適用期間・料金のプラン・単位・設備名、市区町村の一覧（市区町村名と都道府県名の組、取得日時、出典 URL）
 - [ ] T016 記録をまたぐ検証（data-model.md 候補の採否.採否 の `採用` の条件、同一性の判定.判定 の `別の施設` との矛盾）と、サブコマンドが使う記録だけを確かめる読み込み、機械が記録した候補と data-model.md 人が追加する候補 を合わせた候補の一覧を `data/src/yamagoya_data/records.py` に作る（FR-002〜FR-004、FR-022）
 - [ ] T017 データセットの出力の型を contracts/dataset.md のとおりに `data/src/yamagoya_data/models/dataset.py` に作る
 - [ ] T018 [P] 評価結果の出力の型を contracts/evaluation.md のとおりに `data/src/yamagoya_data/models/evaluation.py` に作る
