@@ -135,7 +135,7 @@ description: "Task list for 関東の山小屋データセット"
 **Purpose**: research.md の4.のとおり、3つの提供元から1つを選ぶ。US3 の抽出の結果を比べる必要があるので、US3 の前に行う。
 
 - [ ] T048 正解と抽出の記録を比べる `compare-extract` を `data/src/yamagoya_data/pipeline/compare.py` と `data/src/yamagoya_data/cli.py` に作り、単体テストを `data/tests/unit/test_compare.py` に書く（contracts/cli.md の「LLM の選定の間だけのサブコマンド」）
-- [ ] T049 3つの提供元の規約を、実データを送る前に確かめて research.md の10.に追記する。人が日本語の公式ページ20〜30件の正解を作業データの保存先に用意し、3つの提供元で `extract` と `compare-extract` を実行して、1つを選ぶ。項目ごとの正解率に加えて、strict モードが守られるかと、引用が施設・項目・適用年を正しく指すかも比べる。選んだ理由を research.md の4.に追記する（quickstart.md の2.の1.と3.、research.md の4.）
+- [ ] T049 3つの提供元の規約を、実データを送る前に確かめて research.md の10.に追記する。規約が research.md の10.の条件を満たすと確かめられない提供元には実データを送らず、比較から外す。人が日本語の公式ページ20〜30件の正解を作業データの保存先に用意し、残った提供元で `extract` と `compare-extract` を実行して、1つを選ぶ。項目ごとの正解率に加えて、strict モードが守られるかと、引用が施設・項目・適用年を正しく指すかも比べる。選んだ理由を research.md の4.に追記する（quickstart.md の2.の1.と3.、research.md の4.）
 - [ ] T050 選ばなかった提供元の窓口と `compare-extract`、`extract` と `build` の `--provider` を削除し、contracts/cli.md と quickstart.md を選定のあとの契約に合わせる。`--provider` を使っている US1 のテストも合わせて直し、通ることを確かめる（plan.md の Constitution Check の I.）
 
 ---
