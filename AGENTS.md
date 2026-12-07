@@ -13,7 +13,7 @@
 3. `speckit-plan` で plan を作る。
 4. `speckit-tasks` で tasks を作る。
 5. `speckit-analyze` で spec・plan・tasks の整合を確かめる。
-6. `speckit-implement` で、tasks のユーザー機能を1つずつ実装する。呼び出すときに対象のユーザー機能を引数で指定し、その範囲だけを実装して完了を確かめる。
+6. `speckit-implement` で、tasks のユーザー機能を1つずつ実装する。呼び出すときに対象のユーザー機能を引数で指定し、その範囲だけを実装して完了を確かめる。tasks の Setup・Foundational にある共通の基盤は、ユーザー機能より先に、それだけで実装する。
 
 Claude Code では `/speckit-<名前>`、Codex では `$speckit-<名前>` で呼び出す。
 
