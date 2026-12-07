@@ -13,17 +13,19 @@
 3. `speckit-plan` で plan を作る。
 4. `speckit-tasks` で tasks を作る。
 5. `speckit-analyze` で spec・plan・tasks の整合を確かめる。
-6. `speckit-implement` で実装する。
+6. `speckit-implement` で、tasks のユーザー機能を1つずつ実装する。呼び出すときに対象のユーザー機能を引数で指定し、その範囲だけを実装して完了を確かめる。
 
 Claude Code では `/speckit-<名前>`、Codex では `$speckit-<名前>` で呼び出す。
 
-手順1〜5で作る設計書は、実装とは別の PR にまとめる。設計書の PR がマージされてから、手順6の実装に入る。実装の PR は、tasks に書かれたユーザー機能ごとに分ける。
+手順1〜5で作る設計書は、実装とは別の PR にまとめる。設計書の PR は、人間が内容を確かめてマージする。設計書の PR がマージされてから、手順6の実装に入る。実装の PR は、tasks に書かれたユーザー機能ごとに分ける。
 
 設計書にない振る舞いは実装しない。実装中に設計の抜けや矛盾を見つけたら、実装を進めずに該当する spec の未決事項に書き、人間に確認する。人間が設計の変更を承認した場合に限り、実装と同じ PR で spec・plan・tasks も更新してよい。
 
+テストは、このリポジトリで書いたロジックだけを対象にする。ライブラリやパッケージの振る舞いは、それぞれでテストされているので、改めてテストしない。
+
 ## ツール管理
 
-ツールはグローバルにインストールしない。`uv tool install`、`npm install -g`、`pip install` は使わない。ランタイム（Python、Node.js、uv、pnpm）のバージョンは mise で固定する。lint・format・test のツールは、uv や pnpm の dev 依存としてプロジェクト内に固定する。たまにしか使わない CLI は、インストールせずに都度実行する。Spec Kit の CLI は `uvx --from git+https://github.com/github/spec-kit.git@v1.4.8 specify <command>` で実行する。
+ツールはグローバルにインストールしない。`uv tool install`、`npm install -g`、`pip install` は使わない。ランタイム（Python、Node.js、uv、pnpm）のバージョンは mise で固定する。lint・format・test のツールは、uv や pnpm の dev 依存としてプロジェクト内に固定する。たまにしか使わない CLI は、インストールせずに都度実行する。Spec Kit の CLI は `uvx --from specify-cli==1.4.8 specify <command>` で実行する。
 
 依存の更新は Dependabot で行う。依存のマニフェスト（`pyproject.toml`、`package.json`）や GitHub Actions のワークフローを初めて追加する PR で、同じ PR で `.github/dependabot.yml` にそのエコシステムを追加する。
 
@@ -76,13 +78,13 @@ Issue は `.github/ISSUE_TEMPLATE/` にあるフォームの項目に沿って�
 
 ### PR
 
-Issue との紐づけは、base がデフォルトブランチ（`main`）の PR では `Closes #<Issue 番号>` と書く。GitHub はデフォルトブランチ以外を base にした PR では `Closes` を処理しないので、ほかの PR のブランチを base にした PR では `Refs #<Issue 番号>` と書き、base をデフォルトブランチに付け替えたときに `Closes` に書き換える。
+Issue との紐づけは、PR の本文に `Closes #<Issue 番号>` と書く。
 
 後から参照する判断は、PR の本文に頼らず、spec の未決事項か Issue に残す。
 
 実装の PR は、1つのユーザー機能だけを扱う。ユーザー機能とは、利用者から見て意味のある振る舞いのまとまりで、Spec Kit の tasks ではユーザーストーリーごとのまとまりに当たる。ただし、tasks で複数のユーザー機能に共通する基盤として定義された作業（データの契約や検証など）は、それだけで1つの PR にしてよい。設計書や設定など実装以外の PR は、1つの目的だけを扱う。
 
-PR の大きさは、追加と削除の合計で400行以内を目安にする。ロックファイル、ツールが生成したファイル、テスト用の固定データは、この行数に含めない。400行を超える場合は、ユーザー機能をさらに小さな振る舞いに分けられないかを検討し、分けられない場合は理由を本文に書く。前の PR の変更に依存する場合は、その PR のブランチを base にして積み上げる。
+PR の大きさは、追加と削除の合計で400行以内を目安にする。ロックファイル、ツールが生成したファイル、テスト用の固定データは、この行数に含めない。400行を超える場合は、ユーザー機能をさらに小さな振る舞いに分けられないかを検討し、分けられない場合は理由を本文に書く。PR は `main` を base にし、前の PR の変更に依存するときは、その PR がマージされてから作る。
 
 ### コミット
 
@@ -110,6 +112,6 @@ Issue を閉じるのは PR の役目なので、コミットでは `Refs` で�
 
 コミットは、利用者から見て意味のある小さな変更ごとに分ける。実装の PR では、各コミットがユーザー機能を一歩ずつ組み立てる単位になるようにする。整形だけの変更と、振る舞いを変える変更は別のコミットに分ける。
 
-レビューの指摘を直すときは、直す対象のコミットに対して `git commit --fixup=<コミット>` で修正コミットを作り、マージの前に `GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash <base>` で元のコミットにまとめる。このための force push は、自分の PR のブランチに限り `--force-with-lease` で行ってよい。それ以外の force push は、先に人間に確認する。
+force push は、自分の PR のブランチを rebase したときに限り `--force-with-lease` で行ってよい。それ以外の force push は、先に人間に確認する。
 
 秘密情報と実データ（OSM や公式サイトから取得したデータ）はコミットしない。`--no-verify` でフックを回避しない。
