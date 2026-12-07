@@ -104,7 +104,7 @@ description: "Task list for 関東の山小屋データセット"
 - [ ] T040 [US1] 座標の決め方（data-model.md「施設の値の決め方」2.、座標の記録）を `data/src/yamagoya_data/pipeline/coordinates.py` に作る
 - [ ] T041 [US1] 住所の確認と都県の決め方（data-model.md「施設の値の決め方」3.・6.）を `data/src/yamagoya_data/pipeline/address.py` に作る
 - [ ] T042 [US1] 時期を持たない項目の競合の組と、出す値の決め方（data-model.md「施設の値の決め方」4.・5.、競合の選択）を `data/src/yamagoya_data/pipeline/conflicts.py` に作る
-- [ ] T043 [US1] 作業版と完成版の組み立て（表示名・座標・住所・都県・公式サイトのリンク、問題の一覧、完成版の中止）と `build` サブコマンドを `data/src/yamagoya_data/pipeline/build.py` と `data/src/yamagoya_data/cli.py` に作る（contracts/dataset.md、FR-018、FR-019）。種別は data-model.md 種別の分類と付与 から決め、付与のない施設を `未分類` とする。US1-16 で完成版を生成できるようにするため、ここで入れる
+- [ ] T043 [US1] 作業版と完成版の組み立て（表示名・座標・住所・都県・公式サイトのリンク、問題の一覧、完成版の中止）と `build` サブコマンドを `data/src/yamagoya_data/pipeline/build.py` と `data/src/yamagoya_data/cli.py` に作る（contracts/dataset.md、FR-018、FR-019）。種別は実行のたびに data-model.md 種別の分類と付与 を読んで決め、付与のない施設を `未分類` とする。US1-16 で完成版を生成できるようにするため、ここで入れる
 
 **Checkpoint**: User Story 1 が単独で動き、テストで確かめられる
 
@@ -135,8 +135,8 @@ description: "Task list for 関東の山小屋データセット"
 **Purpose**: research.md の4.のとおり、3つの提供元から1つを選ぶ。US3 の抽出の結果を比べる必要があるので、US3 の前に行う。
 
 - [ ] T048 正解と抽出の記録を比べる `compare-extract` を `data/src/yamagoya_data/pipeline/compare.py` と `data/src/yamagoya_data/cli.py` に作り、単体テストを `data/tests/unit/test_compare.py` に書く（contracts/cli.md の「LLM の選定の間だけのサブコマンド」）
-- [ ] T049 人が日本語の公式ページ20〜30件の正解を作業データの保存先に用意し、3つの提供元で `extract` と `compare-extract` を実行して、1つを選ぶ。選んだ提供元の規約を確かめて research.md の10.に追記し、選んだ理由を research.md の4.に追記する（quickstart.md の3.）
-- [ ] T050 選ばなかった提供元の窓口と `compare-extract`、`extract` と `build` の `--provider` を削除し、contracts/cli.md と quickstart.md を選定のあとの契約に合わせる（plan.md の Constitution Check の I.）
+- [ ] T049 3つの提供元の規約を、実データを送る前に確かめて research.md の10.に追記する。人が日本語の公式ページ20〜30件の正解を作業データの保存先に用意し、3つの提供元で `extract` と `compare-extract` を実行して、1つを選ぶ。項目ごとの正解率に加えて、strict モードが守られるかと、引用が施設・項目・適用年を正しく指すかも比べる。選んだ理由を research.md の4.に追記する（quickstart.md の2.の1.と3.、research.md の4.）
+- [ ] T050 選ばなかった提供元の窓口と `compare-extract`、`extract` と `build` の `--provider` を削除し、contracts/cli.md と quickstart.md を選定のあとの契約に合わせる。`--provider` を使っている US1 のテストも合わせて直し、通ることを確かめる（plan.md の Constitution Check の I.）
 
 ---
 
@@ -172,11 +172,11 @@ description: "Task list for 関東の山小屋データセット"
 ### Tests for User Story 4
 
 - [ ] T058 [P] [US4] 固定の分類と付与を `data/tests/fixtures/us4/` に作る
-- [ ] T059 [US4] spec US4 の受け入れシナリオ1〜6を確かめる統合テストを `data/tests/integration/test_us4.py` に書く
+- [ ] T059 [US4] spec US4 の受け入れシナリオ1〜6を確かめる統合テストを `data/tests/integration/test_us4.py` に書く。分類の追加・統合・名前の変更が、`fetch` と `extract` を実行し直さずに次の `build` に反映されることも確かめる（FR-017）
 
 ### Implementation for User Story 4
 
-- [ ] T060 [US4] `build` が、取得・抽出の記録を読み直さずに分類と付与を毎回読んで `category` を決め、分類の追加と統合（data-model.md 種別の分類と付与）がそのまま出力に反映されるようにする。分類の名前の変更が `category.name` に反映されることも含める。`data/src/yamagoya_data/pipeline/build.py`（FR-017）
+実装の作業はない。T043 の `build` が、実行のたびに分類と付与を読んで種別を決めるので、分類の変更は集め直さずに出力に反映される。
 
 **Checkpoint**: すべてのユーザーストーリーが単独で動く
 
@@ -186,8 +186,8 @@ description: "Task list for 関東の山小屋データセット"
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T061 quickstart.md の1.のコマンドがすべて通ることを確かめる
-- [ ] T062 quickstart.md の2.を実データで通し、SC-001〜SC-005 を確かめる。実データはコミットしない
+- [ ] T060 quickstart.md の1.のコマンドがすべて通ることを確かめる
+- [ ] T061 quickstart.md の2.を実データで通し、SC-001〜SC-005 を確かめる。実データはコミットしない
 
 ---
 
@@ -214,7 +214,7 @@ description: "Task list for 関東の山小屋データセット"
 - Setup の T004・T005（T003 は T002 と同じ `data/pyproject.toml` を編集するので、T002 のあと）
 - Foundational のテスト T006〜T009 と、T010〜T012、T018
 - US1 のテスト T021〜T027、窓口 T029〜T031、LLM の窓口 T035〜T037（T034 のあと）
-- US2 は、Foundational のあと US1 と並行して進められる
+- US2 の T044〜T046 は、Foundational のあと US1 と並行して進められる。T047 は US1 と同じ `data/src/yamagoya_data/cli.py` を編集するので、US1 のサブコマンドをつないだあとに行う
 
 ---
 
@@ -249,13 +249,14 @@ AGENTS.md のとおり、実装の PR はユーザー機能ごとに分け、400
 3. US2（T044〜T047）
 4. LLM の選定（T048〜T050）
 5. US3（T051〜T057）
-6. US4（T058〜T060）
+6. US4（T058〜T059）
 
 ### MVP First (User Story 1 Only)
 
 1. Setup と Foundational を終える
 2. US1 を終え、テストで確かめる
-3. 実データで作業版を出し、一覧として使えるかを確かめる
+3. LLM の選定（T048〜T050）を済ませる。選ぶ前の実データの抽出は、比較に使う20〜30ページに限る
+4. 実データで作業版を出し、一覧として使えるかを確かめる
 
 ### Incremental Delivery
 
