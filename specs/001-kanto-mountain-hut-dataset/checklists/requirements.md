@@ -1,7 +1,7 @@
 # Specification Quality Checklist: 関東の山小屋データセット
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
-**Created**: 2026-12-05
+**Created**: 2026-12-08
 **Feature**: [spec.md](../spec.md)
 
 ## Content Quality
@@ -31,7 +31,5 @@
 
 ## Notes
 
-- 外部の検索サービス・LLM サービス・地図検索のサービスを使うことだけを前提として Assumptions に置き、具体的なサービス・モデルは plan で選ぶ。OpenStreetMap は候補を見つけるためだけに使い、その値はデータセットに含めない。
-- 出力形式の JSON と JSON Schema、robots.txt は、利用者が決めた要件として機能要件に残している。
-- [NEEDS CLARIFICATION] は、利用者の回答で解消した。回答は spec の Clarifications に記録している。ユーザーストーリーの優先順位は利用者が承認し、各ストーリーの Priority に反映している。
-- 競合・再取得失敗・取得の見送り・住所の判定の修正後に、テスト可能性と受け入れ条件の項目を見直し、満たしていることを確かめた。
+- Items marked incomplete require spec updates before `/speckit-clarify` or `/speckit-plan`
+- [NEEDS CLARIFICATION] の2件（載せる項目、対象の施設の種類）は、利用者の回答で解消した。
