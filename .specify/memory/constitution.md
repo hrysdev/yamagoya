@@ -39,14 +39,14 @@
 ## Development Workflow
 
 - Spec Kit の各コマンドの仕様と成果物の形式は、採用しているバージョンの公式の定義に従う。
-- このリポジトリでのコマンドの実行順序、設計書と実装の関係（設計書のマージの順序、実装中に見つけた設計の変更の扱い）、レビューと承認、Issue・PR・コミットの書き方は、AGENTS.md に従う。
+- このリポジトリでのコマンドの実行順序、設計書と実装の関係（設計書の PR の承認とマージの順序、実装中に見つけた設計の変更の扱い）、Issue・PR・コミットの書き方は、AGENTS.md に従う。
 
 ## Governance
 
 - この constitution は、ほかの開発の慣習より優先する。
 - plan では、Spec Kit の標準どおり、テンプレートの Constitution Check で原則ごとの適合を確かめ、原則に反する設計が必要なときは Complexity Tracking に理由を書く。
-- constitution の変更は単独の PR で行い、レビューと承認は AGENTS.md の設計書の PR と同じ扱いとする。
+- constitution の変更は単独の PR で行い、AGENTS.md の設計書の PR と同じく、人間が内容を確かめてマージする。
 - 版はセマンティックバージョニングに従う。原則の削除や意味の変更は MAJOR、原則や節の追加と、既存の規定と両立する実質的な拡張は MINOR、言い回しの修正は PATCH とする。
 - Ratified は、この constitution を最初にマージした日とする。
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-06
+**Version**: 1.0.1 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-08
