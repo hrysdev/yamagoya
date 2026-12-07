@@ -26,7 +26,7 @@
           "year": 2027,
           "condition": null,
           "closed_days": null,
-          "quote": "営業期間 6月下旬〜10月下旬",
+          "quote": "2027年の営業期間 6月下旬〜10月下旬",
           "sources": [...]
         }
       ],
