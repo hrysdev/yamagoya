@@ -115,4 +115,4 @@
 
 ## 完成版の条件
 
-完成版は、`issues` のどの一覧も空のときだけ生成する。完成版では、すべての施設で `names`・`addresses` が1つ以上、`coordinate`・`prefecture`・`category` が `null` でなく、どの値の `conflict` も `null` である（SC-001）。
+完成版は、`issues` のどの一覧も空のとき、つまり [data-model.md](../data-model.md) の「状態」でどの施設も「そろっている」ときだけ生成する。完成版では、すべての施設で `names`・`addresses` が1つ以上、`coordinate`・`prefecture`・`category` が `null` でなく、どの値の `conflict` も `null` である（SC-001）。
