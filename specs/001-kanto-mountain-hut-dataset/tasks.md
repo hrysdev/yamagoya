@@ -73,7 +73,7 @@ plan.md の Source Code のとおり、`data/` の Python プロジェクトに�
 - [ ] T016 [P] [US1] 関東と関東の外の行を含む固定の PDF から、関東の行だけを候補にし、山域を書かれたまま持ち、同じ行を二重に取り込まないことを確かめるテストを `data/tests/unit/test_moe_list.py` に書く（固定の PDF は `data/tests/fixtures/` に置く）
 - [ ] T017 [P] [US1] 見つけた施設の数え方（施設の記録を1件と数え、複数の候補をまとめた施設も1件、休業・廃業の施設を含め、関東の外の施設は数えない。テント場だけの施設など種別が営業小屋・避難小屋でないものは施設の記録にならないので数えない）、関東の判定（都県のどれかが関東の1都6県）、使える URL、収録しない理由の順（公式サイトがない → 規約で使えない → 廃業の根拠が得られない）、`build` が止まる条件、理由ごとの件数と割合を、関東の外の施設・施設にまとめていないテント場だけの候補・複数の候補をまとめた施設・休業と廃業の施設を含む固定の入力と期待する件数で確かめるテストを `data/tests/unit/test_inclusion.py` に書く
 - [ ] T018 [P] [US1] 分母・収録数・漏れた施設の数え方と、`対象` なのに施設 ID も公式サイトの確認もない比較 ID で止まることを確かめるテストを `data/tests/unit/test_evaluation.py` に書く
-- [ ] T019 [P] [US1] 固定の記録と取得の記録で `import-moe-list`・`build`・`evaluate` を実行し、US1 の受け入れシナリオ 1〜6（5. は管理する自治体の施設だけのページを公式サイトとし、施設の規約の確認で使える場合）、位置が複数あり1つだけが指定した範囲に入る施設を、出力の位置だけで1件として挙げられること（SC-005）、公式サイトの出典が robots.txt に拒否された URL なら使わず、robots.txt を確かめていない URL なら止まること、出力の `dataset.json`・`excluded.json`・`evaluation.json` が出力の型（`models.py`）で読み直せることと、`dataset.csv` が US1 の段階の列を持つこと（「段階ごとの出力」）を確かめるテストを `data/tests/integration/test_us1_list.py` に書く
+- [ ] T019 [P] [US1] 固定の記録と取得の記録で `import-moe-list`・`build`・`evaluate` を実行し、US1 の受け入れシナリオ 1〜6（5. は管理する自治体の施設だけのページを公式サイトとし、施設の規約の確認で使える場合）、位置が複数あり1つだけが指定した範囲に入る施設を、出力の位置だけで1件として挙げられること（SC-005）、公式サイトの出典が robots.txt に拒否された URL なら使わず、取得と原文の保存が `可` で robots.txt を確かめていない URL なら止まること、規約で `可` でなく robots.txt の確認が `未実施` の URL だけの施設は止まらずに「公式サイトが規約で使えない」で `excluded.json` に載ること、出力の `dataset.json`・`excluded.json`・`evaluation.json` が出力の型（`models.py`）で読み直せることと、`dataset.csv` が US1 の段階の列を持つこと（「段階ごとの出力」）を確かめるテストを `data/tests/integration/test_us1_list.py` に書く
 
 ### Implementation for User Story 1
 
@@ -81,7 +81,7 @@ plan.md の Source Code のとおり、`data/` の Python プロジェクトに�
 - [ ] T021 [P] [US1] 比較の一覧の行（data-model.md の 比較の一覧.名前、比較の一覧.都県、比較の一覧.出典、比較の一覧.比較 ID）と比較 ID ごとの判断（data-model.md の 比較の一覧.対象か、比較の一覧.施設 ID、比較の一覧.公式サイトの確認、比較の一覧.公式に確かめた廃業）と、出力の `dataset.json`（US1 の段階の項目。下の「段階ごとの出力」）・`excluded.json`・`evaluation.json` の型を `data/src/yamagoya_data/models.py` に加える（contracts/dataset.md）
 - [ ] T022 [US1] `import-moe-list <PDF>` を `data/src/yamagoya_data/cli.py` に加える（contracts/cli.md）
 - [ ] T023 [US1] 関東の判定、使える URL、収録しない理由、見つけた施設の数と理由ごとの件数・割合を `data/src/yamagoya_data/inclusion.py` に作る（data-model.md の「収録するか」、施設.公式サイト、施設.規約の確認、施設.休業・廃業、施設.ほかの情報源で分かった廃業、spec.md の FR-001c）
-- [ ] T024 [US1] 施設に候補の名前・都県・山域を候補の出典付きで加え（data-model.md の 施設.候補 ID）、`休業`・`廃業` を出典付きのタグにして（data-model.md の 施設.休業・廃業、spec.md の FR-007c）、収録する施設を `dataset.json`・`dataset.csv`・`excluded.json` に、下の「段階ごとの出力」の US1 の段階で書き出す処理を `data/src/yamagoya_data/build.py` に作る。候補・位置の出典は種類で参照先を分け、公式サイトなら使える URL（取得と原文の保存が `可` で、最新の取得で robots.txt が許した URL。robots.txt を確かめていなければ止まる）、ほかは出典の規約の確認で取得・保存が `可` で robots.txt が許すと記録されていなければ、記録の不足として止まる（data-model.md の「収録するか」、候補.出典、施設.規約の確認、取得の記録.確認、出典の規約の確認、施設.位置）
+- [ ] T024 [US1] 施設に候補の名前・都県・山域を候補の出典付きで加え（data-model.md の 施設.候補 ID）、`休業`・`廃業` を出典付きのタグにして（data-model.md の 施設.休業・廃業、spec.md の FR-007c）、収録する施設を `dataset.json`・`dataset.csv`・`excluded.json` に、下の「段階ごとの出力」の US1 の段階で書き出す処理を `data/src/yamagoya_data/build.py` に作る。候補・位置の出典は種類で参照先を分け、公式サイトなら使える URL（取得と原文の保存が `可` で、最新の取得で robots.txt が許した URL。取得と原文の保存が `可` で robots.txt を確かめていない URL があれば止まり、規約で `可` でない URL では止まらない）、ほかは出典の規約の確認で取得・保存が `可` で robots.txt が許すと記録されていなければ、記録の不足として止まる（data-model.md の「収録するか」、候補.出典、施設.規約の確認、取得の記録.確認、出典の規約の確認、施設.位置）
 - [ ] T025 [US1] `build [--output-dir <DIR>]` を `data/src/yamagoya_data/cli.py` に加え、`import-moe-list`・`build` を `AGENTS.md` に加える（contracts/cli.md）
 - [ ] T026 [US1] 分母・収録数・収録率・漏れた施設の計算を `data/src/yamagoya_data/evaluation.py` に作り、`evaluate [--output <PATH>]` を `data/src/yamagoya_data/cli.py` に加えて `AGENTS.md` にも加える（contracts/dataset.md の `evaluation.json`、data-model.md の 比較の一覧.公式サイトの確認、比較の一覧.公式に確かめた廃業）
 - [ ] T027 [US1] `schema [--output-dir <DIR>]` を `data/src/yamagoya_data/cli.py` に加え、生成した JSON Schema を `data/schema/` にコミットし、`schema` と JSON Schema の差分の確かめ方（quickstart.md の1.）を `AGENTS.md` に加える（contracts/cli.md）
@@ -131,7 +131,7 @@ plan.md の Source Code のとおり、`data/` の Python プロジェクトに�
 
 ### Implementation for User Story 3
 
-- [ ] T042 [US3] `dataset.csv` に、JSON の各項目の出典の列を、値の列と同じ順で加える処理を `data/src/yamagoya_data/build.py` に加える（contracts/dataset.md の `dataset.csv`、data-model.md の 出典付きの値.出典）
+- [ ] T042 [US3] `dataset.csv` に、`id` を除く JSON の各項目の出典の列を、値の列と同じ順で加える処理を `data/src/yamagoya_data/build.py` に加える（contracts/dataset.md の `dataset.csv`、data-model.md の 出典付きの値.出典）
 
 **Checkpoint**: すべてのユーザー機能が独立に動く
 
@@ -155,7 +155,7 @@ plan.md の Source Code のとおり、`data/` の Python プロジェクトに�
 |---|---|---|
 | US1 | `schema_version`、`generated_at`、施設の `id`、`names`、`type`、`prefectures`、`mountain_areas`、`positions`、`status_tags`（`id` 以外の値は出典付き） | US1 の項目の値の列 |
 | US2 | US1 に FR-005 の項目（`business_period`、`lodging`、`reservation_required`、`official_site`、`booking_links`）を加える | US2 の項目の値の列を加える |
-| US3 | 変えない | すべての項目に出典の列を加え、contracts/dataset.md の形にする |
+| US3 | 変えない | `id` を除くすべての項目に出典の列を加え、contracts/dataset.md の形にする |
 
 `excluded.json` と `evaluation.json` は US1 で最終の形にする。
 
