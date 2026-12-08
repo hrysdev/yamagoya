@@ -66,7 +66,7 @@ data/
 ├── pyproject.toml
 ├── uv.lock
 ├── schema/                   # 生成した JSON Schema（コミットする）
-├── src/yamagoya_data/
+├── src/yamagoya_map_data/
 │   ├── __main__.py
 │   ├── cli.py                # Typer のサブコマンド
 │   ├── config.py             # 環境変数と作業データの置き場所

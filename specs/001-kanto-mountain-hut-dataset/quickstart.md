@@ -16,7 +16,7 @@ uv run --project data ruff check data
 uv run --project data ruff format --check data
 uv run --project data ty check data
 uv run --project data pytest data/tests
-uv run --project data yamagoya-data schema
+uv run --project data yamagoya-map-data schema
 git diff --exit-code data/schema
 ```
 
@@ -24,17 +24,17 @@ git diff --exit-code data/schema
 
 ## 2. 実データでの通し
 
-`yd` は `uv run --project data yamagoya-data` の略。実データはコミットしない。
+`yd` は `uv run --project data yamagoya-map-data` の略。実データはコミットしない。
 
 1. 環境省の一覧表の PDF を保存し、`yd import-moe-list <PDF>`
 2. 都県・市町村の一覧の施設を候補に加え、候補を施設にまとめ、種別・公式サイト・規約・位置・休業・廃業を記録する。
 3. `yd fetch`、`yd extract`。示された本文の個人の氏名を確かめて記録し、上限で止まったときも含めて、`yd extract` を繰り返す。
-4. `yd build` し、`uvx check-jsonschema --schemafile data/schema/dataset.schema.json <出力先>/dataset.json`
+4. `yd build` し、`uvx check-jsonschema --schemafile data/schema/dataset.schema.json <出力先>/dataset.json`。`dataset.csv` を名前と都県で並べ、同じ施設が2行ないことと、都県に関東の1都6県がない施設がないことを、出典と照らして確かめる。
 5. 比較の一覧を記録し、`yd evaluate`
 
 期待する結果:
 
-- 4.の検証が成功する（SC-002、SC-004）。
+- 4.の検証が成功し、重複と関東の外の施設がない（SC-002、SC-004）。
 - 5.の収録率が90%以上（SC-001）。
 - `excluded.json` で、収録しなかった施設と理由ごとの件数が分かる（SC-007）。
 - 無作為に選んだ30件の値が、出典と同じ意味である（SC-003）。
