@@ -27,7 +27,7 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
           "year": 2027,
           "periods": [{"start": {"month": 6, "part": "late", "day": null}, "end": {"month": 10, "part": "late", "day": null}}],
           "condition": {"text": "11月は天候により延長", "ranges": [{"start": {"month": 11, "part": "month", "day": null}, "end": {"month": 11, "part": "month", "day": null}}]},
-          "closed_days": {"weekdays": ["wed"], "text": "水曜定休"},
+          "closed_days": {"weekdays": ["wed"], "text": "水曜定休", "complete": true},
           "sources": [{"url": "https://hut.example.jp/", "kind": "official_site", "retrieved_at": "2027-04-10T09:00:00+09:00"}]
         }
       ],
@@ -53,11 +53,11 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
 | `status_tags` | 出典付きの値の配列 | 記録の `status`（休業・廃業のコード）。なければ空。 |
 | FR-005 の項目 | 抽出した値の配列 | 空なら取れなかった。 |
 
-抽出した値は、`state`（コード）、`text`（原文）、`year`（数か `null`、FR-010）、`sources` を持ち、引用で裏づけた値は `quote` を持つ（`official_site` は使える URL から作るので持たない）。`booking_links` は `url` を、`business_period` は次も持つ。
+抽出した値は、`state`（コード）、`text`（原文）、`year`（数か `null`、FR-010）、`sources` を持ち、引用で裏づけた値は `quote` を持つ（`official_site` は使える URL から作るので持たない）。`booking_links` は `url`（`explicit_none` なら `null`）を、`business_period` は次も持つ。
 
 - `periods`: 期間の配列。`start`・`end` は `month`（1〜12）、`part`（コード）、`day`（日が書かれていれば1〜31、なければ `null`）を持つ。
 - `condition`: 条件がなければ `null`。`text` は原文、`ranges` は適用される範囲（`periods` と同じ形の配列）で、範囲が書かれていなければ `null`。
-- `closed_days`: 休業日がなければ `null`。`weekdays` は曜日で表せる休業日のコードの配列（表せなければ空）、`text` は原文。
+- `closed_days`: 休業日がなければ `null`。`weekdays` は曜日で表せる休業日のコードの配列（表せなければ空）、`text` は原文、`complete` は `weekdays` が原文の休業日のすべてを表しているか（「水曜と祝日」なら `false`）。
 - 構造が照合できなかった値は、`periods` を空の配列、`condition` と `closed_days` を `null` にする。
 
 ## `dataset.csv`
@@ -68,13 +68,13 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
 |---|---|
 | 出典付きの値 | `value`（コードはそのまま） |
 | `positions` | `<lat>,<lon>` |
-| 抽出した値 | `year` があれば `[<year>] ` を前に付けた `text`。`booking_links` は後ろに ` <url>` を付ける。`state` が `explicit_none` なら `なし（明示）: ` を前に付ける。 |
+| 抽出した値 | `year` があれば `[<year>] ` を前に付けた `text`。`booking_links` は `url` があれば後ろに ` <url>` を付ける。`state` が `explicit_none` なら `なし（明示）: ` を前に付ける。 |
 
 値が複数あれば ` / ` でつなぐ。出典の列は、値ごとに出典を `URL（取得日時）` の形で `、` でつなぎ、値の列と同じ順に ` / ` でつなぐ。取れなかった項目は空にする。
 
 ## `excluded.json`
 
-収録しなかった施設の一覧 `excluded`（`id`、`names` と `prefectures`（出典付きの値の配列。使えない出典を除いたもの）、`reason`（コード））と、見つけた施設の数 `found`、理由ごとの件数と割合 `by_reason`（`reason`、`count`、`ratio` = `count / found`）を持つ（FR-001c）。
+収録しなかった施設の一覧 `excluded`（`id`、`names` と `prefectures`（出典付きの値の配列。使えない出典を除いたもの）、`reason`（コード））と、見つけた施設の数 `found`、理由ごとの件数と割合 `by_reason`（`reason`、`count`、`ratio` = `count / found`）を持つ（FR-001c）。`by_reason` は、件数が0の理由も含めて3つの理由をすべて持ち、`found` が0なら `ratio` は `null`。
 
 ## `evaluation.json`
 
