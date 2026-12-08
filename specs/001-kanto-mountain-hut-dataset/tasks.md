@@ -107,7 +107,7 @@ plan.md の Source Code のとおり、`data/` の Python プロジェクトに�
 - [ ] T036 [US2] 引用の照合と決まった表記の一覧を `data/src/yamagoya_data/extraction.py` に作る（data-model.md の「引用の照合」）
 - [ ] T037 [US2] `extract [--facility <ID>] [--model <モデル>]` を `data/src/yamagoya_data/cli.py` に加え、`GEMINI_API_KEY` を記録にも出力にも書かない。`extract` と `GEMINI_API_KEY` を `AGENTS.md` に加える（contracts/cli.md）
 - [ ] T038 [US2] 使える URL ごとの最新の取得（`成功`）の抽出から FR-005 の項目を作り、抽出した値の出典をその取得の最後に本文を返した URL と取得の日時にし、公式サイトの項目を使える URL から作り、食い違う値をすべて持ち、抽出のない取得で止まる処理を `data/src/yamagoya_data/build.py` に加え、`dataset.json` と `dataset.csv` の値の列に書き出す（data-model.md の「値の決め方」）
-- [ ] T039 [US2] 施設と指定した日から `営業`・`休み`・`要確認` と理由を決める判定を `data/src/yamagoya_data/periods.py` に作る（data-model.md の「指定した日の営業」）
+- [ ] T039 [US2] 出力の施設（`dataset.json` の `facilities[]` の1件）と指定した日から `営業`・`休み`・`要確認` と理由を決める判定を `data/src/yamagoya_data/periods.py` に作る（data-model.md の「指定した日の営業」）
 - [ ] T040 [US2] `schema` で `data/schema/` の JSON Schema を作り直してコミットする
 
 **Checkpoint**: US1 と US2 で、施設ごとに営業の判断に要る値が出典の意味のまま分かる
