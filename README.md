@@ -1,8 +1,8 @@
-# 山小屋マップ _(yamagoya-map)_
+# 山小屋マップ _(yamagoya)_
 
 全国の山小屋情報を集約・可視化するサービス
 
-設計中。最初の機能（MVP）として、関東の山小屋のデータセットを設計している（[specs/001-kanto-mountain-hut-dataset](specs/001-kanto-mountain-hut-dataset/)）。Web アプリ・MCP・全国への拡大は、まだ設計していない（[#16](https://github.com/hrysdev/yamagoya-map/issues/16)）。
+設計中。最初の機能（MVP）として、関東の山小屋のデータセットを設計している（[specs/001-kanto-mountain-hut-dataset](specs/001-kanto-mountain-hut-dataset/)）。Web アプリ・MCP・全国への拡大は、まだ設計していない（[#16](https://github.com/hrysdev/yamagoya/issues/16)）。
 
 ## Background
 
