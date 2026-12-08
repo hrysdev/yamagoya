@@ -1,0 +1,72 @@
+# Research: 関東の山小屋データセット
+
+**Feature**: [spec.md](spec.md) | **Plan**: [plan.md](plan.md)
+
+## 1. 施設の見つけ方
+
+- **Decision**: 環境省の「山小屋等MAP」の一覧表（PDF）から関東の行をプログラムで取り込み、候補にする。都県・市町村の一覧や公式サイトで見つけた施設は、人が候補に加える。同じ施設の候補は、人が1つにまとめる。
+- **Rationale**: FR-007b の出典に当たり、環境省の一覧は関東全体を1つの資料で見られる。都県・市町村の一覧は数が少なく形式がまちまちで、人が写す方が速い（constitution I）。
+- **Alternatives considered**: 検索サービスや OpenStreetMap で探す: FR-007b の出典に当たらない。
+
+## 2. 公式サイト・規約・位置
+
+- **Decision**: 公式サイトの URL、規約の確認（取得・原文の保存・LLM への送信のそれぞれの可否と根拠）、種別、都県、位置は、人が出典とともに記録する。位置は地理院地図などの FR-007b の出典から読み取る。robots.txt はプログラムが取得のたびに確かめる。
+- **Rationale**: 公式サイトかどうかと規約の読み取りは、機械では確実に判断できない（FR-001b、constitution III）。100施設前後なら人が確かめられる。民間の地図は FR-007b の出典に当たらず、規約で座標を写すことも禁じられている。
+
+## 3. 値の取り出し
+
+- **Decision**: Gemini API の無料枠で、JSON Schema を指定した structured output により、FR-005 の項目ごとに値と原文の引用を返させる。決まった規則で本文から裏づけられない値は捨てる（[data-model.md](data-model.md) の「引用の照合」）。営業期間は、月日の範囲・年・条件・休業日の構造も返させる。既定のモデルは、無料枠のある最新の Flash-Lite 系にし、引数で変えられるようにする。
+- **Rationale**: 利用者が、LLM と引用の照合、無料枠の LLM を選んだ。ページの形式がまちまちで、規則だけでは取り出せない。照合で、本文にないことを補った値（FR-006）を捨てられる。無料枠は1日に数百回の要求ができ、数日に分ければ足りる。
+- **Alternatives considered**:
+  - 人が読んで記録する: 作り直す（FR-013）たびに数時間かかる。
+  - Groq の無料枠: 1日 200,000 トークンが上限で、1日に数十ページしか処理できない。
+  - 有料の LLM: 利用者が無料枠を選んだ。
+
+## 4. LLM に送る本文の個人情報
+
+- **Decision**: 送る前に、本文の電話番号とメールアドレスをプログラムで伏せる。個人の氏名は、取得した本文ごとに人が確かめ、本文のハッシュとともに記録する。氏名が載っている本文と、確かめていない本文は送らない。
+- **Rationale**: Gemini API の無料枠は、送った内容を Google の製品の改善と人によるレビューに使い、個人情報を送らないよう求める（5.）。電話番号とメールアドレスは決まった形で見つけられるが、氏名は機械では見分けられない。施設の連絡先は持たない（spec の Clarifications）。
+- **Alternatives considered**: 伏せるだけで人が確かめない: 氏名が送られる恐れが残る。
+
+## 5. 言語とツール
+
+- **Decision**: Python 3.15（mise）と uv。`uv init` が作るアプリの形（src レイアウト、`uv_build`、`[project.scripts]`）を土台にし、配布名を `yamagoya-data`、コマンドを `yamagoya_data.cli:app` にする。
+
+  | 用途 | 依存 |
+  |---|---|
+  | 型・検証・JSON Schema | pydantic v2 |
+  | CLI | Typer |
+  | HTTP | httpx |
+  | HTML の本文とリンク | selectolax |
+  | PDF の本文 | pypdf |
+  | 人が書く記録 | PyYAML |
+  | 作業データの置き場所 | platformdirs |
+  | LLM | google-genai |
+  | lint・format、型検査、テスト（dev） | Ruff、ty、pytest |
+
+- **Rationale**: 利用者はモダンな構成を求めた。今の uv は、テンプレートを使わずに `uv init` だけでこの形を作れる。3.15 は2026年10月に出た最新の安定版で、selectolax・PyYAML・pydantic-core に 3.15 向けの配布物がある。依存一式が 3.15 で動くことは、最初のセットアップで `uv sync` とテストを通して確かめる。uv・Ruff・ty は設定を `pyproject.toml` にまとめられる。Typer は型注釈から CLI を作り、selectolax は HTML5 の解析と CSS セレクタを持ち、ty は型検査を受け持つ。robots.txt は、3.15 の標準ライブラリ `urllib.robotparser` がワイルドカード（`*`・末尾の `$`）を扱えるので、httpx で取得した robots.txt を `RobotFileParser.parse()` に渡して判定する。転送は自動で追わず、httpx の `response.next_request` を送る前に、転送先の規約と robots.txt を確かめる。テストでは、取得に使う httpx のクライアントに httpx 標準の `MockTransport` を渡して固定の応答を返す（constitution IV）。google-genai は内部で別の HTTP ライブラリ（httpx2）を使うので、Gemini は `llm.py` の窓口ごと差し替える。
+- **Alternatives considered**:
+  - Scrapy: robots.txt や取得の間隔を任せられるが、取得するのは記録した数百の URL だけで巡回は要らず、転送先ごとの確認はどのみち自分で書く（constitution I）。
+  - Protego: 3.15 の標準ライブラリで足りる。
+  - RESPX: httpx 標準の `MockTransport` で足りる。
+  - テンプレート（cookiecutter-uv、cookiecutter-pypackage、Copier、Hatch など）: 公開用の CI やフックまで含み、この CLI に要る骨格より広い。cookiecutter-data-science は、分析用のディレクトリ（`data/raw`・`notebooks/` など）を前提にし、実データをリポジトリの外に置くこの構成に合わない。
+  - uv workspace、`apps/`・`packages/` の構成、Nx・Turborepo・moon: Python のプロジェクトが1つなので要らない。
+  - mypy、Click、Cyclopts、beautifulsoup4、lxml: 動くが、切り替える要件がない。
+  - TypeScript: PDF などデータ処理のライブラリが少ない。
+
+## 6. 出力と作業データ
+
+- **Decision**: データセットは JSON と CSV で出し、JSON Schema を pydantic から生成してリポジトリに置く。記録・原文・出力はリポジトリの外（platformdirs の利用者のデータの置き場所）に置く。
+- **Rationale**: FR-012 は、人とプログラムの両方が読める形を求める。AGENTS.md は実データのコミットを禁じる。
+
+## 7. 取得先の規約
+
+施設の公式サイトと都県・市町村の一覧は、サイトごとに人が記録する（[data-model.md](data-model.md)）。
+
+| 取得先 | 適用される条件 | 結果 |
+|---|---|---|
+| 環境省（山小屋等MAP の一覧表） | 公共データ利用規約（第1.0版） | 複製・保存できる。出典を記録する。 |
+| 国土地理院（地理院地図） | 公共データ利用規約（第1.0版） | 位置の読み取りに使える。出典を記録する。データセットは公開しない。 |
+| Gemini API の無料枠 | Gemini API Additional Terms of Service（Unpaid Services） | 送った内容は製品の改善と人によるレビューに使われ、個人情報を送らないよう求める。公開ページの本文だけを、4.のとおり個人情報を除いて送る。Google 検索のグラウンディングは使わない。 |
+
+出典: [環境省 著作権・リンクについて](https://www.env.go.jp/mail.html)、[国土地理院コンテンツ利用規約](https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html)、[Gemini API Additional Terms of Service](https://aistudio.google.com/docs/terms)、[Gemini API rate limits](https://aistudio.google.com/docs/rate-limits)、[Groq rate limits](https://console.groq.com/docs/rate-limits)、[urllib.robotparser（3.15）](https://github.com/python/cpython/blob/3.15/Lib/urllib/robotparser.py)、[HTTPX の転送の扱い](https://www.python-httpx.org/compatibility/#determining-the-next-redirect-request)、[uv init](https://docs.astral.sh/uv/concepts/projects/init/)、[HTTPX transports](https://www.python-httpx.org/advanced/transports/)、[google-genai](https://pypi.org/project/google-genai/)、[Python 3.15 の日程（PEP 790）](https://peps.python.org/pep-0790/)

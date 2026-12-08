@@ -1,0 +1,89 @@
+# Implementation Plan: 関東の山小屋データセット
+
+**Branch**: `spec/001-kanto-mountain-hut-dataset-plan` | **Date**: 2026-12-09 | **Spec**: [spec.md](spec.md)
+
+**Input**: Feature specification from `specs/001-kanto-mountain-hut-dataset/spec.md`
+
+## Summary
+
+関東の営業小屋と避難小屋のうち、規約で使える公式サイトを持つ施設を、営業の判断に要る項目とともに JSON と CSV のデータセットにする。Python の CLI で、環境省の一覧表から候補を取り込み、人が公式サイト・規約・種別・都県・位置を記録する。公式ページは規約と robots.txt を確かめてから取得し、Gemini API の無料枠で値と原文の引用を取り出し、本文で裏づけられない値を捨てる。収録しなかった施設は理由ごとに数え、比較の一覧で収録率を測る（[research.md](research.md)）。
+
+## Technical Context
+
+**Language/Version**: Python 3.15（mise で固定）
+
+**Primary Dependencies**: pydantic v2、Typer、httpx、selectolax、pypdf、PyYAML、platformdirs、google-genai。dev 依存は Ruff、ty、pytest。
+
+**Storage**: リポジトリの外の作業データの置き場所。人が書く記録は YAML、機械が書く記録は JSON Lines、取得した原文は HTML・PDF。
+
+**Testing**: pytest。取得は httpx の `MockTransport`、Gemini は `llm.py` の窓口を差し替え、手で作った固定の入力を使う。
+
+**Target Platform**: 開発者の手元（macOS）
+
+**Project Type**: CLI（`data/` の Python プロジェクト、scope `data`）
+
+**Performance Goals**: 特になし。
+
+**Constraints**: 取得先の規約と robots.txt を守る。LLM は無料枠の中で使い、上限で止まったら続きから再開する。実データと API キーをコミットしない。
+
+**Scale/Scope**: 施設は100〜150件、公式ページは数百ページ。
+
+## Constitution Check
+
+*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+
+| 原則 | 判定 | 確かめた内容 |
+|---|---|---|
+| I. 必要になるまで作らない | 適合 | 受け入れ条件に要る CLI と記録だけを作る。都県・市町村の一覧の取り込みと公式サイトの探索は人が行う。データベース、Web アプリ、定期の実行は作らない。 |
+| II. 取得したデータの意味を変えない | 適合 | 値は原文と引用を持ち、本文で裏づけられない値を捨てる。すべての値に出典と日時を付け、`取れなかった` と `なし（明示）` を分ける。年を補わない。 |
+| III. 取得先の規約を守る | 適合 | サービスの規約は [research.md](research.md) に、出典と公式サイトの規約の確認は記録（[data-model.md](data-model.md)）に残す。使えない URL は取得せず、LLM に送れない本文は送らない。 |
+| IV. 再現できる形で検証する | 適合 | HTTP と LLM を差し替えられる窓口にまとめ、テストは固定の入力だけで通す。 |
+
+Phase 1 の設計のあとに見直し、違反はなかった。
+
+## Project Structure
+
+### Documentation (this feature)
+
+```text
+specs/001-kanto-mountain-hut-dataset/
+├── plan.md
+├── research.md
+├── data-model.md
+├── quickstart.md
+├── contracts/
+│   ├── cli.md
+│   └── dataset.md
+└── tasks.md             # /speckit-tasks で作る
+```
+
+### Source Code (repository root)
+
+```text
+mise.toml
+.github/dependabot.yml        # uv のエコシステムを追加
+data/
+├── pyproject.toml
+├── uv.lock
+├── schema/                   # 生成した JSON Schema（コミットする）
+├── src/yamagoya_data/
+│   ├── __init__.py
+│   ├── cli.py                # Typer のサブコマンド
+│   ├── config.py             # 環境変数と作業データの置き場所
+│   ├── models.py             # 記録と出力の型
+│   ├── storage.py            # 記録と原文の読み書き
+│   ├── moe_list.py           # 環境省の一覧表の読み取り
+│   ├── fetcher.py            # 取得、robots.txt、転送
+│   ├── llm.py                # Gemini API の窓口
+│   ├── extraction.py         # 抽出と引用の照合
+│   ├── periods.py            # 指定した日の営業の判定
+│   ├── inclusion.py          # 収録の判定と除外の集計
+│   ├── build.py
+│   └── evaluation.py
+└── tests/
+    ├── fixtures/
+    ├── unit/
+    └── integration/
+```
+
+**Structure Decision**: `data/` に、自分の `uv.lock` を持つ Python プロジェクトを1つ置き、後で作る Web アプリ（scope `app`）と分ける。名前は AGENTS.md の scope `data` に揃える。Python のプロジェクトが増えたら uv workspace を、JS のパッケージが増えたら pnpm workspace を検討する。`pyproject.toml` を追加する PR で、`.github/dependabot.yml` と AGENTS.md も更新する。
