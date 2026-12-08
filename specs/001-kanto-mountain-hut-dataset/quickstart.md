@@ -16,7 +16,7 @@ uv run --project data ruff check data
 uv run --project data ruff format --check data
 uv run --project data ty check data
 uv run --project data pytest data/tests
-uv run --project data yamagoya-map-data schema
+uv run --project data yamagoya-data schema
 git diff --exit-code data/schema
 ```
 
@@ -24,7 +24,7 @@ git diff --exit-code data/schema
 
 ## 2. 実データでの通し
 
-`yd` は `uv run --project data yamagoya-map-data` の略。実データはコミットしない。
+`yd` は `uv run --project data yamagoya-data` の略。実データはコミットしない。
 
 1. 環境省の一覧表の PDF を保存し、`yd import-moe-list <PDF>`
 2. 都県・市町村の一覧の施設を候補に加え、候補を施設にまとめ、種別・公式サイト・規約・位置・休業・廃業を記録する。

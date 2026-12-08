@@ -2,7 +2,7 @@
 
 **Feature**: [../spec.md](../spec.md) | **Data model**: [../data-model.md](../data-model.md)
 
-`uv run --project data yamagoya-map-data <サブコマンド>` で実行する。
+`uv run --project data yamagoya-data <サブコマンド>` で実行する。
 
 | 環境変数 | 内容 |
 |---|---|

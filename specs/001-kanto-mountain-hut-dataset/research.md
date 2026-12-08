@@ -30,7 +30,7 @@
 
 ## 5. 言語とツール
 
-- **Decision**: Python 3.15（mise）と uv。`uv init` が作るアプリの形（src レイアウト、`uv_build`、`[project.scripts]`）を土台にし、配布名を `yamagoya-map-data`、コマンドを `yamagoya_map_data.cli:app` にする。
+- **Decision**: Python 3.15（mise）と uv。`uv init` が作るアプリの形（src レイアウト、`uv_build`、`[project.scripts]`）を土台にし、配布名を `yamagoya-data`、コマンドを `yamagoya_data.cli:app` にする。
 
   | 用途 | 依存 |
   |---|---|
