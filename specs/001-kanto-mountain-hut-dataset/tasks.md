@@ -52,7 +52,7 @@ plan.md の Source Code のとおり、`data/` の Python プロジェクトに�
 ### Implementation for Foundational
 
 - [ ] T010 [P] `YAMAGOYA_DATA_DIR` と作業データの置き場所を `data/src/yamagoya_data/config.py` に作る（contracts/cli.md の環境変数）
-- [ ] T011 [P] 共通の型を `data/src/yamagoya_data/models.py` に作る: 出典（data-model.md の 出典.URL、出典.種類、出典.日時）、出典付きの値（data-model.md の 出典付きの値.値、出典付きの値.出典）、出典の規約の確認（data-model.md の 出典の規約の確認.サイト、出典の規約の確認.規約・ライセンス、出典の規約の確認.根拠、出典の規約の確認.取得の可否、出典の規約の確認.保存の可否、出典の規約の確認.robots.txt の URL、出典の規約の確認.robots.txt の判定、出典の規約の確認.確かめた日時）、候補（data-model.md の 候補.候補 ID、候補.名前・都県、候補.出典、候補.山域、候補.取り込んだ行）、施設（data-model.md の 施設.施設 ID、施設.候補 ID、施設.名前、施設.種別、施設.都県、施設.公式サイト、施設.規約の確認（LLM への送信の可否は省略できる形にし、必須かは T035 で確かめる）、施設.位置、施設.休業・廃業、施設.ほかの情報源で分かった廃業）、取得の記録（data-model.md の 取得の記録.取得 ID、取得の記録.施設 ID、取得の記録.URL、取得の記録.日時、取得の記録.結果、取得の記録.最後に本文を返した URL、取得の記録.原文の置き場所、取得の記録.確認）
+- [ ] T011 [P] 共通の型を `data/src/yamagoya_data/models.py` に作る: 出典（data-model.md の 出典.URL、出典.種類、出典.取得した日時）、出典付きの値（data-model.md の 出典付きの値.値、出典付きの値.出典）、出典の規約の確認（data-model.md の 出典の規約の確認.サイト、出典の規約の確認.規約・ライセンス、出典の規約の確認.根拠、出典の規約の確認.取得の可否、出典の規約の確認.保存の可否、出典の規約の確認.robots.txt の URL、出典の規約の確認.robots.txt の判定、出典の規約の確認.確かめた日時）、候補（data-model.md の 候補.候補 ID、候補.名前・都県、候補.出典、候補.山域、候補.取り込んだ行）、施設（data-model.md の 施設.施設 ID、施設.候補 ID、施設.名前、施設.種別、施設.都県、施設.公式サイト、施設.規約の確認（LLM への送信の可否は省略できる形にし、必須かは T035 で確かめる）、施設.位置、施設.休業・廃業、施設.ほかの情報源で分かった廃業）、取得の記録（data-model.md の 取得の記録.取得 ID、取得の記録.施設 ID、取得の記録.URL、取得の記録.日時、取得の記録.結果、取得の記録.最後に本文を返した URL、取得の記録.原文の置き場所、取得の記録.確認）
 - [ ] T012 記録（人が書く YAML、機械が書く JSON Lines）と原文の読み書き（data-model.md の冒頭の表のパスと形）、必須の項目が欠けた記録での停止を `data/src/yamagoya_data/storage.py` に作る（data-model.md の冒頭）
 - [ ] T013 Typer のアプリと、終了コード（0・1・2）と標準エラーへの理由の出力を `data/src/yamagoya_data/cli.py` に作り、コマンド `yamagoya-data` の入口を `yamagoya_data.cli:app` として `data/pyproject.toml` に登録する（contracts/cli.md）
 - [ ] T014 取得を `data/src/yamagoya_data/fetcher.py` に作る: 差し替えられる httpx のクライアント、urllib.robotparser による robots.txt の判定、手動の転送（転送先も施設の `可` の URL で robots.txt が許すときだけ追う）、同じホストへの数秒の間隔、取得の記録の書き出し（data-model.md の 取得の記録.結果、取得の記録.確認、施設.規約の確認）
@@ -111,7 +111,7 @@ plan.md の Source Code のとおり、`data/` の Python プロジェクトに�
 - [ ] T035 [US2] 抽出を `data/src/yamagoya_data/extraction.py` に作る: `build` が使う取得のうち抽出の記録がないものを選び、最後に本文を返した URL の LLM への送信の可否と、本文のハッシュに対する個人の氏名の確認で、送る・`見送り` の記録を残す・記録を残さずに一覧で示す、のどれかに分け、送信の可否が記録されていなければ止まる（data-model.md の 施設.規約の確認、施設.個人情報の確認、「抽出の記録」）、送る前に電話番号とメールアドレスを伏せる（research.md の4.）。HTML の予約のリンクの URL は、LLM の応答ではなく、引用を含む `a` 要素の `href` からプログラムで決める（data-model.md の「引用の照合」）。HTML の本文は selectolax で、PDF の本文は pypdf で取り出し、selectolax を `data/pyproject.toml` に加える
 - [ ] T036 [US2] 引用の照合と決まった表記の一覧を `data/src/yamagoya_data/extraction.py` に作る（data-model.md の「引用の照合」）
 - [ ] T037 [US2] `extract [--facility <ID>] [--model <モデル>]` を `data/src/yamagoya_data/cli.py` に加え、`GEMINI_API_KEY` を記録にも出力にも書かない。`extract` と `GEMINI_API_KEY` を `AGENTS.md` に加える（contracts/cli.md）
-- [ ] T038 [US2] 使える URL ごとの最新の成功した取得の抽出から FR-005 の項目を作り、公式サイトの項目を使える URL から作り、食い違う値をすべて持ち、抽出のない取得で止まる処理を `data/src/yamagoya_data/build.py` に加え、「段階ごとの出力」の US2 の段階で書き出す（data-model.md の「値の決め方」）
+- [ ] T038 [US2] 使える URL ごとの最新の取得（`成功`）の抽出から FR-005 の項目を作り、抽出した値の出典をその取得の最後に本文を返した URL と取得の日時にし、公式サイトの項目を使える URL から作り、食い違う値をすべて持ち、抽出のない取得で止まる処理を `data/src/yamagoya_data/build.py` に加え、「段階ごとの出力」の US2 の段階で書き出す（data-model.md の「値の決め方」）
 - [ ] T039 [US2] 施設と指定した日から `営業`・`休み`・`要確認` と理由を決める判定を `data/src/yamagoya_data/periods.py` に作る（data-model.md の「指定した日の営業」）
 - [ ] T040 [US2] `schema` で `data/schema/` の JSON Schema を作り直してコミットする
 
