@@ -61,12 +61,14 @@
 
 ## 7. 取得先の規約
 
-施設の公式サイトと都県・市町村の一覧は、サイトごとに人が記録する（[data-model.md](data-model.md)）。
+- **Decision**: 次の取得先は、ここに書いた条件と結果で使う。施設の公式サイトと都県・市町村の一覧は、サイトごとに人が記録する（[data-model.md](data-model.md)）。
 
-| 取得先 | 適用される条件 | 結果 |
-|---|---|---|
-| 環境省（山小屋等MAP の一覧表） | 公共データ利用規約（第1.0版） | 複製・保存できる。出典を記録する。 |
-| 国土地理院（地理院地図） | 公共データ利用規約（第1.0版） | 位置の読み取りに使える。出典を記録する。データセットは公開しない。 |
-| Gemini API の無料枠 | Gemini API Additional Terms of Service（Unpaid Services） | 送った内容は製品の改善と人によるレビューに使われ、個人情報を送らないよう求める。公開ページの本文だけを、4.のとおり個人情報を除いて送る。Google 検索のグラウンディングは使わない。 |
+  | 取得先 | 適用される条件 | 結果 |
+  |---|---|---|
+  | 環境省（山小屋等MAP の一覧表） | 公共データ利用規約（第1.0版） | 複製・保存できる。出典を記録する。 |
+  | 国土地理院（地理院地図） | 公共データ利用規約（第1.0版） | 位置の読み取りに使える。出典を記録する。データセットは公開しない。 |
+  | Gemini API の無料枠 | Gemini API Additional Terms of Service（Unpaid Services） | 送った内容は製品の改善と人によるレビューに使われ、個人情報を送らないよう求める。公開ページの本文だけを、4.のとおり個人情報を除いて送る。Google 検索のグラウンディングは使わない。 |
+
+- **Rationale**: constitution III は、取得先ごとに適用される条件と確認した結果を記録し、plan から参照できるようにすることを求める。施設の公式サイトと都県・市町村の一覧は数が多くサイトごとに条件が違うので、記録に残す。
 
 出典: [環境省 著作権・リンクについて](https://www.env.go.jp/mail.html)、[国土地理院コンテンツ利用規約](https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html)、[Gemini API Additional Terms of Service](https://aistudio.google.com/docs/terms)、[Gemini API rate limits](https://aistudio.google.com/docs/rate-limits)、[Groq rate limits](https://console.groq.com/docs/rate-limits)、[urllib.robotparser（3.15）](https://github.com/python/cpython/blob/3.15/Lib/urllib/robotparser.py)、[HTTPX の転送の扱い](https://www.python-httpx.org/compatibility/#determining-the-next-redirect-request)、[uv init](https://docs.astral.sh/uv/concepts/projects/init/)、[HTTPX transports](https://www.python-httpx.org/advanced/transports/)、[google-genai](https://pypi.org/project/google-genai/)、[Python 3.15 の日程（PEP 790）](https://peps.python.org/pep-0790/)
