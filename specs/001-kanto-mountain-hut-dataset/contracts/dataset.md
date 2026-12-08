@@ -27,7 +27,7 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
           "year": 2027,
           "periods": [{"start": {"year": null, "month": 6, "part": "late", "day": null}, "end": {"year": null, "month": 10, "part": "late", "day": null}}],
           "condition": {"text": "11月は天候により延長", "ranges": [{"start": {"year": null, "month": 11, "part": "month", "day": null}, "end": {"year": null, "month": 11, "part": "month", "day": null}}]},
-          "closed_days": {"weekdays": ["wed"], "text": "水曜定休", "complete": true},
+          "closed_days": {"weekdays": ["wed"], "text": "水曜定休", "ranges": null, "complete": true},
           "sources": [{"url": "https://hut.example.jp/", "kind": "official_site", "retrieved_at": "2027-04-10T09:00:00+09:00"}]
         }
       ],
@@ -57,7 +57,7 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
 
 - `periods`: 期間の配列。`start`・`end` は `month`（1〜12）、`year`（その端に年が書かれていれば数、なければ `null`）、`part`（コード）、`day` を持つ。日が書かれていれば `part` は `day` で `day` は1〜31、そうでなければ `part` は `early`・`mid`・`late`・`month` で `day` は `null`。
 - `condition`: 条件がなければ `null`。`text` は原文、`ranges` は適用される範囲（`periods` と同じ形の配列）で、範囲が書かれていなければ `null`。
-- `closed_days`: 休業日がなければ `null`。`weekdays` は曜日で表せる休業日のコードの配列（表せなければ空）、`text` は原文、`complete` は `weekdays` が原文の休業日のすべてを表しているか（「水曜と祝日」なら `false`）。
+- `closed_days`: 休業日がなければ `null`。`weekdays` は曜日で表せる休業日のコードの配列（表せなければ空）、`text` は原文、`ranges` は休業日が適用される範囲（`periods` と同じ形の配列）で、範囲が書かれていなければ `null`（期間全体に適用）、`complete` は `weekdays` が原文の休業日のすべてを表しているか（「水曜と祝日」なら `false`）。
 - 構造が照合できなかった値は、`periods` を空の配列、`condition` と `closed_days` を `null` にする。
 
 ## `dataset.csv`
