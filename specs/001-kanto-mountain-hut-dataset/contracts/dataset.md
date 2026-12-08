@@ -33,8 +33,8 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。
       ],
       "lodging": [{"state": "値あり", "text": "1泊2食 12,000円", "quote": "...", "year": null, "sources": [...]}],
       "reservation_required": [],
-      "official_site": [{"state": "値あり", "text": "https://...", "sources": [...]}],
-      "booking_links": [{"state": "値あり", "text": "Web予約", "url": "https://...", "quote": "...", "sources": [...]}]
+      "official_site": [{"state": "値あり", "text": "https://...", "year": null, "sources": [...]}],
+      "booking_links": [{"state": "値あり", "text": "Web予約", "url": "https://...", "quote": "...", "year": null, "sources": [...]}]
     }
   ]
 }
@@ -46,7 +46,7 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。
 
 ## `dataset.csv`
 
-1施設1行で、JSON の各項目について、値・出典の URL・取得日時を列にする。値が複数あれば、3つの列で同じ順に ` / ` でつなぐ。取れなかった項目は空にする。
+1施設1行で、JSON の各項目について、値の列と出典の列を持つ。出典の列は、値ごとに出典を `URL（取得日時）` の形で `、` でつなぐ。値が複数あれば、2つの列で同じ順に ` / ` でつなぐ。取れなかった項目は空にする。
 
 ## `excluded.json`
 
