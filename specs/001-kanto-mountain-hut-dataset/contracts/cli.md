@@ -17,5 +17,5 @@
 | `fetch [--facility <ID>]` | 公式サイトを取得する。使えない URL と転送先は見送る（[data-model.md](../data-model.md) の「取得の記録」）。同じホストへは数秒おきに取得する。 |
 | `extract [--facility <ID>] [--model <モデル>]` | `build` が使う取得から値を取り出し、引用を照合する。LLM に送れない取得は見送りとして記録し、送れるが個人の氏名を確かめていない取得は一覧で示す。API の上限で止まったら、次の実行で続きから再開する。 |
 | `build [--output-dir <DIR>]` | データセットと収録しなかった施設の記録を出力する（[dataset.md](dataset.md)）。取得や抽出がそろっていなければ止まる。 |
-| `evaluate [--output <PATH>]` | 比較の一覧で収録率を出す（SC-001）。施設 ID も `対象外` も付いていない行があれば止まる。 |
+| `evaluate [--output <PATH>]` | 比較の一覧で収録率を出す（SC-001）。`対象` なのに施設 ID も公式サイトの確認もない比較 ID があれば止まる（[data-model.md](../data-model.md) の「比較の一覧」）。 |
 | `schema [--output-dir <DIR>]` | 出力の JSON Schema を書き出す。既定は `data/schema/`。 |
