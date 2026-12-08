@@ -9,6 +9,18 @@
 | `YAMAGOYA_DATA_DIR` | 作業データの置き場所。既定は platformdirs の利用者のデータの置き場所。 |
 | `GEMINI_API_KEY` | `extract` で使う。記録にも出力にも書かない。 |
 
+サブコマンドは、作業データの置き場所の次のパスで記録と原文を読み書きする。人が書く記録は、人がこのパスに置く。記録の形は [data-model.md](../data-model.md) に従う。
+
+| 記録 | 置き場所からのパス |
+|---|---|
+| 出典の規約の確認 | `records/source_terms_checks.yaml` |
+| 候補 | `records/candidates.yaml` |
+| 施設 | `records/facilities.yaml` |
+| 比較の一覧 | `records/comparison_list.yaml` |
+| 取得の記録 | `records/fetches.jsonl` |
+| 抽出の記録 | `records/extractions.jsonl` |
+| 取得した原文 | `raw/<取得 ID>.<拡張子>` |
+
 終了コードは、0 が成功、1 が処理を止めた（記録の不足、API の上限など。理由を標準エラーに出す）、2 が引数の誤り。
 
 | サブコマンド | 内容 |

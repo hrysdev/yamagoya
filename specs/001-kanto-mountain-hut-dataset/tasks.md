@@ -53,7 +53,7 @@ plan.md の Source Code のとおり、`data/` の Python プロジェクトに�
 
 - [ ] T010 [P] `YAMAGOYA_DATA_DIR` と作業データの置き場所を `data/src/yamagoya_data/config.py` に作る（contracts/cli.md の環境変数）
 - [ ] T011 [P] 共通の型を `data/src/yamagoya_data/models.py` に作る: 出典（data-model.md の 出典.URL、出典.種類、出典.取得した日時）、出典付きの値（data-model.md の 出典付きの値.値、出典付きの値.出典）、出典の規約の確認（data-model.md の 出典の規約の確認.サイト、出典の規約の確認.規約・ライセンス、出典の規約の確認.根拠、出典の規約の確認.取得の可否、出典の規約の確認.保存の可否、出典の規約の確認.robots.txt の URL、出典の規約の確認.robots.txt の判定、出典の規約の確認.確かめた日時）、候補（data-model.md の 候補.候補 ID、候補.名前・都県、候補.出典、候補.山域、候補.取り込んだ行）、施設（data-model.md の 施設.施設 ID、施設.候補 ID、施設.名前、施設.種別、施設.都県、施設.公式サイト、施設.規約の確認（LLM への送信の可否は省略できる形にし、必須かは T035 で確かめる）、施設.位置、施設.休業・廃業、施設.ほかの情報源で分かった廃業）、取得の記録（data-model.md の 取得の記録.取得 ID、取得の記録.施設 ID、取得の記録.URL、取得の記録.日時、取得の記録.結果、取得の記録.最後に本文を返した URL、取得の記録.原文の置き場所、取得の記録.確認）
-- [ ] T012 記録（人が書く YAML、機械が書く JSON Lines）と原文の読み書き（data-model.md の冒頭の表のパスと形）、必須の項目が欠けた記録での停止を `data/src/yamagoya_data/storage.py` に作る（data-model.md の冒頭）
+- [ ] T012 記録（人が書く YAML、機械が書く JSON Lines）と原文の読み書き（contracts/cli.md の記録のパス、data-model.md の冒頭の記録の形）、必須の項目が欠けた記録での停止を `data/src/yamagoya_data/storage.py` に作る（data-model.md の冒頭）
 - [ ] T013 Typer のアプリと、終了コード（0・1・2）と標準エラーへの理由の出力を `data/src/yamagoya_data/cli.py` に作り、コマンド `yamagoya-data` の入口を `yamagoya_data.cli:app` として `data/pyproject.toml` に登録する（contracts/cli.md）
 - [ ] T014 取得を `data/src/yamagoya_data/fetcher.py` に作る: 差し替えられる httpx のクライアント、urllib.robotparser による robots.txt の判定、手動の転送（転送先も施設の `可` の URL で robots.txt が許すときだけ追う）、同じホストへの数秒の間隔、取得の記録の書き出し（data-model.md の 取得の記録.結果、取得の記録.確認、施設.規約の確認）
 - [ ] T015 `fetch [--facility <ID>]` を `data/src/yamagoya_data/cli.py` に加え、`AGENTS.md` にも加える（contracts/cli.md）

@@ -2,20 +2,20 @@
 
 **Feature**: [spec.md](spec.md) | **Plan**: [plan.md](plan.md)
 
-記録は作業データの置き場所に置く。人が書く記録は YAML、機械が書く記録は JSON Lines にする。サブコマンドは、読む記録に必須の項目が欠けていれば、処理を始めずに止める。
+記録は、人が書く記録を YAML、機械が書く記録を JSON Lines にし、取得した原文は HTML か PDF のまま持つ。サブコマンドは、読む記録に必須の項目が欠けていれば、処理を始めずに止める。
 
-| 記録 | 置き場所からのパス | 形 |
-|---|---|---|
-| 出典の規約の確認 | `records/source_terms_checks.yaml` | 記録の配列 |
-| 候補 | `records/candidates.yaml` | 記録の配列。`import-moe-list` は末尾に加え、人も加える。 |
-| 施設 | `records/facilities.yaml` | 記録の配列 |
-| 比較の一覧 | `records/comparison_list.yaml` | `rows`（行の配列）と `decisions`（比較 ID ごとの判断の配列） |
-| 取得の記録 | `records/fetches.jsonl` | 1行1記録 |
-| 抽出の記録 | `records/extractions.jsonl` | 1行1記録 |
-| 取得した原文 | `raw/<取得 ID>.<拡張子>` | HTML か PDF |
+| 記録 | 形 |
+|---|---|
+| 出典の規約の確認 | 記録の配列 |
+| 候補 | 記録の配列。`import-moe-list` は末尾に加え、人も加える。 |
+| 施設 | 記録の配列 |
+| 比較の一覧 | `rows`（行の配列）と `decisions`（比較 ID ごとの判断の配列） |
+| 取得の記録 | 1行1記録 |
+| 抽出の記録 | 1行1記録 |
+
+施設の記録の例:
 
 ```yaml
-# records/facilities.yaml
 - facility_id: hut-0001
   candidate_ids: [cand-0001]
   names:
