@@ -55,7 +55,7 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
 
 抽出した値は、`state`（コード）、`text`（原文）、`year`（数か `null`、FR-010）、`sources` を持ち、引用で裏づけた値は `quote` を持つ（`official_site` は使える URL から作るので持たない）。`booking_links` は `url`（`explicit_none` なら `null`）を、`business_period` は次も持つ。
 
-- `periods`: 期間の配列。`start`・`end` は `month`（1〜12）、`part`（コード）、`day`（日が書かれていれば1〜31、なければ `null`）を持つ。
+- `periods`: 期間の配列。`start`・`end` は `month`（1〜12）、`part`（コード）、`day` を持つ。日が書かれていれば `part` は `day` で `day` は1〜31、そうでなければ `part` は `early`・`mid`・`late`・`month` で `day` は `null`。
 - `condition`: 条件がなければ `null`。`text` は原文、`ranges` は適用される範囲（`periods` と同じ形の配列）で、範囲が書かれていなければ `null`。
 - `closed_days`: 休業日がなければ `null`。`weekdays` は曜日で表せる休業日のコードの配列（表せなければ空）、`text` は原文、`complete` は `weekdays` が原文の休業日のすべてを表しているか（「水曜と祝日」なら `false`）。
 - 構造が照合できなかった値は、`periods` を空の配列、`condition` と `closed_days` を `null` にする。
