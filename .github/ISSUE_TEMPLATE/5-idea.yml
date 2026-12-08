@@ -1,17 +1,16 @@
 name: 構想・質問
 description: 実装の予定がない機能の構想、質問、提案
+title: "feat(<scope>): "
 labels: ["idea"]
 body:
   - type: markdown
     attributes:
       value: |
-        タイトルは `<type>(<scope>): <要約>`。構想なら、実現したときの変更の種類（多くは `feat`）を type に書く。scope は `data` / `app` / `repo` から選び、全体に関わる場合は省略する。
-        実装に入る機能は、先に設計書の追加・変更の Issue を立てる。
+        タイトルは `<type>(<scope>): <要約>`。type と scope は AGENTS.md の表から選ぶ。
   - type: textarea
     id: body
     attributes:
       label: 内容
-      description: 構想・質問・提案の内容
     validations:
       required: true
   - type: textarea

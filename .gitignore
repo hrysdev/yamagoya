@@ -58,4 +58,3 @@ coverage.xml
 
 # ==== 実データ ====
 # 実データはコミットしない（AGENTS.md）。
-# 記録・原文・出力は、既定でリポジトリの外（YAMAGOYA_DATA_DIR か platformdirs）に置く。
