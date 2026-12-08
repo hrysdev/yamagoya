@@ -1,4 +1,4 @@
-# 山小屋マップ Constitution
+# Yamagoya Constitution
 
 ## Core Principles
 
@@ -49,4 +49,4 @@
 - 版はセマンティックバージョニングに従う。原則の削除や意味の変更は MAJOR、原則や節の追加と、既存の規定と両立する実質的な拡張は MINOR、言い回しの修正は PATCH とする。
 - Ratified は、この constitution を最初にマージした日とする。
 
-**Version**: 1.0.1 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-08
+**Version**: 1.0.2 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-09
