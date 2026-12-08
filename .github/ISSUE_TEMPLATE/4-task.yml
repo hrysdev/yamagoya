@@ -1,12 +1,12 @@
 name: その他のタスク
 description: 設定・依存・CI・リファクタリングなど、機能以外の作業
-title: "chore(repo): "
+title: "chore(<scope>): "
 labels: ["task"]
 body:
   - type: markdown
     attributes:
       value: |
-        タイトルは `<type>(<scope>): <要約>`。type は `chore` / `refactor` / `test` / `ci` / `docs` から選ぶ。
+        タイトルは `<type>(<scope>): <要約>`。type は `chore` / `refactor` / `test` / `ci` / `docs` から、scope は `data` / `app` / `repo` から選ぶ。
   - type: textarea
     id: what
     attributes:

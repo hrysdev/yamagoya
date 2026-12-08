@@ -34,4 +34,4 @@ body:
     id: env
     attributes:
       label: 環境
-      description: コミット、ブラウザ、データセットのバージョンなど
+      description: コミット、実行したコマンド、データセットのバージョン、（Web アプリなら）ブラウザなど
