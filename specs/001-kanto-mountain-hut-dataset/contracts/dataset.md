@@ -74,8 +74,8 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
 
 ## `excluded.json`
 
-収録しなかった施設の一覧 `excluded`（`id`、`names`（出典付きの値の配列）、`reason`（コード）、`sources`（施設の記録の出典））と、見つけた施設の数 `found`、理由ごとの件数と割合 `by_reason`（`reason`、`count`、`ratio` = `count / found`）を持つ（FR-001c）。
+収録しなかった施設の一覧 `excluded`（`id`、`names` と `prefectures`（出典付きの値の配列。使えない出典を除いたもの）、`reason`（コード））と、見つけた施設の数 `found`、理由ごとの件数と割合 `by_reason`（`reason`、`count`、`ratio` = `count / found`）を持つ（FR-001c）。
 
 ## `evaluation.json`
 
-`evaluate` の出力。分母 `denominator`、収録数 `included`、収録率 `coverage`、漏れた施設の一覧 `missed`（`comparison_id`、`facility_id` か `null`）を持つ。`coverage` は `included / denominator`（分母が0なら `null`）。分母は、比較の一覧の比較 ID のうち、`対象` で、公式サイトが使え（施設 ID があれば施設の収録の判定、なければ比較の一覧の公式サイトの確認）、公式に確かめた廃業がないものの数（SC-001）。収録数は、そのうち施設 ID がデータセットに載っているもの。漏れた施設は、残り（施設 ID のないものを含む）。
+`evaluate` の出力。分母 `denominator`、収録数 `included`、収録率 `coverage`、漏れた施設の一覧 `missed`（`comparison_id`、`facility_id` か `null`）を持つ。`coverage` は `included / denominator`（分母が0なら `null`）。分母は、比較の一覧の比較 ID のうち、`対象` で、公式サイトが使え（施設 ID があれば施設に使える URL があるか、なければ比較の一覧の公式サイトの確認が `使える` か）、公式に確かめた廃業がない（施設 ID があれば施設の `廃業` のタグも見る）ものの数（SC-001）。施設の収録の判定のうち「廃業の根拠が得られない」は分母に影響しない。収録数は、そのうち施設 ID がデータセットに載っているもの。漏れた施設は、残り（施設 ID のないものを含む）。
