@@ -39,22 +39,10 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
-.mypy_cache/
 .coverage
 .coverage.*
 htmlcov/
 coverage.xml
-
-# ==== Node / TypeScript（pnpm） ====
-node_modules/
-.pnpm-store/
-*.tsbuildinfo
-.turbo/
-.next/
-.vite/
-.eslintcache
-npm-debug.log*
-pnpm-debug.log*
 
 # ==== ビルド成果物・カバレッジ ====
 # src/ の中の同名ディレクトリを巻き込まないように、ルート直下だけを対象にする。
@@ -69,5 +57,5 @@ pnpm-debug.log*
 /tmp/
 
 # ==== 実データ ====
-# 実データ（OSM や公式サイトから取得したデータ）はコミットしない（AGENTS.md）。
-# 出力先のパスが決まったら、ここに追加する。
+# 実データはコミットしない（AGENTS.md）。
+# 記録・原文・出力は、既定でリポジトリの外（YAMAGOYA_DATA_DIR か platformdirs）に置く。

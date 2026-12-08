@@ -25,7 +25,7 @@ Claude Code では `/speckit-<名前>`、Codex では `$speckit-<名前>` で呼
 
 ## ツール管理
 
-ツールはグローバルにインストールしない。`uv tool install`、`npm install -g`、`pip install` は使わない。ランタイム（Python、Node.js、uv、pnpm）のバージョンは mise で固定する。lint・format・test のツールは、uv や pnpm の dev 依存としてプロジェクト内に固定する。たまにしか使わない CLI は、インストールせずに都度実行する。Spec Kit の CLI は `uvx --from specify-cli==1.4.8 specify <command>` で実行する。
+ツールはグローバルにインストールしない。`uv tool install`、`npm install -g`、`pip install` は使わない。ランタイム（Python、Node.js、uv、pnpm）のバージョンは mise で固定する。lint・format・型検査・test のツールは、uv や pnpm の dev 依存としてプロジェクト内に固定する。たまにしか使わない CLI は、インストールせずに都度実行する。Spec Kit の CLI は `uvx --from specify-cli==1.4.8 specify <command>` で実行する。
 
 依存の更新は Dependabot で行う。依存のマニフェスト（`pyproject.toml`、`package.json`）や GitHub Actions のワークフローを初めて追加する PR で、同じ PR で `.github/dependabot.yml` にそのエコシステムを追加する。
 
@@ -114,4 +114,4 @@ Issue を閉じるのは PR の役目なので、コミットでは `Refs` で�
 
 force push は、自分の PR のブランチを rebase したときに限り `--force-with-lease` で行ってよい。それ以外の force push は、先に人間に確認する。
 
-秘密情報と実データ（OSM や公式サイトから取得したデータ）はコミットしない。`--no-verify` でフックを回避しない。
+秘密情報と実データはコミットしない。実データは、外部から取得したデータ（環境省の一覧表、公式サイトの原文など）と、それから作った記録・抽出の結果・データセットの出力を指す。テストの固定の入力は手で作り、取得した原文の写しを使わない。`--no-verify` でフックを回避しない。
