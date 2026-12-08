@@ -29,7 +29,7 @@ plan.md の Source Code のとおり、`data/` の Python プロジェクトに�
 **Purpose**: ランタイムと `data/` のプロジェクトを用意する
 
 - [ ] T001 Python 3.15 と uv を固定する `mise.toml` をリポジトリのルートに作る
-- [ ] T002 `uv init` のアプリの構成で `data/` に `yamagoya-data` プロジェクトを作り、ビルドを uv_build、src レイアウト（`data/src/yamagoya_data/__init__.py`）、コマンド `yamagoya-data` の入口を `yamagoya_data.cli:app` にして、基盤で使う依存（pydantic、Typer、httpx、PyYAML、platformdirs）と dev 依存（Ruff、ty、pytest）を `data/pyproject.toml` に加え、`data/uv.lock` を作る。ほかの依存は、使うタスク（T020、T034、T035）で加える
+- [ ] T002 `uv init` のアプリの構成で `data/` に `yamagoya-data` プロジェクトを作り、ビルドを uv_build、src レイアウト（`data/src/yamagoya_data/__init__.py`）にして、基盤で使う依存（pydantic、Typer、httpx、PyYAML、platformdirs）と dev 依存（Ruff、ty、pytest）を `data/pyproject.toml` に加え、`data/uv.lock` を作る。ほかの依存は、使うタスク（T020、T034、T035）で加える
 - [ ] T003 Ruff（lint と format）、ty、pytest（`data/tests` を対象）の設定を `data/pyproject.toml` に書く
 - [ ] T004 [P] uv のエコシステム（ディレクトリ `/data`）を `.github/dependabot.yml` に作る
 - [ ] T005 [P] `.venv` とツールのキャッシュを無視する設定を `.gitignore` に書く
@@ -52,9 +52,9 @@ plan.md の Source Code のとおり、`data/` の Python プロジェクトに�
 ### Implementation for Foundational
 
 - [ ] T010 [P] `YAMAGOYA_DATA_DIR` と作業データの置き場所を `data/src/yamagoya_data/config.py` に作る（contracts/cli.md の環境変数）
-- [ ] T011 [P] 共通の型を `data/src/yamagoya_data/models.py` に作る: 出典（data-model.md の 出典.URL、出典.種類、出典.日時）、出典付きの値（data-model.md の 出典付きの値.値、出典付きの値.出典）、出典の規約の確認（data-model.md の 出典の規約の確認.規約・ライセンス、出典の規約の確認.根拠、出典の規約の確認.取得・保存の可否、出典の規約の確認.robots.txt、出典の規約の確認.日時）、候補（data-model.md の 候補.候補 ID、候補.名前・都県、候補.出典、候補.山域、候補.取り込んだ行）、施設（data-model.md の 施設.施設 ID、施設.候補 ID、施設.名前、施設.種別、施設.都県、施設.公式サイト、施設.規約の確認、施設.個人情報の確認、施設.位置、施設.休業・廃業、施設.ほかの情報源で分かった廃業）、取得の記録（data-model.md の 取得の記録.取得 ID、取得の記録.施設 ID、取得の記録.URL、取得の記録.日時、取得の記録.結果、取得の記録.最後に本文を返した URL、取得の記録.原文の置き場所、取得の記録.確認）
-- [ ] T012 記録（人が書く YAML、機械が書く JSON Lines）と原文の読み書き、本文のハッシュ、必須の項目が欠けた記録での停止を `data/src/yamagoya_data/storage.py` に作る（data-model.md の冒頭）
-- [ ] T013 Typer のアプリと、終了コード（0・1・2）と標準エラーへの理由の出力を `data/src/yamagoya_data/cli.py` に作る（contracts/cli.md）
+- [ ] T011 [P] 共通の型を `data/src/yamagoya_data/models.py` に作る: 出典（data-model.md の 出典.URL、出典.種類、出典.日時）、出典付きの値（data-model.md の 出典付きの値.値、出典付きの値.出典）、出典の規約の確認（data-model.md の 出典の規約の確認.規約・ライセンス、出典の規約の確認.根拠、出典の規約の確認.取得・保存の可否、出典の規約の確認.robots.txt、出典の規約の確認.日時）、候補（data-model.md の 候補.候補 ID、候補.名前・都県、候補.出典、候補.山域、候補.取り込んだ行）、施設（data-model.md の 施設.施設 ID、施設.候補 ID、施設.名前、施設.種別、施設.都県、施設.公式サイト、施設.規約の確認、施設.位置、施設.休業・廃業、施設.ほかの情報源で分かった廃業）、取得の記録（data-model.md の 取得の記録.取得 ID、取得の記録.施設 ID、取得の記録.URL、取得の記録.日時、取得の記録.結果、取得の記録.最後に本文を返した URL、取得の記録.原文の置き場所、取得の記録.確認）
+- [ ] T012 記録（人が書く YAML、機械が書く JSON Lines）と原文の読み書き、必須の項目が欠けた記録での停止を `data/src/yamagoya_data/storage.py` に作る（data-model.md の冒頭）
+- [ ] T013 Typer のアプリと、終了コード（0・1・2）と標準エラーへの理由の出力を `data/src/yamagoya_data/cli.py` に作り、コマンド `yamagoya-data` の入口を `yamagoya_data.cli:app` として `data/pyproject.toml` に登録する（contracts/cli.md）
 - [ ] T014 取得を `data/src/yamagoya_data/fetcher.py` に作る: 差し替えられる httpx のクライアント、urllib.robotparser による robots.txt の判定、手動の転送（転送先も施設の `可` の URL で robots.txt が許すときだけ追う）、同じホストへの数秒の間隔、取得の記録の書き出し（data-model.md の 取得の記録.結果、取得の記録.確認、施設.規約の確認）
 - [ ] T015 `fetch [--facility <ID>]` を `data/src/yamagoya_data/cli.py` に加える（contracts/cli.md）
 
@@ -71,17 +71,17 @@ plan.md の Source Code のとおり、`data/` の Python プロジェクトに�
 ### Tests for User Story 1
 
 - [ ] T016 [P] [US1] 関東と関東の外の行を含む固定の PDF から、関東の行だけを候補にし、山域を書かれたまま持ち、同じ行を二重に取り込まないことを確かめるテストを `data/tests/unit/test_moe_list.py` に書く（固定の PDF は `data/tests/fixtures/` に置く）
-- [ ] T017 [P] [US1] 関東の判定（都県のどれかが関東の1都6県）、使える URL、収録しない理由の順（公式サイトがない → 規約で使えない → 廃業の根拠が得られない）、`build` が止まる条件、理由ごとの件数と割合を確かめるテストを `data/tests/unit/test_inclusion.py` に書く
+- [ ] T017 [P] [US1] 見つけた施設の数え方（施設の記録を1件と数え、複数の候補をまとめた施設も1件、休業・廃業の施設を含め、関東の外の施設は数えない。テント場だけの施設など種別が営業小屋・避難小屋でないものは施設の記録にならないので数えない）、関東の判定（都県のどれかが関東の1都6県）、使える URL、収録しない理由の順（公式サイトがない → 規約で使えない → 廃業の根拠が得られない）、`build` が止まる条件、理由ごとの件数と割合を、関東の外の施設・複数の候補をまとめた施設・休業と廃業の施設を含む固定の入力と期待する件数で確かめるテストを `data/tests/unit/test_inclusion.py` に書く
 - [ ] T018 [P] [US1] 分母・収録数・漏れた施設の数え方と、`対象` なのに施設 ID も公式サイトの確認もない比較 ID で止まることを確かめるテストを `data/tests/unit/test_evaluation.py` に書く
-- [ ] T019 [P] [US1] 固定の記録と取得の記録で `import-moe-list`・`build`・`evaluate` を実行し、US1 の受け入れシナリオ 1〜6 を確かめるテストを `data/tests/integration/test_us1_list.py` に書く
+- [ ] T019 [P] [US1] 固定の記録と取得の記録で `import-moe-list`・`build`・`evaluate` を実行し、US1 の受け入れシナリオ 1〜6（5. は管理する自治体の施設だけのページを公式サイトとし、施設の規約の確認で使える場合）と、位置が複数あり1つだけが指定した範囲に入る施設を、出力の位置だけで1件として挙げられること（SC-005）を確かめるテストを `data/tests/integration/test_us1_list.py` に書く
 
 ### Implementation for User Story 1
 
 - [ ] T020 [P] [US1] 環境省の一覧表の PDF を pypdf で読み、関東の行を候補にする処理を `data/src/yamagoya_data/moe_list.py` に作り、pypdf を `data/pyproject.toml` に加える（data-model.md の 候補.候補 ID、候補.名前・都県、候補.山域、候補.取り込んだ行、候補.出典）
-- [ ] T021 [P] [US1] 比較の一覧（data-model.md の 比較の一覧.比較 ID、比較の一覧.対象か、比較の一覧.施設 ID、比較の一覧.公式サイトの確認、比較の一覧.公式に確かめた廃業）と、出力の `dataset.json`（`id`、`names`、`type`、`prefectures`、`mountain_areas`、`positions`、`status_tags`）・`excluded.json`・`evaluation.json` の型を `data/src/yamagoya_data/models.py` に加える（contracts/dataset.md）
+- [ ] T021 [P] [US1] 比較の一覧の行（data-model.md の 比較の一覧.名前、比較の一覧.都県、比較の一覧.出典、比較の一覧.比較 ID）と比較 ID ごとの判断（data-model.md の 比較の一覧.対象か、比較の一覧.施設 ID、比較の一覧.公式サイトの確認、比較の一覧.公式に確かめた廃業）と、出力の `dataset.json`（US1 の段階の項目。下の「段階ごとの出力」）・`excluded.json`・`evaluation.json` の型を `data/src/yamagoya_data/models.py` に加える（contracts/dataset.md）
 - [ ] T022 [US1] `import-moe-list <PDF>` を `data/src/yamagoya_data/cli.py` に加える（contracts/cli.md）
 - [ ] T023 [US1] 関東の判定、使える URL、収録しない理由、見つけた施設の数と理由ごとの件数・割合を `data/src/yamagoya_data/inclusion.py` に作る（data-model.md の「収録するか」、施設.公式サイト、施設.規約の確認、施設.休業・廃業、施設.ほかの情報源で分かった廃業、spec.md の FR-001c）
-- [ ] T024 [US1] 施設に候補の名前・都県・山域を候補の出典付きで加え（data-model.md の 施設.候補 ID）、`休業`・`廃業` を出典付きのタグにして（data-model.md の 施設.休業・廃業、spec.md の FR-007c）、収録する施設を `dataset.json`、値の列の `dataset.csv`、`excluded.json` に書き出す処理を `data/src/yamagoya_data/build.py` に作る。候補・位置の出典が、取得・保存が `可` で robots.txt が許すと出典の規約の確認に記録されていなければ、記録の不足として止まる（data-model.md の 出典の規約の確認、候補.出典、施設.位置）
+- [ ] T024 [US1] 施設に候補の名前・都県・山域を候補の出典付きで加え（data-model.md の 施設.候補 ID）、`休業`・`廃業` を出典付きのタグにして（data-model.md の 施設.休業・廃業、spec.md の FR-007c）、収録する施設を `dataset.json`・`dataset.csv`・`excluded.json` に、下の「段階ごとの出力」の US1 の段階で書き出す処理を `data/src/yamagoya_data/build.py` に作る。候補・位置の出典は種類で参照先を分け、公式サイトなら施設の規約の確認で取得・保存が `可`、ほかは出典の規約の確認で取得・保存が `可` で robots.txt が許すと記録されていなければ、記録の不足として止まる（data-model.md の 候補.出典、施設.規約の確認、出典の規約の確認、施設.位置）
 - [ ] T025 [US1] `build [--output-dir <DIR>]` を `data/src/yamagoya_data/cli.py` に加える（contracts/cli.md）
 - [ ] T026 [US1] 分母・収録数・収録率・漏れた施設の計算を `data/src/yamagoya_data/evaluation.py` に作り、`evaluate [--output <PATH>]` を `data/src/yamagoya_data/cli.py` に加える（contracts/dataset.md の `evaluation.json`、data-model.md の 比較の一覧.公式サイトの確認、比較の一覧.公式に確かめた廃業）
 - [ ] T027 [US1] `schema [--output-dir <DIR>]` を `data/src/yamagoya_data/cli.py` に加え、生成した JSON Schema を `data/schema/` にコミットし、`schema` と JSON Schema の差分の確かめ方（quickstart.md の1.）を `AGENTS.md` に加える（contracts/cli.md）
@@ -102,16 +102,16 @@ plan.md の Source Code のとおり、`data/` の Python プロジェクトに�
 - [ ] T029 [P] [US2] 引用の照合（NFKC 正規化と空白の除去、決まった表記、営業を表す語に結びつく期間、`予約受付` に結びつく期間を捨てる、条件、構造だけを捨てる、`href` の解決、PDF の URL）を確かめるテストを `data/tests/unit/test_quote_verification.py` に書く
 - [ ] T030 [P] [US2] 指定した日の営業の判定（全体の手順 1〜5 と値ごとの判定 1〜7 の各分岐）を確かめるテストを `data/tests/unit/test_periods.py` に書く
 - [ ] T031 [P] [US2] 差し替えた LLM で、送信が `可` でない取得と氏名が載っている取得の `見送り`、氏名を確かめていない取得の一覧、抽出済みの取得を飛ばすこと、API の上限で止まり次の実行で続きから再開することを確かめるテストを `data/tests/integration/test_us2_extract.py` に書く
-- [ ] T032 [P] [US2] 固定の記録・取得・抽出で `build` し、US2 の受け入れシナリオ 1〜5 と、抽出のない取得で止まることを確かめるテストを `data/tests/integration/test_us2_build.py` に書く
+- [ ] T032 [P] [US2] 固定の HTTP の応答（`MockTransport`）と差し替えた LLM の応答で `fetch` → `extract` → `build` を通し、US2 の受け入れシナリオ 1〜5（営業期間・宿泊・予約の要否・公式サイト・予約のリンクが出典付きで出ること、`取れなかった` と `なし（明示）`）、抽出のない取得で止まること、取得し直すと新しい値に変わること（FR-013）、別の URL の食い違う値が残ること（FR-009）、転送元と最後に本文を返した URL で LLM への送信の可否が違う場合に最後の URL で決まることを確かめるテストを `data/tests/integration/test_us2_build.py` に書く
 
 ### Implementation for User Story 2
 
-- [ ] T033 [P] [US2] 抽出の記録（data-model.md の 抽出の記録.状態、抽出の記録.原文、抽出の記録.引用、抽出の記録.適用される年、抽出の記録.営業期間の構造）と、出力の FR-005 の項目（`business_period`、`lodging`、`reservation_required`、`official_site`、`booking_links`。`condition` と `closed_days` の形は contracts/dataset.md）の型を `data/src/yamagoya_data/models.py` に加える
+- [ ] T033 [P] [US2] 施設の個人情報の確認（data-model.md の 施設.個人情報の確認）、抽出の記録（data-model.md の 抽出の記録.状態、抽出の記録.原文、抽出の記録.引用、抽出の記録.適用される年、抽出の記録.営業期間の構造）と、出力の FR-005 の項目（`business_period`、`lodging`、`reservation_required`、`official_site`、`booking_links`。`condition` と `closed_days` の形は contracts/dataset.md）の型を `data/src/yamagoya_data/models.py` に加える
 - [ ] T034 [P] [US2] google-genai の構造化出力で値と引用を受け取る窓口を、テストで差し替えられる形で `data/src/yamagoya_data/llm.py` に作り、API の上限を止まる理由として返す。google-genai を `data/pyproject.toml` に加える（research.md の3.）
-- [ ] T035 [US2] 抽出を `data/src/yamagoya_data/extraction.py` に作る: `build` が使う取得のうち抽出の記録がないものを選び、送信の可否と個人の氏名の確認で送るか `見送り` かを決め（data-model.md の 施設.規約の確認、施設.個人情報の確認）、送る前に電話番号とメールアドレスを伏せる（research.md の4.）。HTML の本文は selectolax で、PDF の本文は pypdf で取り出し、selectolax を `data/pyproject.toml` に加える
+- [ ] T035 [US2] 抽出を `data/src/yamagoya_data/extraction.py` に作る: `build` が使う取得のうち抽出の記録がないものを選び、最後に本文を返した URL の LLM への送信の可否と、本文のハッシュに対する個人の氏名の確認で、送るか `見送り` かを決め（data-model.md の 施設.規約の確認、施設.個人情報の確認）、送る前に電話番号とメールアドレスを伏せる（research.md の4.）。HTML の本文は selectolax で、PDF の本文は pypdf で取り出し、selectolax を `data/pyproject.toml` に加える
 - [ ] T036 [US2] 引用の照合と決まった表記の一覧を `data/src/yamagoya_data/extraction.py` に作る（data-model.md の「引用の照合」）
 - [ ] T037 [US2] `extract [--facility <ID>] [--model <モデル>]` を `data/src/yamagoya_data/cli.py` に加え、`GEMINI_API_KEY` を記録にも出力にも書かない（contracts/cli.md）
-- [ ] T038 [US2] 使える URL ごとの最新の成功した取得の抽出から FR-005 の項目を作り、公式サイトの項目を使える URL から作り、食い違う値をすべて持ち、抽出のない取得で止まる処理を `data/src/yamagoya_data/build.py` に加え、`dataset.csv` に値の列を加える（data-model.md の「値の決め方」）
+- [ ] T038 [US2] 使える URL ごとの最新の成功した取得の抽出から FR-005 の項目を作り、公式サイトの項目を使える URL から作り、食い違う値をすべて持ち、抽出のない取得で止まる処理を `data/src/yamagoya_data/build.py` に加え、「段階ごとの出力」の US2 の段階で書き出す（data-model.md の「値の決め方」）
 - [ ] T039 [US2] 施設と指定した日から `営業`・`休み`・`要確認` と理由を決める判定を `data/src/yamagoya_data/periods.py` に作る（data-model.md の「指定した日の営業」）
 - [ ] T040 [US2] `schema` で `data/schema/` の JSON Schema を作り直してコミットする
 
@@ -143,6 +143,21 @@ plan.md の Source Code のとおり、`data/` の Python プロジェクトに�
 
 - [ ] T043 [P] Install と Usage に、`data/` のセットアップと quickstart.md のコマンドを `README.md` に書く（Standard Readme の節だけを使う）
 - [ ] T044 quickstart.md の1.を実行し、すべて成功し `data/schema/` に差分がないことを確かめる
+- [ ] T045 quickstart.md の2.を、出典の規約の確認と施設の規約の確認を取得の前に人が記録してから、実データで手で行い、期待する結果（SC-001 の収録率90%以上、SC-002、SC-003 の30件の照合、SC-004、SC-007）を確かめる。実データと出力はコミットしない（`specs/001-kanto-mountain-hut-dataset/quickstart.md`）
+
+---
+
+## 段階ごとの出力
+
+最終の形は contracts/dataset.md とする。ユーザー機能の PR ごとに、出す項目をその形のとおりに出し、まだ出さない項目は出力にも JSON Schema にも含めない。FR-005 の項目の空の配列は `取れなかった` を意味するので、US1 では空の配列で代わりにしない。
+
+| 段階 | `dataset.json` | `dataset.csv` |
+|---|---|---|
+| US1 | `schema_version`、`generated_at`、施設の `id`、`names`、`type`、`prefectures`、`mountain_areas`、`positions`、`status_tags`（すべて出典付き） | US1 の項目の値の列 |
+| US2 | US1 に FR-005 の項目（`business_period`、`lodging`、`reservation_required`、`official_site`、`booking_links`）を加える | US2 の項目の値の列を加える |
+| US3 | 変えない | すべての項目に出典の列を加え、contracts/dataset.md の形にする |
+
+`excluded.json` と `evaluation.json` は US1 で最終の形にする。
 
 ---
 
@@ -223,4 +238,5 @@ PR が400行を超える場合は、ユーザー機能をさらに小さな振�
 - [P] は、別のファイルで、未完了のタスクに依存しないもの
 - [Story] は、タスクとユーザー機能の対応を示す
 - 実データと API キーはコミットしない（テストの固定の入力は手で作る）
+- 新しいサブコマンドや構成を加える PR では、同じ PR で `AGENTS.md` も更新する
 - 設計書にない振る舞いを見つけたら、実装を進めずに spec の未決事項に書いて人間に確認する
