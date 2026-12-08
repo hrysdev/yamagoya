@@ -12,7 +12,7 @@
 
 **Language/Version**: Python 3.15（mise で固定）
 
-**Primary Dependencies**: pydantic v2、Typer、httpx、Protego、selectolax、pypdf、PyYAML、platformdirs、google-genai。dev 依存は Ruff、ty、pytest、RESPX。
+**Primary Dependencies**: pydantic v2、Typer、httpx、selectolax、pypdf、PyYAML、platformdirs、google-genai。dev 依存は Ruff、ty、pytest、RESPX。
 
 **Storage**: リポジトリの外の作業データの置き場所。人が書く記録は YAML、機械が書く記録は JSON Lines、取得した原文は HTML・PDF。
 
@@ -72,7 +72,7 @@ data/
 │   ├── config.py             # 環境変数と作業データの置き場所
 │   ├── models.py             # 記録と出力の型
 │   ├── storage.py            # 記録と原文の読み書き
-│   ├── env_list.py           # 環境省の一覧表の読み取り
+│   ├── moe_list.py           # 環境省の一覧表の読み取り
 │   ├── fetcher.py            # 取得、robots.txt、転送
 │   ├── llm.py                # Gemini API の窓口
 │   ├── extraction.py         # 抽出と引用の照合

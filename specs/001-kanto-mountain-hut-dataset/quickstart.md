@@ -26,7 +26,7 @@ git diff --exit-code data/schema
 
 `yd` は `uv run --project data yamagoya-data` の略。実データはコミットしない。
 
-1. 環境省の一覧表の PDF を保存し、`yd import-env-list <PDF>`
+1. 環境省の一覧表の PDF を保存し、`yd import-moe-list <PDF>`
 2. 都県・市町村の一覧の施設を候補に加え、候補を施設にまとめ、種別・公式サイト・規約・位置・休業・廃業を記録する。
 3. `yd fetch`、`yd extract`。示された本文の個人の氏名を確かめて記録し、上限で止まったときも含めて、`yd extract` を繰り返す。
 4. `yd build` し、`uvx check-jsonschema --schemafile data/schema/dataset.schema.json <出力先>/dataset.json`
