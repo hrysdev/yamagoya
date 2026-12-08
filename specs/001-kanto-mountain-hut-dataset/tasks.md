@@ -101,7 +101,7 @@ plan.md の Source Code のとおり、`data/` の Python プロジェクトに�
 
 ### Implementation for User Story 2
 
-- [ ] T033 [P] [US2] 施設の個人情報の確認（data-model.md の 施設.個人情報の確認）、抽出の記録（data-model.md の 抽出の記録.状態、抽出の記録.原文、抽出の記録.引用、抽出の記録.適用される年、抽出の記録.営業期間の構造）の型と、出力の `dataset.json` の施設に加える FR-005 の項目（`business_period`、`lodging`、`reservation_required`、`official_site`、`booking_links`。`condition` と `closed_days` の形は contracts/dataset.md）の型を `data/src/yamagoya_data/models.py` に加える
+- [ ] T033 [P] [US2] 施設の個人情報の確認（data-model.md の 施設.個人情報の確認）、抽出の記録（data-model.md の 抽出の記録.取得 ID、抽出の記録.抽出したか、抽出の記録.状態、抽出の記録.原文、抽出の記録.引用、抽出の記録.適用される年、抽出の記録.営業期間の構造）の型と、出力の `dataset.json` の施設に加える FR-005 の項目（`business_period`、`lodging`、`reservation_required`、`official_site`、`booking_links`。`condition` と `closed_days` の形は contracts/dataset.md）の型を `data/src/yamagoya_data/models.py` に加える
 - [ ] T034 [P] [US2] google-genai の構造化出力で値と引用を受け取る窓口を、テストで差し替えられる形で `data/src/yamagoya_data/llm.py` に作り、API の上限を止まる理由として返す。google-genai を `data/pyproject.toml` に加える（research.md の3.）
 - [ ] T035 [US2] 抽出を `data/src/yamagoya_data/extraction.py` に作る: `build` が使う取得のうち抽出の記録がないものを選び、最後に本文を返した URL の LLM への送信の可否と、本文のハッシュに対する個人の氏名の確認で、送る・`見送り` の記録を残す・記録を残さずに一覧で示す、のどれかに分け、送信の可否が記録されていなければ止まる（data-model.md の 施設.規約の確認、施設.個人情報の確認、「抽出の記録」）、送る前に電話番号とメールアドレスを伏せる（research.md の4.）。HTML の予約のリンクの URL は、LLM の応答ではなく、引用を含む `a` 要素の `href` からプログラムで決める（data-model.md の「引用の照合」）。HTML の本文は selectolax で、PDF の本文は pypdf で取り出し、selectolax を `data/pyproject.toml` に加える
 - [ ] T036 [US2] 引用の照合と決まった表記の一覧を `data/src/yamagoya_data/extraction.py` に作る（data-model.md の「引用の照合」）
