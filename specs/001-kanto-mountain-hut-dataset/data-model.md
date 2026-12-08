@@ -125,7 +125,7 @@ SC-001 の比較の一覧の1行ごとに、名前・都県・出典と比較 ID
 
 ## キーとコード
 
-本文の日本語の名前と、記録・出力で使うキーとコードの対応。
+本文の日本語の名前と、記録・出力で使うキーとコードの対応。出力の形は [contracts/dataset.md](contracts/dataset.md) に置き、記録の `facility_id` は出力の `id`、`status` は `status_tags`、候補の `mountain_area` は `mountain_areas` になる。必須かは本文の表と規則に従い、値がないことは、配列なら空の配列、それ以外は `null` で表す。
 
 ### 共通
 
@@ -147,7 +147,7 @@ SC-001 の比較の一覧の1行ごとに、名前・都県・出典と比較 ID
 | 出典の規約の確認 `source_terms_checks` | サイト `site`、規約・ライセンス `terms`、根拠 `basis`、取得の可否 `can_fetch`、保存の可否 `can_store`、robots.txt の URL `robots_url`、robots.txt の判定 `robots_allowed`、確かめた日時 `checked_at` |
 | 候補 `candidates` | 候補 ID `candidate_id`、名前 `name`、都県 `prefecture`、出典 `sources`、山域 `mountain_area`、取り込んだ行 `imported_row`（`pdf_sha256`、`row_number`） |
 | 施設 `facilities` | 施設 ID `facility_id`、候補 ID `candidate_ids`、名前 `names`、種別 `type`、都県 `prefectures`、公式サイト `official_sites`（`url`、`confirmed_at`）、規約の確認 `terms_checks`（`url`、`can_fetch`、`can_store_raw`、`can_send_to_llm`、`basis`、`checked_at`）、個人情報の確認 `privacy_checks`（`body_sha256`、`has_personal_names`、`checked_at`）、位置 `positions`（`lat`、`lon`、`sources`）、休業・廃業 `status`、ほかの情報源で分かった廃業 `other_closure_sources` |
-| 比較の一覧 `comparison_list` | 行は 名前 `name`、都県 `prefecture`、出典 `sources`、比較 ID `comparison_id`。比較 ID ごとに 対象か `scope`（理由 `scope_reason`）、施設 ID `facility_id`、公式サイトの確認 `official_site_check`（根拠 `basis`）、公式に確かめた廃業 `official_closure_sources` |
+| 比較の一覧 `comparison_list` | 行は 名前 `name`、都県 `prefecture`、出典 `sources`、比較 ID `comparison_id`。比較 ID ごとに 対象か `scope` と対象外の理由 `scope_reason`、施設 ID `facility_id`、公式サイトの確認 `official_site_check`（結果 `result` と根拠 `basis`）、公式に確かめた廃業 `official_closure_sources` |
 
 ### 機械が書く記録
 
@@ -163,13 +163,13 @@ FR-005 の項目のキーは、営業期間 `business_period`、宿泊の可否�
 | 項目 | 値とコード |
 |---|---|
 | 可否（`can_` で始まるキーと `robots_allowed`） | `可` は `true`、それ以外は `false` |
+| 行わなかった確認（取得の記録の `checks` の `terms_checked_at`・`robots_url`・`robots_allowed`・`robots_checked_at`） | 未実施は `null` |
 | 種別 | 営業小屋 `staffed_hut`、避難小屋 `emergency_shelter` |
 | 休業・廃業 | 休業 `temporarily_closed`、廃業 `permanently_closed` |
 | 公式サイト | なし `none` |
 | 対象か | 対象 `in_scope`、対象外 `out_of_scope` |
 | 公式サイトの確認 | 使える `usable`、ない `none`、規約で使えない `terms_denied` |
 | 取得の結果 | 成功 `success`、失敗 `failure`、見送り（robots.txt） `skipped_robots`、見送り（規約） `skipped_terms`、見送り（転送先） `skipped_redirect` |
-| 行わなかった確認 | 未実施 `not_performed` |
 | 抽出したか | 抽出した `extracted`、見送り `skipped` |
 | 値の状態 | 値あり `value`、なし（明示） `explicit_none` |
 | 期間の幅 | 上旬 `early`、中旬 `mid`、下旬 `late`、月 `month` |
