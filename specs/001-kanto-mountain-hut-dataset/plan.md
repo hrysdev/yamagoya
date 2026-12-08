@@ -12,11 +12,11 @@
 
 **Language/Version**: Python 3.15（mise で固定）
 
-**Primary Dependencies**: pydantic v2、Typer、httpx、selectolax、pypdf、PyYAML、platformdirs、google-genai。dev 依存は Ruff、ty、pytest、RESPX。
+**Primary Dependencies**: pydantic v2、Typer、httpx、selectolax、pypdf、PyYAML、platformdirs、google-genai。dev 依存は Ruff、ty、pytest。
 
 **Storage**: リポジトリの外の作業データの置き場所。人が書く記録は YAML、機械が書く記録は JSON Lines、取得した原文は HTML・PDF。
 
-**Testing**: pytest。HTTP は RESPX、LLM は差し替えた窓口で、手で作った固定の入力を使う。
+**Testing**: pytest。取得は httpx の `MockTransport`、Gemini は `llm.py` の窓口を差し替え、手で作った固定の入力を使う。
 
 **Target Platform**: 開発者の手元（macOS）
 
@@ -67,7 +67,7 @@ data/
 ├── uv.lock
 ├── schema/                   # 生成した JSON Schema（コミットする）
 ├── src/yamagoya_map_data/
-│   ├── __main__.py
+│   ├── __init__.py
 │   ├── cli.py                # Typer のサブコマンド
 │   ├── config.py             # 環境変数と作業データの置き場所
 │   ├── models.py             # 記録と出力の型
@@ -86,4 +86,4 @@ data/
     └── integration/
 ```
 
-**Structure Decision**: `data/` に Python プロジェクトを1つ置き、後で作る Web アプリ（scope `app`）と分ける。`pyproject.toml` を追加する PR で、`.github/dependabot.yml` と AGENTS.md も更新する。
+**Structure Decision**: `data/` に、自分の `uv.lock` を持つ Python プロジェクトを1つ置き、後で作る Web アプリ（scope `app`）と分ける。名前は AGENTS.md の scope `data` に揃える。Python のプロジェクトが増えたら uv workspace を、JS のパッケージが増えたら pnpm workspace を検討する。`pyproject.toml` を追加する PR で、`.github/dependabot.yml` と AGENTS.md も更新する。
