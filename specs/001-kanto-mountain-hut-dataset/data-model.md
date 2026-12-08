@@ -6,6 +6,8 @@
 
 **出典**は、URL、種類（`施設の公式サイト`・`自治体・国の一覧`・`自治体・国の地図`）、取得か記録の日時を持つ。**出典付きの値**は、値と1つ以上の出典を持つ。日時はタイムゾーン付きの ISO 8601 にする。
 
+記録と出力の項目名と決まった値（列挙）は、英語の snake_case にする。対応は「キーとコード」に置く。出典から取った値（名前、都県、山域、原文、引用など）は、書かれたまま持つ。
+
 ## 人が書く記録
 
 ### 出典の規約の確認
@@ -120,3 +122,58 @@ SC-001 の比較の一覧の1行ごとに、名前・都県・出典と比較 ID
 5. 期間の端の幅の中にある → `要確認`（理由: 日付の幅）
 6. 休業日が原文でしか分からない → `要確認`（理由: 休業日）
 7. それ以外 → `営業`
+
+## キーとコード
+
+本文の日本語の名前と、記録・出力で使うキーとコードの対応。
+
+### 共通
+
+| 名前 | キー |
+|---|---|
+| 出典 | `sources`（1件は `url`、`kind`、`retrieved_at`） |
+| 出典付きの値 | `value`、`sources` |
+
+| 出典の種類 | コード |
+|---|---|
+| 施設の公式サイト | `official_site` |
+| 自治体・国の一覧 | `government_list` |
+| 自治体・国の地図 | `government_map` |
+
+### 人が書く記録
+
+| 記録 | 項目とキー |
+|---|---|
+| 出典の規約の確認 `source_terms_checks` | サイト `site`、規約・ライセンス `terms`、根拠 `basis`、取得の可否 `can_fetch`、保存の可否 `can_store`、robots.txt の URL `robots_url`、robots.txt の判定 `robots_allowed`、確かめた日時 `checked_at` |
+| 候補 `candidates` | 候補 ID `candidate_id`、名前 `name`、都県 `prefecture`、出典 `sources`、山域 `mountain_area`、取り込んだ行 `imported_row`（`pdf_sha256`、`row_number`） |
+| 施設 `facilities` | 施設 ID `facility_id`、候補 ID `candidate_ids`、名前 `names`、種別 `type`、都県 `prefectures`、公式サイト `official_sites`（`url`、`confirmed_at`）、規約の確認 `terms_checks`（`url`、`can_fetch`、`can_store_raw`、`can_send_to_llm`、`basis`、`checked_at`）、個人情報の確認 `privacy_checks`（`body_sha256`、`has_personal_names`、`checked_at`）、位置 `positions`（`lat`、`lon`、`sources`）、休業・廃業 `status`、ほかの情報源で分かった廃業 `other_closure_sources` |
+| 比較の一覧 `comparison_list` | 行は 名前 `name`、都県 `prefecture`、出典 `sources`、比較 ID `comparison_id`。比較 ID ごとに 対象か `scope`（理由 `scope_reason`）、施設 ID `facility_id`、公式サイトの確認 `official_site_check`（根拠 `basis`）、公式に確かめた廃業 `official_closure_sources` |
+
+### 機械が書く記録
+
+| 記録 | 項目とキー |
+|---|---|
+| 取得の記録 `fetches` | 取得 ID `fetch_id`、施設 ID `facility_id`、URL `url`、日時 `fetched_at`、結果 `result`、最後に本文を返した URL `final_url`、原文の置き場所 `raw_path`、確認 `checks`（`url`、`terms_checked_at`、`robots_url`、`robots_allowed`、`robots_checked_at`） |
+| 抽出の記録 `extractions` | 取得 ID `fetch_id`、抽出したか `status`、FR-005 の項目ごとの値の配列。値は 状態 `state`、原文 `text`、予約のリンクの URL `url`、引用 `quote`、適用される年 `year`、営業期間の構造（期間 `periods`、条件 `condition`、休業日 `closed_days`） |
+
+FR-005 の項目のキーは、営業期間 `business_period`、宿泊の可否と料金 `lodging`、予約の要否 `reservation_required`、公式サイト `official_site`、予約のリンク `booking_links`。
+
+### 決まった値
+
+| 項目 | 値とコード |
+|---|---|
+| 可否（`can_` で始まるキーと `robots_allowed`） | `可` は `true`、それ以外は `false` |
+| 種別 | 営業小屋 `staffed_hut`、避難小屋 `emergency_shelter` |
+| 休業・廃業 | 休業 `temporarily_closed`、廃業 `permanently_closed` |
+| 公式サイト | なし `none` |
+| 対象か | 対象 `in_scope`、対象外 `out_of_scope` |
+| 公式サイトの確認 | 使える `usable`、ない `none`、規約で使えない `terms_denied` |
+| 取得の結果 | 成功 `success`、失敗 `failure`、見送り（robots.txt） `skipped_robots`、見送り（規約） `skipped_terms`、見送り（転送先） `skipped_redirect` |
+| 行わなかった確認 | 未実施 `not_performed` |
+| 抽出したか | 抽出した `extracted`、見送り `skipped` |
+| 値の状態 | 値あり `value`、なし（明示） `explicit_none` |
+| 期間の幅 | 上旬 `early`、中旬 `mid`、下旬 `late`、月 `month` |
+| 曜日 | 月〜日 `mon`・`tue`・`wed`・`thu`・`fri`・`sat`・`sun` |
+| 収録しない理由 | 公式サイトがない `no_official_site`、公式サイトが規約で使えない `official_site_terms_denied`、廃業の根拠が得られない `closure_unverifiable` |
+| 指定した日の営業 | 営業 `open`、休み `closed`、要確認 `uncertain` |
+| 営業の理由 | 廃業 `permanently_closed`、休業 `temporarily_closed`、年の記載なし `no_year`、適用される年 `other_year`、食い違う値 `conflicting_values`、構造なし `no_structure`、条件 `condition`、営業期間の外 `outside_period`、休業日 `closed_day`、日付の幅 `date_range` |
