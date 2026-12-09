@@ -1,12 +1,12 @@
 name: 構想・質問
 description: 実装の予定がない機能の構想、質問、提案
-title: "feat(<scope>): "
+title: "idea(<scope>): "
 labels: ["idea"]
 body:
   - type: markdown
     attributes:
       value: |
-        タイトルは `<type>(<scope>): <要約>`。type と scope は AGENTS.md の表から選ぶ。
+        タイトルは `<type>(<scope>): <要約>`。scope は AGENTS.md の表から選び、全体に関わる場合は省略する。
   - type: textarea
     id: body
     attributes:
