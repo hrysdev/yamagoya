@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        タイトルは `<type>(<scope>): <要約>`。type は `chore` / `refactor` / `test` / `ci` / `docs` から、scope は AGENTS.md の表から選ぶ。
+        タイトルは `<type>(<scope>): <要約>`。type は `chore` / `refactor` / `test` / `ci` / `docs` から、scope は AGENTS.md の表から選び、複数の範囲にまたがる場合は省略してよい。
   - type: textarea
     id: what
     attributes:
