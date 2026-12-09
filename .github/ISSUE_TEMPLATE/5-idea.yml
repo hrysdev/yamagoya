@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        タイトルは `<type>(<scope>): <要約>`。scope は AGENTS.md の表から選び、全体に関わる場合は省略する。
+        タイトルは `idea(<scope>): <要約>`。scope は AGENTS.md の表から選び、複数の範囲にまたがる場合は省略してよい。
   - type: textarea
     id: body
     attributes:
