@@ -1,0 +1,20 @@
+name: 構想・質問
+description: 実装の予定がない機能の構想、質問、提案
+title: "idea(<scope>): "
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        タイトルは `idea(<scope>): <要約>`。scope は AGENTS.md の表から選び、複数の範囲にまたがる場合は省略してよい。
+  - type: textarea
+    id: body
+    attributes:
+      label: 内容
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 背景
+      description: なぜ必要か、何に困っているか

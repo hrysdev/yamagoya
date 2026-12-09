@@ -25,7 +25,7 @@ Claude Code では `/speckit-<名前>`、Codex では `$speckit-<名前>` で呼
 
 ## ツール管理
 
-ツールはグローバルにインストールしない。`uv tool install`、`npm install -g`、`pip install` は使わない。ランタイム（Python、Node.js、uv、pnpm）のバージョンは mise で固定する。lint・format・test のツールは、uv や pnpm の dev 依存としてプロジェクト内に固定する。たまにしか使わない CLI は、インストールせずに都度実行する。Spec Kit の CLI は `uvx --from specify-cli==1.4.8 specify <command>` で実行する。
+ツールはグローバルにインストールしない。`uv tool install`、`npm install -g`、`pip install` は使わない。ランタイム（Python、Node.js、uv、pnpm）のバージョンは mise で固定する。lint・format・型検査・test のツールは、uv や pnpm の dev 依存としてプロジェクト内に固定する。たまにしか使わない CLI は、インストールせずに都度実行する。Spec Kit の CLI は `uvx --from specify-cli==1.4.8 specify <command>` で実行する。
 
 依存の更新は Dependabot で行う。依存のマニフェスト（`pyproject.toml`、`package.json`）や GitHub Actions のワークフローを初めて追加する PR で、同じ PR で `.github/dependabot.yml` にそのエコシステムを追加する。
 
@@ -59,6 +59,7 @@ type には変更の種類を、scope には変更した範囲を、それぞれ
 | `test` | テストを追加・修正する |
 | `chore` | 設定・依存関係などを変更する |
 | `ci` | CI の設定を変更する |
+| `idea` | 構想・質問の Issue を立てる（Issue だけで使う） |
 
 | scope | 範囲 |
 |---|---|
@@ -72,9 +73,9 @@ type には変更の種類を、scope には変更した範囲を、それぞれ
 
 ### Issue
 
-Issue は `.github/ISSUE_TEMPLATE/` にあるフォームの項目に沿って書く。フォームには、機能の実装、設計書の追加・変更、不具合の報告、その他のタスクの4種類がある。種類に応じたラベル（`feat`・`spec`・`fix`・`task`）を付ける。フォームから作ると、このラベルは自動で付く。範囲のラベル（`data`・`app`）は、該当する場合に手で付ける。
+Issue は `.github/ISSUE_TEMPLATE/` にあるフォームの項目に沿って書く。フォームには、機能の実装、設計書の追加・変更、不具合の報告、その他のタスク、構想・質問の5種類がある。種類に応じたラベル（`feat`・`spec`・`fix`・`task`・`idea`）を付ける。フォームから作ると、このラベルは自動で付く。範囲のラベル（`data`・`app`）は、該当する場合にメンテナーが手で付ける。
 
-機能の Issue には、どの設計書のどの要件を実装するのかを書く。実装の予定がない機能の構想は、設計書には書かず、Issue に残す。設計書がまだない機能は実装に入れないので、先に設計書の追加・変更の Issue を立てる。
+機能の Issue には、どの設計書のどの要件を実装するのかを書く。実装の予定がない機能の構想は、設計書には書かず、構想・質問の Issue に残す。設計書がまだない機能は実装に入れないので、先に設計書の追加・変更の Issue を立てる。
 
 ### PR
 
@@ -114,4 +115,4 @@ Issue を閉じるのは PR の役目なので、コミットでは `Refs` で�
 
 force push は、自分の PR のブランチを rebase したときに限り `--force-with-lease` で行ってよい。それ以外の force push は、先に人間に確認する。
 
-秘密情報と実データ（OSM や公式サイトから取得したデータ）はコミットしない。`--no-verify` でフックを回避しない。
+秘密情報と実データはコミットしない。実データは、外部から取得したデータと、それから作ったものを指す。テストの固定の入力は手で作り、取得したデータの写しを使わない。`--no-verify` でフックを回避しない。
