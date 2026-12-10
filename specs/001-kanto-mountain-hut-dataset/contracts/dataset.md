@@ -9,7 +9,7 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
 ```json
 {
   "schema_version": "1",
-  "generated_at": "2027-05-01T10:00:00+09:00",
+  "batch_started_at": "2027-05-01T10:00:00+09:00",
   "facilities": [
     {
       "id": "hut-0001",
@@ -42,7 +42,7 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
 | キー | 型 | 内容 |
 |---|---|---|
 | `schema_version` | 文字列 | 出力の形の版。 |
-| `generated_at` | 日時 | `build` した日時。 |
+| `batch_started_at` | 日時 | データセットを作ったバッチを始めた日時。 |
 | `facilities[]` | 配列 | 収録する施設。 |
 | `id` | 文字列 | 施設 ID（記録の `facility_id`）。 |
 | `names`、`prefectures` | 出典付きの値の配列（1件以上） | 名前（1つ目が代表）と都県。 |
@@ -52,7 +52,7 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
 | `status` | 出典付きの値 | 休業のコード（`temporarily_closed`）。休業でなければ `null`。 |
 | FR-005 の項目 | 抽出した値の配列 | 空なら取れなかった。 |
 
-抽出した値は、`text`（原文）、`year`（数か `null`、FR-010）、`sources` を持ち、引用で裏づけた値は `quote` を持つ（`official_site` は使える URL から作るので持たない）。`booking_links` は `url` を、`business_period` は次も持つ。
+抽出した値は、`text`（原文）、`year`（数か `null`、FR-010）、`sources` を持ち、引用で裏づけた値は `quote` を持つ（`official_site` は公式サイトの URL から作るので持たない）。`booking_links` は `url` を、`business_period` は次も持つ。
 
 - `periods`: 期間の配列。`start`・`end` は `month`（1〜12）、`year`（その端に年が書かれていれば数、なければ `null`）、`part`（コード）、`day` を持つ。日が書かれていれば `part` は `day` で `day` は1〜31、そうでなければ `part` は `early`・`mid`・`late`・`month` で `day` は `null`。
 - `condition`: 条件がなければ `null`。`text` は原文、`ranges` は適用される範囲（`periods` と同じ形の配列）で、範囲が書かれていなければ `null`。

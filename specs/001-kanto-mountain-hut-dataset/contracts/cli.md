@@ -7,7 +7,7 @@
 | 環境変数 | 内容 |
 |---|---|
 | `YAMAGOYA_DATA_DIR` | 作業データの置き場所。既定は platformdirs の利用者のデータの置き場所。 |
-| `GEMINI_API_KEY` | `extract` で使う。記録にも出力にも書かない。 |
+| `GEMINI_API_KEY` | `build` で使う。記録にも出力にも書かない。 |
 
 サブコマンドは、作業データの置き場所の次のパスで記録と原文を読み書きする。人が書く記録は、人がこのパスに置く。記録の形は [data-model.md](../data-model.md) に従う。
 
@@ -17,17 +17,15 @@
 | 候補 | `records/candidates.yaml` |
 | 施設 | `records/facilities.yaml` |
 | 比較の一覧 | `records/comparison_list.yaml` |
-| 取得の記録 | `records/fetches.jsonl` |
-| 抽出の記録 | `records/extractions.jsonl` |
-| 取得した原文 | `raw/<取得 ID>.<拡張子>` |
+| 取得の記録 | `runs/<バッチ ID>/fetches.jsonl` |
+| 抽出の記録 | `runs/<バッチ ID>/extractions.jsonl` |
+| 取得した原文 | `runs/<バッチ ID>/raw/<取得 ID>.<拡張子>` |
 
-終了コードは、0 が成功、1 が処理を止めた（記録の不足、API の上限など。理由を標準エラーに出す）、2 が引数の誤り。
+終了コードは、0 が成功、1 が処理を止めた（記録の不足、API の上限、公式サイトの URL の取得の失敗など。理由を標準エラーに出す）、2 が引数の誤り。
 
 | サブコマンド | 内容 |
 |---|---|
 | `import-moe-list --url <URL>` | 環境省の一覧表の PDF を取得し、関東の行を1行ごとに候補にする。取得の前に、URL のサイトの出典の規約の確認が `使える` で、robots.txt が URL の取得を許すかを確かめ、どちらかでなければ止まる。候補の出典は、PDF の URL（種類は `自治体・国の一覧`）と取得した日時にする。取り込み済みの行は飛ばす。 |
-| `fetch [--facility <ID>]` | 公式サイトの URL と取得するページを取得する。使えない URL と転送先は見送る（[data-model.md](../data-model.md) の「取得の記録」）。同じホストへは5秒以上の間隔を空けて取得する。 |
-| `extract [--facility <ID>] [--model <モデル>]` | `build` が使う取得から値を取り出し、引用を照合する。LLM に送れない取得は見送りとして記録し、送れるが個人の氏名を確かめていない取得は一覧で示す。API の上限で止まったら、次の実行で続きから再開する。 |
-| `build [--output-dir <DIR>]` | データセットと収録しなかった施設の記録を出力する。既定の出力先は作業データの置き場所の `output/`（[dataset.md](dataset.md)）。取得や抽出がそろっていなければ止まる。 |
+| `build [--resume] [--model <モデル>] [--output-dir <DIR>]` | 1回のバッチで、公式サイトの取得、値の取り出し、出力を通す（[data-model.md](../data-model.md) の「バッチ」）。データセットと収録しなかった施設の記録を、既定では作業データの置き場所の `output/` に出力する（[dataset.md](dataset.md)）。API の上限で止まったら、`--resume` で最後のバッチを続きから再開する。再開するバッチがなければ止まる。 |
 | `evaluate [--dataset-dir <DIR>] [--output <PATH>]` | 比較の一覧と `<DIR>/dataset.json`（既定は `build` の既定の出力先）で収録率を出す（SC-001）。収録数は、その `dataset.json` に施設 ID が載っているかで数える。既定の出力先は `<DIR>/evaluation.json`。比較の一覧の行の出典に規約の確認がなければ止まる（[data-model.md](../data-model.md) の「比較の一覧」）。 |
 | `schema [--output-dir <DIR>]` | 出力の JSON Schema を書き出す。既定は `data/schema/`。 |
