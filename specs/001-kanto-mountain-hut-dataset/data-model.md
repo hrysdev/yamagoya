@@ -29,8 +29,8 @@
       sources: [{url: "https://example.lg.jp/huts", kind: government_list, retrieved_at: "2027-04-01T09:00:00+09:00"}]
   official_site: {url: "https://hut.example.jp/", confirmed_at: "2027-04-05T09:00:00+09:00"}
   pages: ["https://hut.example.jp/season"]
-  terms_checks:
-    - {url: "https://hut.example.jp/", can_fetch: true, can_store_raw: true, can_send_to_llm: true, basis: "利用規約に禁止の記載なし", checked_at: "2027-04-05T09:00:00+09:00"}
+  terms_check: {usable: true, basis: "利用規約に禁止の記載なし", checked_at: "2027-04-05T09:00:00+09:00"}
+  privacy_check: {has_personal_names: false, checked_at: "2027-04-05T09:00:00+09:00"}
 ```
 
 **出典**は、URL、種類（`施設の公式サイト`・`自治体・国の一覧`・`自治体・国の地図`）、取得した日時（`retrieved_at`）を持つ。人が書く出典でも、記録した日時ではなく、資料を取得した日時を書く。**出典付きの値**は、値と1つ以上の出典を持つ。日時はタイムゾーン付きの ISO 8601 にする。
@@ -48,12 +48,10 @@
 | サイト | ○ | 出典の URL のスキームとホスト。出典はこれで記録と結びつく。 |
 | 規約・ライセンス | ○ | 適用される規約・ライセンスの名前か URL。 |
 | 根拠 | ○ | 判断の根拠。 |
-| 取得の可否 | ○ | |
-| 保存の可否 | ○ | |
-| robots.txt の URL | ○ | |
-| robots.txt の判定 | ○ | 出典に使う URL ごとに、URL、取得を許すか、確かめた日時。 |
+| 使えるか | ○ | `使える`（取得と保存を許す）か `使えない`。 |
 | 確かめた日時 | ○ | |
-出典は URL のサイトでこの記録と結びつく。取得と保存が `可` のサイトで、robots.txt の判定がその URL の取得を許す出典だけを使う。判定にその URL がなければ記録の不足とする。取り込み・収録・比較の一覧は、すべてこの規則で出典を判定する。
+
+出典は URL のサイトでこの記録と結びつく。`使える` のサイトの出典だけを使う。取り込み・収録・比較の一覧は、すべてこの規則で出典を判定する。robots.txt は記録せず、プログラムが取得するときに確かめる（[contracts/cli.md](contracts/cli.md) の `import-moe-list`）。
 
 ### 候補
 
@@ -65,7 +63,7 @@ FR-007b の出典で見つけた施設。環境省の一覧表の候補は `impo
 | 名前・都県 | ○ | 出典に書かれたまま。 |
 | 出典 | ○ | 公式サイトなら施設の規約の確認、ほかは出典の規約の確認を参照する。 |
 | 山域 | | 環境省の一覧表の山域の分類（FR-002b）。 |
-| 取り込んだ行 | | 環境省の一覧表の候補だけ。PDF のハッシュと行の番号。同じ行を二重に取り込まない。 |
+| 取り込んだ行 | | 環境省の一覧表の候補だけ。取得した PDF のハッシュと行の番号。同じ行を二重に取り込まない。 |
 
 ### 施設
 
@@ -80,8 +78,8 @@ FR-007b の出典で見つけた施設。環境省の一覧表の候補は `impo
 | 都県 | ○ | 出典付きの値の一覧（FR-002a）。候補にない都県は人が加える。 |
 | 公式サイト | ○ | 1つの URL と公式サイトと確かめた日時か、`なし`（FR-001b）。 |
 | 取得するページ | | 営業期間などが別のページにあるときの、公式サイトの中のページの URL の一覧。公式サイトの URL で始まる URL に限り、そうでない URL があれば記録の不足とする。 |
-| 規約の確認 | 公式サイトがあれば○ | URL ごとに、取得・原文の保存の可否、LLM への送信の可否（`extract` が送るかを決める取得の、最後に本文を返した URL では必須）、根拠、確かめた日時。 |
-| 個人情報の確認 | | 取得した本文ごとに、本文のハッシュ、個人の氏名が載っているか、確かめた日時（[research.md](research.md) の4.）。 |
+| 規約の確認 | 公式サイトがあれば○ | 公式サイトごとに1回。`使える`（取得・原文の保存・LLM への送信をすべて許す）か `使えない`、根拠、確かめた日時。 |
+| 個人情報の確認 | 規約が `使える` なら○ | 公式サイトごとに1回。個人の氏名が載っているか、確かめた日時（[research.md](research.md) の4.）。 |
 | 位置 | | 緯度・経度の出典付きの値の一覧（FR-009）。 |
 | 休業・廃業 | | `休業` か `廃業` の出典付きの値。出典は FR-007b の出典。`休業` は出力の状態になり（FR-007c）、`廃業` の施設は収録しない（FR-007d）。 |
 
@@ -191,9 +189,9 @@ SC-001 の比較の一覧の1行ごとに、次を持つ。同じ施設の行に
 
 | 記録 | 項目とキー |
 |---|---|
-| 出典の規約の確認 `source_terms_checks` | サイト `site`、規約・ライセンス `terms`、根拠 `basis`、取得の可否 `can_fetch`、保存の可否 `can_store`、robots.txt の URL `robots_url`、robots.txt の判定 `robots_checks`（`url`、`allowed`、`checked_at`）、確かめた日時 `checked_at` |
+| 出典の規約の確認 `source_terms_checks` | サイト `site`、規約・ライセンス `terms`、根拠 `basis`、使えるか `usable`、確かめた日時 `checked_at` |
 | 候補 `candidates` | 候補 ID `candidate_id`、名前 `name`、都県 `prefecture`、出典 `sources`、山域 `mountain_area`、取り込んだ行 `imported_row`（`pdf_sha256`、`row_number`） |
-| 施設 `facilities` | 施設 ID `facility_id`、候補 ID `candidate_ids`、名前 `names`、種別 `type`、都県 `prefectures`、公式サイト `official_site`（`url`、`confirmed_at`）、取得するページ `pages`、規約の確認 `terms_checks`（`url`、`can_fetch`、`can_store_raw`、`can_send_to_llm`、`basis`、`checked_at`）、個人情報の確認 `privacy_checks`（`body_sha256`、`has_personal_names`、`checked_at`）、位置 `positions`（`lat`、`lon`、`sources`）、休業・廃業 `status` |
+| 施設 `facilities` | 施設 ID `facility_id`、候補 ID `candidate_ids`、名前 `names`、種別 `type`、都県 `prefectures`、公式サイト `official_site`（`url`、`confirmed_at`）、取得するページ `pages`、規約の確認 `terms_check`（`usable`、`basis`、`checked_at`）、個人情報の確認 `privacy_check`（`has_personal_names`、`checked_at`）、位置 `positions`（`lat`、`lon`、`sources`）、休業・廃業 `status` |
 | 比較の一覧 `comparison_list` | 行は 名前 `name`、都県 `prefecture`、出典 `sources`、比較 ID `comparison_id`。比較 ID ごとに 対象か `scope` と対象外の理由 `scope_reason`、施設 ID `facility_id` |
 
 ### 機械が書く記録
@@ -209,7 +207,7 @@ FR-005 の項目のキーは、営業期間 `business_period`、宿泊の可否�
 
 | 項目 | 値とコード |
 |---|---|
-| 可否（`can_` で始まるキー、`robots_allowed`、`allowed`） | `可` は `true`、それ以外は `false` |
+| 真偽（`usable`、`has_personal_names`、`robots_allowed`） | `使える`・載っている・許すは `true`、それ以外は `false` |
 | 行わなかった確認（取得の記録の `checks` の `terms_checked_at`・`robots_url`・`robots_allowed`・`robots_checked_at`） | 未実施は `null` |
 | 種別 | 営業小屋 `staffed_hut`、避難小屋 `emergency_shelter` |
 | 休業・廃業 | 休業 `temporarily_closed`、廃業 `permanently_closed` |
