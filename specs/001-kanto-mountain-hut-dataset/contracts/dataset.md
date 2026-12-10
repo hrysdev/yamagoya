@@ -61,7 +61,7 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
 
 ## `excluded.json`
 
-収録しなかった施設の一覧 `excluded`（`id`、`names` と `prefectures`（出典付きの値の配列。使えない出典を除いたもの）、`reason`（コード））と、見つけた施設の数 `found`、理由ごとの件数と割合 `by_reason`（`reason`、`count`、`ratio` = `count / found`）を持つ（FR-001c）。`by_reason` は、件数が0の理由も含めて3つの理由をすべて持ち、`found` が0なら `ratio` は `null`。
+収録しなかった施設の一覧 `excluded`（`id`（施設 ID。公式サイトのない候補は `null`）、`candidate_ids`（まとまった候補の ID）、`names` と `prefectures`（出典付きの値の配列。使えない出典を除いたもの）、`reason`（コード））と、見つけた施設の数 `found`、理由ごとの件数と割合 `by_reason`（`reason`、`count`、`ratio` = `count / found`）を持つ（FR-001c）。`by_reason` は、件数が0の理由も含めて3つの理由をすべて持ち、`found` が0なら `ratio` は `null`。
 
 ## `evaluation.json`
 
