@@ -29,7 +29,7 @@ git diff --exit-code data/schema
 公式サイト以外の出典（環境省・都県・市町村の一覧、位置の出典）は、取得の前に規約・ライセンスと robots.txt を確かめて記録し、取得と保存がともに `可` で robots.txt が取得を許す場合に限り、取得・保存する（[data-model.md](data-model.md) の「出典の規約の確認」）。
 
 1. 環境省の一覧表のサイトの規約・ライセンスと robots.txt を確かめて出典の規約の確認に記録してから、PDF を保存し、`yd import-moe-list <PDF> --url <PDF の URL> --retrieved-at <取得日時>`
-2. 記録は [contracts/cli.md](contracts/cli.md) の記録のパスに置く。都県・市町村の一覧と位置の出典（地理院地図など）も、取得する前に同じように規約と robots.txt を記録してから、施設を候補に加え、候補を施設にまとめ、種別・公式サイト・規約・位置・休業・廃業を記録する。
+2. 記録は [contracts/cli.md](contracts/cli.md) の記録のパスに置く。都県・市町村の一覧と位置の出典（地理院地図など）も、取得する前に同じように規約と robots.txt を記録してから、施設を候補に加え、候補を施設にまとめ、種別・公式サイト・取得するページ・規約・位置・休業・廃業を記録する。
 3. `yd fetch`、`yd extract`。示された本文の個人の氏名を確かめて記録し、上限で止まったときも含めて、`yd extract` を繰り返す。
 4. `yd build` し、`uvx check-jsonschema --schemafile data/schema/dataset.schema.json <出力先>/dataset.json`。`dataset.csv` を名前と都県で並べ、同じ施設が2行ないことと、都県に関東の1都6県がない施設がないことを、出典と照らして確かめる。
 5. 比較の一覧を記録し（比較 ID ごとに、対象か（関東の営業小屋・避難小屋で、規約で使える公式サイトがあり、廃業が公式に確かめられていないか）と施設 ID）、`yd evaluate`
