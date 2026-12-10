@@ -18,7 +18,7 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
       "prefectures": [{"value": "栃木県", "sources": [{"url": "https://example.lg.jp/huts", "kind": "government_list", "retrieved_at": "2027-04-01T09:00:00+09:00"}]}],
       "mountain_areas": [{"value": "日光･那須", "sources": [{"url": "https://www.env.go.jp/nature/list.pdf", "kind": "government_list", "retrieved_at": "2027-03-20T10:00:00+09:00"}]}],
       "positions": [{"lat": 36.8, "lon": 139.1, "sources": [{"url": "https://maps.gsi.go.jp/", "kind": "government_map", "retrieved_at": "2027-04-02T09:00:00+09:00"}]}],
-      "status_tags": [],
+      "status": null,
       "business_period": [
         {
           "text": "2027年の営業期間 6月下旬〜10月下旬（11月は天候により延長）、水曜定休",
@@ -49,7 +49,7 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
 | `type` | 出典付きの値 | 種別のコード。 |
 | `mountain_areas` | 出典付きの値の配列 | 候補の `mountain_area`。空なら取れなかった。 |
 | `positions` | 配列 | `lat`・`lon`（数）と `sources`。空なら取れなかった。 |
-| `status_tags` | 出典付きの値の配列 | 記録の `status`（休業・廃業のコード）。なければ空。 |
+| `status` | 出典付きの値 | 休業・廃業のコード。どちらでもなければ `null`。 |
 | FR-005 の項目 | 抽出した値の配列 | 空なら取れなかった。 |
 
 抽出した値は、`text`（原文）、`year`（数か `null`、FR-010）、`sources` を持ち、引用で裏づけた値は `quote` を持つ（`official_site` は使える URL から作るので持たない）。`booking_links` は `url` を、`business_period` は次も持つ。
