@@ -83,8 +83,7 @@ FR-007b の出典で見つけた施設。環境省の一覧表の候補は `impo
 | 規約の確認 | 公式サイトがあれば○ | URL ごとに、取得・原文の保存の可否、LLM への送信の可否（`extract` が送るかを決める取得の、最後に本文を返した URL では必須）、根拠、確かめた日時。 |
 | 個人情報の確認 | | 取得した本文ごとに、本文のハッシュ、個人の氏名が載っているか、確かめた日時（[research.md](research.md) の4.）。 |
 | 位置 | | 緯度・経度の出典付きの値の一覧（FR-009）。 |
-| 休業・廃業 | | `休業` か `廃業` の出典付きの値。出典は FR-007b の出典（FR-007c）。 |
-| ほかの情報源で分かった廃業 | | FR-007b の出典では確かめられない廃業の情報源。出力せず、収録の判定にだけ使う（FR-007d）。 |
+| 休業・廃業 | | `休業` か `廃業` の出典付きの値。出典は FR-007b の出典。`休業` は出力の状態になり（FR-007c）、`廃業` の施設は収録しない（FR-007d）。 |
 
 ### 比較の一覧
 
@@ -159,13 +158,13 @@ SC-001 の比較の一覧の1行ごとに、次を持つ。同じ施設の行に
 
 公式サイトの URL と取得するページのうち、取得と原文の保存が `可` で、最新の取得が `成功` で、その取得の最後に本文を返した URL もいま取得と原文の保存が `可` のものを「使える URL」とする。最新の取得が `見送り（robots.txt）`・`見送り（転送先）` の URL は使えない。取得の記録がない `可` の URL と、最新の取得が `失敗` か `見送り（規約）` の `可` の URL があれば、`build` は止まる（取得し直す）。
 
-判定の前に、施設の値に候補の名前・都県・山域を加え、そのあとで、出典付きの値（名前・種別・都県・山域・位置・休業・廃業）から使えない出典を除く。公式サイトの出典は使える URL のときだけ、ほかの出典は「出典の規約の確認」の規則で使えるときだけ使える。出典の規約の確認がない出典か、判定に URL がない出典があれば、`build` は止まる。名前は、施設の記録の順、候補 ID の順に並べ、除いたあとの1つ目を代表の名前とする。出典がすべて除かれた値は捨て、名前・種別・都県のどれかが残らない施設があれば、`build` は止まる（人が出典を直す）。関東の判定、収録の判定、出力は、除いたあとの値を使う。
+判定の前に、施設の値に候補の名前・都県・山域を加え、そのあとで、出典付きの値（名前・種別・都県・山域・位置・休業・廃業）から使えない出典を除く。公式サイトの出典は使える URL のときだけ、ほかの出典は「出典の規約の確認」の規則で使えるときだけ使える。出典の規約の確認がない出典か、判定に URL がない出典があれば、`build` は止まる。名前は、施設の記録の順、候補 ID の順に並べ、除いたあとの1つ目を代表の名前とする。出典がすべて除かれた値は捨て、名前・種別・都県のどれかか、記録にあった `廃業` が残らない施設があれば、`build` は止まる（人が出典を直す）。関東の判定、収録の判定、出力は、除いたあとの値を使う。
 
 関東の施設（都県のどれかが関東の1都6県、FR-002）を、次の順に判定し、最初に当たった理由で収録しない。
 
 1. 公式サイトが `なし` → 「公式サイトがない」
 2. 公式サイトの URL が使える URL でない → 「公式サイトが規約で使えない」
-3. `廃業` のタグがなく、ほかの情報源で分かった廃業があるか、記録に `廃業` があったのに使えない出典を除いて残らなかった → 「廃業の根拠が得られない」
+3. 休業・廃業が `廃業` → 「廃業」
 
 ### 値の決め方（FR-006、FR-009）
 
@@ -194,7 +193,7 @@ SC-001 の比較の一覧の1行ごとに、次を持つ。同じ施設の行に
 |---|---|
 | 出典の規約の確認 `source_terms_checks` | サイト `site`、規約・ライセンス `terms`、根拠 `basis`、取得の可否 `can_fetch`、保存の可否 `can_store`、robots.txt の URL `robots_url`、robots.txt の判定 `robots_checks`（`url`、`allowed`、`checked_at`）、確かめた日時 `checked_at` |
 | 候補 `candidates` | 候補 ID `candidate_id`、名前 `name`、都県 `prefecture`、出典 `sources`、山域 `mountain_area`、取り込んだ行 `imported_row`（`pdf_sha256`、`row_number`） |
-| 施設 `facilities` | 施設 ID `facility_id`、候補 ID `candidate_ids`、名前 `names`、種別 `type`、都県 `prefectures`、公式サイト `official_site`（`url`、`confirmed_at`）、取得するページ `pages`、規約の確認 `terms_checks`（`url`、`can_fetch`、`can_store_raw`、`can_send_to_llm`、`basis`、`checked_at`）、個人情報の確認 `privacy_checks`（`body_sha256`、`has_personal_names`、`checked_at`）、位置 `positions`（`lat`、`lon`、`sources`）、休業・廃業 `status`、ほかの情報源で分かった廃業 `other_closure_sources` |
+| 施設 `facilities` | 施設 ID `facility_id`、候補 ID `candidate_ids`、名前 `names`、種別 `type`、都県 `prefectures`、公式サイト `official_site`（`url`、`confirmed_at`）、取得するページ `pages`、規約の確認 `terms_checks`（`url`、`can_fetch`、`can_store_raw`、`can_send_to_llm`、`basis`、`checked_at`）、個人情報の確認 `privacy_checks`（`body_sha256`、`has_personal_names`、`checked_at`）、位置 `positions`（`lat`、`lon`、`sources`）、休業・廃業 `status` |
 | 比較の一覧 `comparison_list` | 行は 名前 `name`、都県 `prefecture`、出典 `sources`、比較 ID `comparison_id`。比較 ID ごとに 対象か `scope` と対象外の理由 `scope_reason`、施設 ID `facility_id` |
 
 ### 機械が書く記録
@@ -220,4 +219,4 @@ FR-005 の項目のキーは、営業期間 `business_period`、宿泊の可否�
 | 抽出したか | 抽出した `extracted`、見送り `skipped` |
 | 期間の幅 | 上旬 `early`、中旬 `mid`、下旬 `late`、月 `month`、日付 `day` |
 | 曜日 | 月〜日 `mon`・`tue`・`wed`・`thu`・`fri`・`sat`・`sun` |
-| 収録しない理由 | 公式サイトがない `no_official_site`、公式サイトが規約で使えない `official_site_terms_denied`、廃業の根拠が得られない `closure_unverifiable` |
+| 収録しない理由 | 公式サイトがない `no_official_site`、公式サイトが規約で使えない `official_site_terms_denied`、廃業 `permanently_closed` |
