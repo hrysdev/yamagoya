@@ -13,9 +13,12 @@
 
 ## 2. 公式サイト・規約・位置
 
-- **Decision**: 公式サイトの URL、規約の確認、種別、都県、位置は、人が出典とともに記録する。公式サイトの規約は、公式サイトごとに1回確かめ、`使える`（取得・原文の保存・LLM への送信をすべて許す）か `使えない` の1つと、根拠と確かめた日時を記録する。公式サイト以外の出典は、サイトごとに規約・ライセンスの判断だけを、公式サイトと同じく `使える`（取得・原文の保存・LLM への送信をすべて許す）か `使えない` で記録する。位置は地理院地図などの FR-007b の出典から読み取る。robots.txt は、プログラムが取得するとき（公式サイト、環境省の一覧表、都県・市町村の一覧）に確かめ、人は記録しない。
-- **Rationale**: 公式サイトかどうかと規約の読み取りは、機械では確実に判断できない（FR-001b、constitution III）。100施設前後なら人が確かめられる。規約は使い道ごとに分けて記録しても、どれかを許さない公式サイトは使わないので、1つの判断で足りる。robots.txt は機械が読める形なので、取得のたびにプログラムが確かめる方が確実である。民間の地図は FR-007b の出典に当たらず、規約で座標を写すことも禁じられている。
-- **Alternatives considered**: 取得・保存・送信の可否を URL ごとに記録する: 記録と照合の規則が増えるのに、公式サイトの中で規約が分かれることはまずない。
+- **Decision**: 公式サイトの URL、規約の確認、種別、都県は、人が出典とともに記録する。公式サイトの規約は、公式サイトごとに1回確かめ、`使える`（取得・原文の保存・LLM への送信をすべて許す）か `使えない` の1つと、根拠と確かめた日時を記録する。公式サイト以外の出典は、サイトごとに規約・ライセンスの判断だけを、公式サイトと同じく `使える`（取得・原文の保存・LLM への送信をすべて許す）か `使えない` で記録する。位置は人が記録せず、公式サイトの構造解析（4.）で緯度・経度が書かれていれば取り、環境省の一覧表に緯度・経度があれば候補の位置にする（1.）。住所から緯度・経度は求めない。環境省の一覧表に緯度・経度の列があるかは、実装の最初に実データで確かめ、なければ位置は公式サイトだけから取る。robots.txt は、プログラムが取得するとき（公式サイト、環境省の一覧表、都県・市町村の一覧）に確かめ、人は記録しない。
+- **Rationale**: 公式サイトかどうかと規約の読み取りは、機械では確実に判断できない（FR-001b、constitution III）。100施設前後なら人が確かめられる。規約は使い道ごとに分けて記録しても、どれかを許さない公式サイトは使わないので、1つの判断で足りる。robots.txt は機械が読める形なので、取得のたびにプログラムが確かめる方が確実である。位置を人が地図から写すと、作り直すたびに人の作業が要る。緯度・経度が書かれているときだけ取れば、構造解析の照合（数字が引用の中にある）で確かめられる。
+- **Alternatives considered**:
+  - 取得・保存・送信の可否を URL ごとに記録する: 記録と照合の規則が増えるのに、公式サイトの中で規約が分かれることはまずない。
+  - 位置を人が地理院地図から写す: 作り直すたびに人の作業が要る。
+  - 住所から緯度・経度を求める（ジオコーディング）: 変換した位置が出典に書かれた意味かを引用で確かめられず（constitution II）、変換するサービスの規約の確認も増える。民間の地図は FR-007b の出典に当たらない。
 
 ## 3. 公式サイトの取得とバッチ
 
@@ -27,7 +30,7 @@
 
 ## 4. 値の取り出し（構造解析）
 
-- **Decision**: Gemini API の無料枠で、1施設の取得したページの本文をまとめて1回送り、JSON Schema を指定した structured output により、項目ごとに値、引用、引用があったページの URL を返させる。営業期間は、月日の範囲・年・条件・休業日の構造も返させる。照合は、引用がそのページの本文にあることと、年・月・日の数字が引用の中にあることの2つだけにし、当たらない値を捨てる（[data-model.md](data-model.md) の「引用の照合」）。既定のモデルは、無料枠のある最新の Flash-Lite 系にし、引数で変えられるようにする。都県・市町村の一覧も、1ページの本文を1回送り、施設ごとの名前・都県・種別・公式サイトのリンクを同じように返させる（1.）。
+- **Decision**: Gemini API の無料枠で、1施設の取得したページの本文をまとめて1回送り、JSON Schema を指定した structured output により、項目ごとに値、引用、引用があったページの URL を返させる。営業期間は、月日の範囲・年・条件・休業日の構造も返させる。照合は、引用がそのページの本文にあることと、年・月・日と緯度・経度の数字が引用の中にあることの2つだけにし、当たらない値を捨てる（[data-model.md](data-model.md) の「引用の照合」）。既定のモデルは、無料枠のある最新の Flash-Lite 系にし、引数で変えられるようにする。位置は、緯度・経度が書かれていれば、引用とともに返させる。都県・市町村の一覧も、1ページの本文を1回送り、施設ごとの名前・都県・種別・公式サイトのリンクを同じように返させる（1.）。
 - **Rationale**: 利用者が、LLM と引用の照合、無料枠の LLM を選んだ。ページの形式がまちまちで、規則だけでは取り出せない。施設ごとにまとめて送れば、要求は1回のバッチで施設の数（150回ほど）に収まり、ページをまたいだ書き方も読める。2つの照合で、引用が本文にない値と、引用にない年月日を持つ値を捨てられる。値の意味が出典と同じかは、利用者が必ず公式サイトを見ることを前提に、SC-003 で人が確かめる（FR-006）。
 - **Alternatives considered**:
   - ページごとに送る: 要求の数が数千になり、ページをまたいだ書き方を読めない。
@@ -83,9 +86,8 @@
   | 取得先 | 適用される条件 | 結果 |
   |---|---|---|
   | 環境省（山小屋等MAP の一覧表） | 公共データ利用規約（第1.0版） | 複製・保存できる。出典を記録する。 |
-  | 国土地理院（地理院地図） | 公共データ利用規約（第1.0版） | 位置の読み取りに使える。出典を記録する。データセットは公開しない。 |
-  | Gemini API の無料枠 | Gemini API Additional Terms of Service（Unpaid Services） | 送った内容は製品の改善と人によるレビューに使われ、個人情報を送らないよう求める。公開ページの本文だけを、5.のとおり個人情報を除いて送る。Google 検索のグラウンディングは使わない。 |
+    | Gemini API の無料枠 | Gemini API Additional Terms of Service（Unpaid Services） | 送った内容は製品の改善と人によるレビューに使われ、個人情報を送らないよう求める。公開ページの本文だけを、5.のとおり個人情報を除いて送る。Google 検索のグラウンディングは使わない。 |
 
 - **Rationale**: constitution III は、取得先ごとに適用される条件と確認した結果を記録し、plan から参照できるようにすることを求める。施設の公式サイトと都県・市町村の一覧は数が多くサイトごとに条件が違うので、記録に残す。
 
-出典: [環境省 著作権・リンクについて](https://www.env.go.jp/mail.html)、[国土地理院コンテンツ利用規約](https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html)、[Gemini API Additional Terms of Service](https://aistudio.google.com/docs/terms)、[Gemini API rate limits](https://aistudio.google.com/docs/rate-limits)、[Groq rate limits](https://console.groq.com/docs/rate-limits)、[urllib.robotparser（3.15）](https://github.com/python/cpython/blob/3.15/Lib/urllib/robotparser.py)、[HTTPX の転送の扱い](https://www.python-httpx.org/compatibility/#determining-the-next-redirect-request)、[uv init](https://docs.astral.sh/uv/concepts/projects/init/)、[HTTPX transports](https://www.python-httpx.org/advanced/transports/)、[google-genai](https://pypi.org/project/google-genai/)、[Python 3.15 の日程（PEP 790）](https://peps.python.org/pep-0790/)
+出典: [環境省 著作権・リンクについて](https://www.env.go.jp/mail.html)、[Gemini API Additional Terms of Service](https://aistudio.google.com/docs/terms)、[Gemini API rate limits](https://aistudio.google.com/docs/rate-limits)、[Groq rate limits](https://console.groq.com/docs/rate-limits)、[urllib.robotparser（3.15）](https://github.com/python/cpython/blob/3.15/Lib/urllib/robotparser.py)、[HTTPX の転送の扱い](https://www.python-httpx.org/compatibility/#determining-the-next-redirect-request)、[uv init](https://docs.astral.sh/uv/concepts/projects/init/)、[HTTPX transports](https://www.python-httpx.org/advanced/transports/)、[google-genai](https://pypi.org/project/google-genai/)、[Python 3.15 の日程（PEP 790）](https://peps.python.org/pep-0790/)
