@@ -30,7 +30,7 @@ git diff --exit-code data/schema
 
 1. 環境省の一覧表のサイトの規約・ライセンスを確かめて出典の規約の確認に記録してから、`yd import-moe-list --url <PDF の URL>`
 2. 都県・市町村の一覧ごとに、サイトの規約・ライセンスを同じように記録してから、`yd import-list --url <一覧の URL>`
-3. 記録は [contracts/cli.md](contracts/cli.md) の記録のパスに置く。候補を施設にまとめ、種別・公式サイト・公式サイトの規約と個人の氏名の確認・休業・廃業を記録する。
+3. 記録は [contracts/cli.md](contracts/cli.md) の記録のパスに置く。候補を施設にまとめ、種別・公式サイト・公式サイトの規約と個人の氏名の確認・廃業を記録する。
 4. `yd build`。API の上限で止まったら、`yd build --resume` で続きから再開する。
 5. `uvx check-jsonschema --schemafile data/schema/dataset.schema.json <出力先>/dataset.json`。`dataset.json` の施設を名前と都県で並べ、同じ施設が2件ないことと、都県に関東の1都6県がない施設がないことを、出典と照らして確かめる。
 6. 比較の一覧を記録し（比較 ID ごとに、対象か（関東の営業小屋・避難小屋で、規約で使える公式サイトがあり、廃業が公式に確かめられていないか）と施設 ID）、`yd evaluate`
