@@ -47,7 +47,7 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
 | `names`、`prefectures` | 出典付きの値の配列（1件以上） | 名前（1つ目が代表）と都県。 |
 | `type` | 出典付きの値 | 種別のコード。 |
 | `mountain_areas` | 出典付きの値の配列 | 候補の `mountain_area`。空なら取れなかった。 |
-| `positions` | 配列 | `lat`・`lon`（10進の度の数。度分秒で書かれた位置は10進の度に直したもの）と `sources`。候補の `position`（環境省の一覧表）と、公式サイトの構造解析で取った位置。空なら取れなかった。 |
+| `positions` | 配列 | `lat`・`lon`（10進の度の数。度分秒で書かれた位置は10進の度に直したもの）と `sources`。候補の `position`（一覧に書かれた位置）と、公式サイトの構造解析で取った位置。空なら取れなかった。 |
 | `status` | 出典付きの値 | 休業のコード（`temporarily_closed`）。出典は、休業と書かれた公式サイトのページ（[data-model.md](../data-model.md) の「休業の状態」）。休業でなければ `null`。 |
 | FR-005 の項目 | 取り出した値の配列 | 空なら取れなかった。 |
 
