@@ -30,4 +30,4 @@
 | `evaluate [--dataset-dir <DIR>] [--output <PATH>]` | 比較の一覧と `<DIR>/dataset.json`（既定は `build` の既定の出力先）で収録率を出す（SC-001）。収録数は、その `dataset.json` に施設 ID が載っているかで数える。既定の出力先は `<DIR>/evaluation.json`。比較の一覧の行の出典に規約の確認がなければ止まる（[data-model.md](../data-model.md) の「比較の一覧」）。 |
 | `schema [--output-dir <DIR>]` | 出力の JSON Schema を書き出す。既定は `data/schema/`。 |
 
-`import-list` は、取得の前に、URL のサイトの出典の規約の確認が `使える` で、robots.txt が URL の取得を許すかを確かめ、どちらかでなければ止まる。転送は、URL と同じサイトの中で robots.txt が許すときだけ追い、取得が `成功` でなければ止まる。候補の出典は、一覧の URL（種類は `自治体・国の一覧`）と取得した日時にする。
+`import-list` は、取得の前に、URL のサイトの出典の規約の確認が `使える` で、robots.txt が URL の取得を許すかを確かめ、どちらかでなければ止まる。転送は、URL と同じサイトの中で robots.txt が許すときだけ追い、取得が `成功` でなければ止まる。候補の出典は、一覧の URL と取得した日時にする。
