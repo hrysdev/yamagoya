@@ -76,7 +76,7 @@ plan.md の Source Code のとおり、`data/` の Python プロジェクトに�
 - [ ] T021 [P] [US1] 比較の一覧の行（data-model.md の 比較の一覧.名前、比較の一覧.都県、比較の一覧.出典、比較の一覧.比較 ID）と比較 ID ごとの判断（data-model.md の 比較の一覧.対象か、比較の一覧.施設 ID）と、出力の `dataset.json`・`excluded.json`・`evaluation.json` の型を `data/src/yamagoya_data/models.py` に加える（contracts/dataset.md）。`dataset.json` の型は US1 の項目（`schema_version`、`generated_at`、施設の `id`、`names`、`type`、`prefectures`、`mountain_areas`、`positions`、`status`）だけにし、FR-005 の項目は US2 で加えるまで型にも JSON Schema にも含めない（空の配列は `取れなかった` を意味するので、空の配列で代わりにしない）。`excluded.json` と `evaluation.json` は contracts/dataset.md の形のとおりにする
 - [ ] T022 [US1] `import-moe-list <PDF> --url <URL> --retrieved-at <日時>` を `data/src/yamagoya_data/cli.py` に加える（contracts/cli.md）
 - [ ] T023 [US1] 関東の判定、使える URL、収録しない理由、見つけた施設の数と理由ごとの件数・割合を `data/src/yamagoya_data/inclusion.py` に作る（data-model.md の「収録するか」、施設.公式サイト、施設.取得するページ、施設.規約の確認、施設.休業・廃業、施設.ほかの情報源で分かった廃業、spec.md の FR-001c）
-- [ ] T024 [US1] 施設に候補の名前・都県・山域を候補の出典付きで加え（data-model.md の 施設.候補 ID）、`休業`・`廃業` を出典付きのタグにして（data-model.md の 施設.休業・廃業、spec.md の FR-007c）、収録する施設を `dataset.json`・`dataset.csv`・`excluded.json` に書き出す処理を `data/src/yamagoya_data/build.py` に作る。判定と書き出しの前に、施設と候補の出典付きの値から使えない出典を除く。`dataset.json` は T021 の US1 の項目を、`dataset.csv` はその値の列を書き出す（data-model.md の「収録するか」、候補.出典、施設.規約の確認、取得の記録.確認、出典の規約の確認、施設.位置）
+- [ ] T024 [US1] 施設に候補の名前・都県・山域を候補の出典付きで加え（data-model.md の 施設.候補 ID）、`休業`・`廃業` を出典付きの値のまま `status` に出し（data-model.md の 施設.休業・廃業、spec.md の FR-007c）、収録する施設を `dataset.json`・`dataset.csv`・`excluded.json` に書き出す処理を `data/src/yamagoya_data/build.py` に作る。判定と書き出しの前に、施設と候補の出典付きの値から使えない出典を除く。`dataset.json` は T021 の US1 の項目を、`dataset.csv` はその値の列を書き出す（data-model.md の「収録するか」、候補.出典、施設.規約の確認、取得の記録.確認、出典の規約の確認、施設.位置）
 - [ ] T025 [US1] `build [--output-dir <DIR>]` を `data/src/yamagoya_data/cli.py` に加え、`import-moe-list`・`build` を `AGENTS.md` に加える（contracts/cli.md）
 - [ ] T026 [US1] 分母・収録数・収録率・漏れた施設の計算を `data/src/yamagoya_data/evaluation.py` に作り、`evaluate [--dataset-dir <DIR>] [--output <PATH>]` を `data/src/yamagoya_data/cli.py` に加えて `AGENTS.md` にも加える（分母は `対象` の比較 ID の数。比較の一覧の行の出典に確認がなければ止まる。contracts/dataset.md の `evaluation.json`、data-model.md の 比較の一覧.対象か）
 - [ ] T027 [US1] `schema [--output-dir <DIR>]` を `data/src/yamagoya_data/cli.py` に加え、生成した JSON Schema を `data/schema/` にコミットし、`schema` と JSON Schema の差分の確かめ方（quickstart.md の1.）を `AGENTS.md` に加える（contracts/cli.md）
@@ -89,7 +89,7 @@ plan.md の Source Code のとおり、`data/` の Python プロジェクトに�
 
 **Goal**: 公式サイトの本文から FR-005 の項目の値と引用を Gemini で取り出し、本文で裏づけられない値を捨てて、データセットに営業期間・宿泊・予約の要否・公式サイト・予約のリンクを加え、営業期間に指定した日の営業を条件の組み合わせで判定できる構造を持たせる
 
-**Independent Test**: 固定の本文と差し替えた LLM の応答で `extract` と `build` をし、各項目の値が本文と一致すること、`取れなかった` 項目が空の配列になること、営業期間の構造が引用と一致することを確かめる（spec.md の US2 の受け入れシナリオ 1〜4）
+**Independent Test**: 固定の本文と差し替えた LLM の応答で `extract` と `build` をし、各項目の値が、引用が本文にあり期待する値のとおりであること、`取れなかった` 項目が空の配列になること、営業期間の構造が引用と一致することを確かめる（spec.md の US2 の受け入れシナリオ 1〜4）
 
 ### Tests for User Story 2
 
