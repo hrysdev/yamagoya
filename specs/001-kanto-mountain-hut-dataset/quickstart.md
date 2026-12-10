@@ -32,7 +32,7 @@ git diff --exit-code data/schema
 2. 記録は [contracts/cli.md](contracts/cli.md) の記録のパスに置く。都県・市町村の一覧と位置の出典（地理院地図など）も、取得する前に同じように規約と robots.txt を記録してから、施設を候補に加え、候補を施設にまとめ、種別・公式サイト・規約・位置・休業・廃業を記録する。
 3. `yd fetch`、`yd extract`。示された本文の個人の氏名を確かめて記録し、上限で止まったときも含めて、`yd extract` を繰り返す。
 4. `yd build` し、`uvx check-jsonschema --schemafile data/schema/dataset.schema.json <出力先>/dataset.json`。`dataset.csv` を名前と都県で並べ、同じ施設が2行ないことと、都県に関東の1都6県がない施設がないことを、出典と照らして確かめる。
-5. 比較の一覧を記録し（比較 ID ごとに対象か・施設 ID か公式サイトの確認・廃業）、`yd evaluate`
+5. 比較の一覧を記録し（比較 ID ごとに、対象か（関東の営業小屋・避難小屋で、規約で使える公式サイトがあり、廃業が公式に確かめられていないか）と施設 ID）、`yd evaluate`
 
 期待する結果:
 

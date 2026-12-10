@@ -76,7 +76,6 @@ data/
 │   ├── fetcher.py            # 取得、robots.txt、転送
 │   ├── llm.py                # Gemini API の窓口
 │   ├── extraction.py         # 抽出と引用の照合
-│   ├── periods.py            # 指定した日の営業の判定
 │   ├── inclusion.py          # 収録の判定と除外の集計
 │   ├── build.py
 │   └── evaluation.py

@@ -77,4 +77,4 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
 
 ## `evaluation.json`
 
-`evaluate` の出力。分母 `denominator`、収録数 `included`、収録率 `coverage`、漏れた施設の一覧 `missed`（`comparison_id`、`facility_id` か `null`）を持つ。`coverage` は `included / denominator`（分母が0なら `null`）。分母は、比較の一覧の比較 ID のうち、使える出典を持つ行があり、施設 ID があればその施設が、なければ使える行の都県が関東のままで（[data-model.md](../data-model.md) の「比較の一覧」）、`対象` で、公式サイトが使え（施設 ID があれば施設に使える URL があるか、なければ比較の一覧の公式サイトの確認が `使える` か）、公式に確かめた廃業がない（施設 ID があれば施設の `廃業` のタグも見る）ものの数（SC-001）。施設の収録の判定のうち「廃業の根拠が得られない」は分母に影響しない。収録数は、そのうち施設 ID がデータセットに載っているもの。漏れた施設は、残り（施設 ID のないものを含む）。
+`evaluate` の出力。分母 `denominator`、収録数 `included`、収録率 `coverage`、漏れた施設の一覧 `missed`（`comparison_id`、`facility_id` か `null`）を持つ。`coverage` は `included / denominator`（分母が0なら `null`）。分母は、比較の一覧の比較 ID のうち `対象` のものの数（SC-001、[data-model.md](../data-model.md) の「比較の一覧」）。収録数は、そのうち施設 ID がデータセットに載っているもの。漏れた施設は、残り（施設 ID のないものを含む）。
