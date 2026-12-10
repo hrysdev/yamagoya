@@ -49,7 +49,7 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
 | `type` | 出典付きの値 | 種別のコード。 |
 | `mountain_areas` | 出典付きの値の配列 | 候補の `mountain_area`。空なら取れなかった。 |
 | `positions` | 配列 | `lat`・`lon`（数）と `sources`。空なら取れなかった。 |
-| `status` | 出典付きの値 | 休業のコード（`temporarily_closed`）。休業でなければ `null`。 |
+| `status` | 出典付きの値 | 休業のコード（`temporarily_closed`）。出典は、休業と記録した出典と、休業と書かれた公式サイトのページ（[data-model.md](../data-model.md) の「休業の状態」）。休業でなければ `null`。 |
 | FR-005 の項目 | 取り出した値の配列 | 空なら取れなかった。 |
 
 取り出した値は、`text`（値）、`year`（数か `null`、FR-010）、`sources`（値のページとその取得の日時）を持ち、構造解析で得た値は `quote` を持つ（`official_site` は公式サイトの URL から作るので持たない）。`booking_links` は `url` を、`business_period` は次も持つ。
