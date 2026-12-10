@@ -50,14 +50,14 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
 | `mountain_areas` | 出典付きの値の配列 | 候補の `mountain_area`。空なら取れなかった。 |
 | `positions` | 配列 | `lat`・`lon`（数）と `sources`。空なら取れなかった。 |
 | `status` | 出典付きの値 | 休業のコード（`temporarily_closed`）。休業でなければ `null`。 |
-| FR-005 の項目 | 抽出した値の配列 | 空なら取れなかった。 |
+| FR-005 の項目 | 取り出した値の配列 | 空なら取れなかった。 |
 
-抽出した値は、`text`（原文）、`year`（数か `null`、FR-010）、`sources` を持ち、引用で裏づけた値は `quote` を持つ（`official_site` は公式サイトの URL から作るので持たない）。`booking_links` は `url` を、`business_period` は次も持つ。
+取り出した値は、`text`（値）、`year`（数か `null`、FR-010）、`sources`（値のページとその取得の日時）を持ち、構造解析で得た値は `quote` を持つ（`official_site` は公式サイトの URL から作るので持たない）。`booking_links` は `url` を、`business_period` は次も持つ。
 
 - `periods`: 期間の配列。`start`・`end` は `month`（1〜12）、`year`（その端に年が書かれていれば数、なければ `null`）、`part`（コード）、`day` を持つ。日が書かれていれば `part` は `day` で `day` は1〜31、そうでなければ `part` は `early`・`mid`・`late`・`month` で `day` は `null`。
-- `condition`: 条件がなければ `null`。`text` は原文、`ranges` は適用される範囲（`periods` と同じ形の配列）で、範囲が書かれていなければ `null`。
-- `closed_days`: 休業日がなければ `null`。`weekdays` は曜日で表せる休業日のコードの配列（表せなければ空）、`text` は原文、`ranges` は休業日が適用される範囲（`periods` と同じ形の配列）で、範囲が書かれていなければ `null`（期間全体に適用）、`complete` は `weekdays` が原文の休業日のすべてを表しているか（「水曜と祝日」なら `false`）。
-- 構造が照合できなかった値は、`periods` を空の配列、`condition` と `closed_days` を `null` にする。
+- `condition`: 条件がなければ `null`。`text` は条件の値、`ranges` は適用される範囲（`periods` と同じ形の配列）で、範囲が書かれていなければ `null`。
+- `closed_days`: 休業日がなければ `null`。`weekdays` は曜日で表せる休業日のコードの配列（表せなければ空）、`text` は休業日の値、`ranges` は休業日が適用される範囲（`periods` と同じ形の配列）で、範囲が書かれていなければ `null`（期間全体に適用）、`complete` は `weekdays` が休業日の値のすべてを表しているか（「水曜と祝日」なら `false`）。
+- 値を構造で表せなければ、`periods` を空の配列にする。
 
 ## `excluded.json`
 
