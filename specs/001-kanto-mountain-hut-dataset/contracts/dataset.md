@@ -30,7 +30,7 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
           "sources": [{"url": "https://hut.example.jp/", "kind": "official_site", "retrieved_at": "2027-04-10T09:00:00+09:00"}]
         }
       ],
-      "lodging": [{"text": "1泊2食 12,000円", "quote": "1泊2食 12,000円", "year": null, "sources": [{"url": "https://hut.example.jp/", "kind": "official_site", "retrieved_at": "2027-04-10T09:00:00+09:00"}]}],
+      "lodging": [{"text": "1泊2食 12,000円", "available": true, "quote": "1泊2食 12,000円", "year": null, "sources": [{"url": "https://hut.example.jp/", "kind": "official_site", "retrieved_at": "2027-04-10T09:00:00+09:00"}]}],
       "reservation_required": [],
       "official_site": [{"text": "https://hut.example.jp/", "year": null, "sources": [{"url": "https://hut.example.jp/", "kind": "official_site", "retrieved_at": "2027-04-10T09:00:00+09:00"}]}],
       "booking_links": [{"text": "Web予約", "url": "https://hut.example.jp/reserve", "quote": "Web予約", "year": null, "sources": [{"url": "https://hut.example.jp/", "kind": "official_site", "retrieved_at": "2027-04-10T09:00:00+09:00"}]}]
@@ -52,7 +52,7 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
 | `status` | 出典付きの値 | 休業のコード（`temporarily_closed`）。出典は、休業と記録した出典と、休業と書かれた公式サイトのページ（[data-model.md](../data-model.md) の「休業の状態」）。休業でなければ `null`。 |
 | FR-005 の項目 | 取り出した値の配列 | 空なら取れなかった。 |
 
-取り出した値は、`text`（値）、`year`（数か `null`、FR-010）、`sources`（値のページとその取得の日時）を持ち、構造解析で得た値は `quote` を持つ（`official_site` は公式サイトの URL から作るので持たない）。`booking_links` は `url` を、`business_period` は次も持つ。
+取り出した値は、`text`（値）、`year`（数か `null`、FR-010）、`sources`（値のページとその取得の日時）を持ち、構造解析で得た値は `quote` を持つ（`official_site` は公式サイトの URL から作るので持たない）。`booking_links` は `url` を、`reservation_required` は `required`（予約が要るかの真偽値）を、`lodging` は `available`（泊まれるかの真偽値）を、`business_period` は次も持つ。
 
 - `periods`: 期間の配列。`start`・`end` は `month`（1〜12）、`year`（その端に年が書かれていれば数、なければ `null`）、`part`（コード）、`day` を持つ。日が書かれていれば `part` は `day` で `day` は1〜31、そうでなければ `part` は `early`・`mid`・`late`・`month` で `day` は `null`。
 - `condition`: 条件がなければ `null`。`text` は条件の値、`ranges` は適用される範囲（`periods` と同じ形の配列）で、範囲が書かれていなければ `null`。

@@ -128,6 +128,7 @@ API の上限で止まったときは、同じバッチを続きから再開す�
 | ページ | 引用があったページの URL（取得の最後に本文を返した URL）。 |
 | 適用される年 | 書かれていれば（FR-010）。休業の情報では休業する年で、休業中で年が書かれていなければ持たない。 |
 | 予約のリンクの URL | 予約のリンクだけ。LLM の応答ではなく、「引用の照合」でプログラムが決める。 |
+| 要るか・泊まれるか | 予約の要否では予約が要るか、宿泊の可否と料金では泊まれるかを、真偽値で持つ。LLM が値と一緒に返す。 |
 | 営業期間の構造 | 期間（開始と終了の月日と、書かれていればそれぞれの年。上旬・下旬や月だけの表記はその幅）、条件（天候しだいなどの条件の値と、書かれていれば適用される範囲）、休業日（曜日、休業日の値、書かれていれば適用される範囲、曜日が休業日の値のすべてを表しているか）。値を構造で表せなければ、期間を持たない（FR-014）。 |
 
 LLM に送るのは、個人情報の確認で個人の氏名が載っていないとされた施設だけ。氏名が載っている施設は、値のない `見送り` の記録を残す。各ページの本文は、ページの URL を付けて送り、送る前に電話番号とメールアドレスを伏せる。HTML の本文は `a` 要素の文字列を含めて取り出し、PDF はテキストを取り出す。
@@ -199,7 +200,7 @@ LLM に送るのは、個人情報の確認で個人の氏名が載っていな�
 | 記録 | 項目とキー |
 |---|---|
 | 取得の記録 `fetches` | 取得 ID `fetch_id`、施設 ID `facility_id`、URL `url`、日時 `fetched_at`、結果 `result`、最後に本文を返した URL `final_url`、原文の置き場所 `raw_path` |
-| 構造解析の記録 `analyses` | 施設 ID `facility_id`、解析したか `status`、項目ごとの値の配列。値は 値 `text`、引用 `quote`、ページ `page_url`、適用される年 `year`、予約のリンクの URL `url`、営業期間の構造（期間 `periods`、条件 `condition`（`text`、`ranges`）、休業日 `closed_days`（`weekdays`、`text`、`ranges`、`complete`）） |
+| 構造解析の記録 `analyses` | 施設 ID `facility_id`、解析したか `status`、項目ごとの値の配列。値は 値 `text`、引用 `quote`、ページ `page_url`、適用される年 `year`、予約のリンクの URL `url`、予約が要るか `required`、泊まれるか `available`、営業期間の構造（期間 `periods`、条件 `condition`（`text`、`ranges`）、休業日 `closed_days`（`weekdays`、`text`、`ranges`、`complete`）） |
 
 FR-005 の項目のキーは、営業期間 `business_period`、宿泊の可否と料金 `lodging`、予約の要否 `reservation_required`、公式サイト `official_site`、予約のリンク `booking_links`。構造解析の記録の休業の情報は `closure`。
 

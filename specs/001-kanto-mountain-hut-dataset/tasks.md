@@ -100,7 +100,7 @@ plan.md の Source Code のとおり、`data/` の Python プロジェクトに�
 
 ### Implementation for User Story 2
 
-- [ ] T032 [P] [US2] 構造解析の記録（data-model.md の 構造解析の記録.施設 ID、構造解析の記録.解析したか、構造解析の記録.値、構造解析の記録.引用、構造解析の記録.ページ、構造解析の記録.適用される年、構造解析の記録.予約のリンクの URL、構造解析の記録.営業期間の構造、構造解析の記録の項目の休業の情報）の型と、出力の `dataset.json` の施設に加える FR-005 の項目（`business_period`、`lodging`、`reservation_required`、`official_site`、`booking_links`。`condition` と `closed_days` の形は contracts/dataset.md）の型を `data/src/yamagoya_data/models.py` に加える
+- [ ] T032 [P] [US2] 構造解析の記録（data-model.md の 構造解析の記録.施設 ID、構造解析の記録.解析したか、構造解析の記録.値、構造解析の記録.引用、構造解析の記録.ページ、構造解析の記録.適用される年、構造解析の記録.予約のリンクの URL、構造解析の記録.要るか・泊まれるか、構造解析の記録.営業期間の構造、構造解析の記録の項目の休業の情報）の型と、出力の `dataset.json` の施設に加える FR-005 の項目（`business_period`、`lodging`、`reservation_required`、`official_site`、`booking_links`。`condition` と `closed_days` の形は contracts/dataset.md）の型を `data/src/yamagoya_data/models.py` に加える
 - [ ] T033 [P] [US2] google-genai の構造化出力で、1施設のページの本文をまとめて送り、項目ごとの値・引用・ページの URL を受け取る窓口を、テストで差し替えられる形で `data/src/yamagoya_data/llm.py` に作り、API の上限を止まる理由として返す。google-genai を `data/pyproject.toml` に加える（research.md の4.）
 - [ ] T034 [US2] 公式サイトの範囲のリンクのたどり（幅優先、フラグメントの除去、すでに取得した URL の除外、`成功` 30件まで）を、HTML の `a` 要素を selectolax で読んで `data/src/yamagoya_data/fetcher.py` に加え、selectolax を `data/pyproject.toml` に加える（data-model.md の「取得の記録」）
 - [ ] T035 [US2] 構造解析を `data/src/yamagoya_data/extraction.py` に作る: HTML の本文を selectolax で、PDF の本文を pypdf で取り出し、電話番号とメールアドレスを伏せ（research.md の5.）、個人の氏名が載っていない施設だけ全ページをページの URL 付きで LLM に1回送り、載っている施設は `見送り` の記録を残す（data-model.md の 施設.個人情報の確認、「構造解析の記録」）
