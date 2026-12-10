@@ -56,8 +56,9 @@
 
 ## 6. 出力と作業データ
 
-- **Decision**: データセットは JSON と CSV で出し、JSON Schema を pydantic から生成してリポジトリに置く。記録・原文・出力はリポジトリの外（platformdirs の利用者のデータの置き場所）に置く。
-- **Rationale**: FR-012 は、人とプログラムの両方が読める形を求める。AGENTS.md は実データのコミットを禁じる。
+- **Decision**: データセットは JSON だけで出し、JSON Schema を pydantic から生成してリポジトリに置く。記録・原文・出力はリポジトリの外（platformdirs の利用者のデータの置き場所）に置く。
+- **Rationale**: FR-012 は JSON と JSON Schema を求める。データセットは最終的に RDB に入れるので、CSV などの形は持たない。AGENTS.md は実データのコミットを禁じる。
+- **Alternatives considered**: CSV も出す: 人が読む形は要らないと利用者が決めた（spec の Clarifications）。
 
 ## 7. 取得先の規約
 

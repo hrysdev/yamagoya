@@ -59,18 +59,6 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
 - `closed_days`: 休業日がなければ `null`。`weekdays` は曜日で表せる休業日のコードの配列（表せなければ空）、`text` は原文、`ranges` は休業日が適用される範囲（`periods` と同じ形の配列）で、範囲が書かれていなければ `null`（期間全体に適用）、`complete` は `weekdays` が原文の休業日のすべてを表しているか（「水曜と祝日」なら `false`）。
 - 構造が照合できなかった値は、`periods` を空の配列、`condition` と `closed_days` を `null` にする。
 
-## `dataset.csv`
-
-1施設1行で、`facilities` の施設の各キーを列にする。`id` の列は値だけを持ち、ほかのキーは値の列（キーと同じ名前）と出典の列（`<キー>_sources`）を持つ。`schema_version` と `generated_at` は CSV に含めない。
-
-| 値 | セルに書くもの |
-|---|---|
-| 出典付きの値 | `value`（コードはそのまま） |
-| `positions` | `<lat>,<lon>` |
-| 抽出した値 | `year` があれば `[<year>] ` を前に付けた `text`。`booking_links` は後ろに ` <url>` を付ける。 |
-
-値が複数あれば ` / ` でつなぐ。出典の列は、値ごとに出典を `URL（取得日時）` の形で `、` でつなぎ、値の列と同じ順に ` / ` でつなぐ。取れなかった項目は空にする。
-
 ## `excluded.json`
 
 収録しなかった施設の一覧 `excluded`（`id`、`names` と `prefectures`（出典付きの値の配列。使えない出典を除いたもの）、`reason`（コード））と、見つけた施設の数 `found`、理由ごとの件数と割合 `by_reason`（`reason`、`count`、`ratio` = `count / found`）を持つ（FR-001c）。`by_reason` は、件数が0の理由も含めて3つの理由をすべて持ち、`found` が0なら `ratio` は `null`。
