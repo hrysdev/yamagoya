@@ -21,7 +21,6 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
       "status_tags": [],
       "business_period": [
         {
-          "state": "value",
           "text": "2027年の営業期間 6月下旬〜10月下旬（11月は天候により延長）、水曜定休",
           "quote": "2027年の営業期間 6月下旬〜10月下旬（11月は天候により延長）、水曜定休",
           "year": 2027,
@@ -31,10 +30,10 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
           "sources": [{"url": "https://hut.example.jp/", "kind": "official_site", "retrieved_at": "2027-04-10T09:00:00+09:00"}]
         }
       ],
-      "lodging": [{"state": "value", "text": "1泊2食 12,000円", "quote": "1泊2食 12,000円", "year": null, "sources": [{"url": "https://hut.example.jp/", "kind": "official_site", "retrieved_at": "2027-04-10T09:00:00+09:00"}]}],
+      "lodging": [{"text": "1泊2食 12,000円", "quote": "1泊2食 12,000円", "year": null, "sources": [{"url": "https://hut.example.jp/", "kind": "official_site", "retrieved_at": "2027-04-10T09:00:00+09:00"}]}],
       "reservation_required": [],
-      "official_site": [{"state": "value", "text": "https://hut.example.jp/", "year": null, "sources": [{"url": "https://hut.example.jp/", "kind": "official_site", "retrieved_at": "2027-04-10T09:00:00+09:00"}]}],
-      "booking_links": [{"state": "value", "text": "Web予約", "url": "https://hut.example.jp/reserve", "quote": "Web予約", "year": null, "sources": [{"url": "https://hut.example.jp/", "kind": "official_site", "retrieved_at": "2027-04-10T09:00:00+09:00"}]}]
+      "official_site": [{"text": "https://hut.example.jp/", "year": null, "sources": [{"url": "https://hut.example.jp/", "kind": "official_site", "retrieved_at": "2027-04-10T09:00:00+09:00"}]}],
+      "booking_links": [{"text": "Web予約", "url": "https://hut.example.jp/reserve", "quote": "Web予約", "year": null, "sources": [{"url": "https://hut.example.jp/", "kind": "official_site", "retrieved_at": "2027-04-10T09:00:00+09:00"}]}]
     }
   ]
 }
@@ -53,7 +52,7 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
 | `status_tags` | 出典付きの値の配列 | 記録の `status`（休業・廃業のコード）。なければ空。 |
 | FR-005 の項目 | 抽出した値の配列 | 空なら取れなかった。 |
 
-抽出した値は、`state`（コード）、`text`（原文）、`year`（数か `null`、FR-010）、`sources` を持ち、引用で裏づけた値は `quote` を持つ（`official_site` は使える URL から作るので持たない）。`booking_links` は `url`（`explicit_none` なら `null`）を、`business_period` は次も持つ。
+抽出した値は、`text`（原文）、`year`（数か `null`、FR-010）、`sources` を持ち、引用で裏づけた値は `quote` を持つ（`official_site` は使える URL から作るので持たない）。`booking_links` は `url` を、`business_period` は次も持つ。
 
 - `periods`: 期間の配列。`start`・`end` は `month`（1〜12）、`year`（その端に年が書かれていれば数、なければ `null`）、`part`（コード）、`day` を持つ。日が書かれていれば `part` は `day` で `day` は1〜31、そうでなければ `part` は `early`・`mid`・`late`・`month` で `day` は `null`。
 - `condition`: 条件がなければ `null`。`text` は原文、`ranges` は適用される範囲（`periods` と同じ形の配列）で、範囲が書かれていなければ `null`。
@@ -68,7 +67,7 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
 |---|---|
 | 出典付きの値 | `value`（コードはそのまま） |
 | `positions` | `<lat>,<lon>` |
-| 抽出した値 | `year` があれば `[<year>] ` を前に付けた `text`。`booking_links` は `url` があれば後ろに ` <url>` を付ける。`state` が `explicit_none` なら `なし（明示）: ` を前に付ける。 |
+| 抽出した値 | `year` があれば `[<year>] ` を前に付けた `text`。`booking_links` は後ろに ` <url>` を付ける。 |
 
 値が複数あれば ` / ` でつなぐ。出典の列は、値ごとに出典を `URL（取得日時）` の形で `、` でつなぎ、値の列と同じ順に ` / ` でつなぐ。取れなかった項目は空にする。
 
