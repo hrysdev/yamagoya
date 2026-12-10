@@ -12,7 +12,7 @@
 
 **Language/Version**: Python 3.15（mise で固定）
 
-**Primary Dependencies**: pydantic v2、Typer、httpx、selectolax、pypdf、PyYAML、platformdirs、google-genai。dev 依存は Ruff、ty、pytest。
+**Primary Dependencies**: pydantic v2、Typer、httpx（`AsyncClient` と asyncio で並行して取得）、selectolax、pypdf、PyYAML、platformdirs、google-genai。dev 依存は Ruff、ty、pytest。
 
 **Storage**: リポジトリの外の作業データの置き場所。人が書く記録は YAML、機械が書く記録はバッチごとの JSON Lines、取得した原文は HTML・PDF。
 
@@ -22,9 +22,9 @@
 
 **Project Type**: CLI（`data/` の Python プロジェクト、scope `data`）
 
-**Performance Goals**: 特になし。
+**Performance Goals**: 公式サイトを、ホストが違う施設は並行して取得し、逐次に取得しない（同時に8ホストまで）。
 
-**Constraints**: 取得先の規約と robots.txt を守り、同じホストへは5秒以上空ける。LLM は無料枠の中で使い、上限で止まったら同じバッチを続きから再開する。実データと API キーをコミットしない。
+**Constraints**: 取得先の規約と robots.txt を守り、同じホストへは5秒以上空ける。LLM は無料枠の中で使い、1分あたりの回数を超えないよう要求の間を空け、上限で止まったら同じバッチを続きから再開する。実データと API キーをコミットしない。
 
 **Scale/Scope**: 施設は100〜150件、公式サイトのページは1施設30ページまで（多くても4,500ページ）。
 
@@ -74,8 +74,8 @@ data/
 │   ├── storage.py            # 記録と原文の読み書き
 │   ├── moe_list.py           # 環境省の一覧表の読み取り
 │   ├── local_list.py         # 都県・市町村の一覧の構造解析
-│   ├── fetcher.py            # 取得、robots.txt、転送、リンクのたどり
-│   ├── llm.py                # Gemini API の窓口
+│   ├── fetcher.py            # 取得、robots.txt、転送、リンクのたどり、ホストごとの並行
+│   ├── llm.py                # Gemini API の窓口と要求の間隔
 │   ├── extraction.py         # 構造解析と引用の照合
 │   ├── inclusion.py          # 収録の判定と除外の集計
 │   ├── build.py              # バッチ（取得・取り出し・出力）と再開
