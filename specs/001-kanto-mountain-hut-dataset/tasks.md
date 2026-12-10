@@ -45,12 +45,12 @@ plan.md の Source Code のとおり、`data/` の Python プロジェクトに�
 
 - [ ] T007 [P] `YAMAGOYA_DATA_DIR` があればそれを、なければ platformdirs の置き場所を使うことを確かめるテストを `data/tests/unit/test_config.py` に書く
 - [ ] T008 [P] YAML と JSON Lines の記録の読み書き、必須の項目が欠けた記録で止まること（公式サイトがあるのに規約の確認がない施設、規約が `使える` のに個人情報の確認がない施設を含む）、タイムゾーンのない日時を受け付けないことを確かめるテストを `data/tests/unit/test_storage.py` に書く
-- [ ] T009 [P] `MockTransport` で、1つの URL の取得について、robots.txt が許さない URL を取得せずに `見送り（robots.txt）` にすること、転送を呼び出し側が許す範囲の中で robots.txt が許すときだけ追い、範囲の外への転送を `対象外`、robots.txt が許さない転送先を `見送り（robots.txt）` にすること、HTML・PDF の応答を `成功`、それ以外の種類を `対象外`、エラーを `失敗` にすること、最後に本文を返した URL、同じホストへの要求（robots.txt を含む）が5秒以上空くこと（差し替えた時計で）を確かめるテストを `data/tests/unit/test_fetcher.py` に書く
+- [ ] T009 [P] `MockTransport` で、1つの URL の取得について、robots.txt が許さない URL を取得せずに `見送り（robots.txt）` にすること、robots.txt の応答が 4xx ならすべて許し、5xx か届かなければすべて許さないこと、転送を呼び出し側が許す範囲の中で robots.txt が許すときだけ追い、範囲の外への転送を `対象外`、robots.txt が許さない転送先を `見送り（robots.txt）` にすること、HTML・PDF の応答を `成功`、それ以外の種類を `対象外`、エラーを `失敗` にすること、最後に本文を返した URL、同じホストへの要求（robots.txt を含む）が5秒以上空くこと（差し替えた時計で）を確かめるテストを `data/tests/unit/test_fetcher.py` に書く
 - [ ] T010 [P] `YAMAGOYA_DATA_DIR` と作業データの置き場所を `data/src/yamagoya_data/config.py` に作る（contracts/cli.md の環境変数）
 - [ ] T011 [P] 共通の型を `data/src/yamagoya_data/models.py` に作る: 出典（data-model.md の 出典.URL、出典.種類、出典.取得した日時）、出典付きの値（data-model.md の 出典付きの値.値、出典付きの値.出典）、出典の規約の確認（data-model.md の 出典の規約の確認.サイト、出典の規約の確認.規約・ライセンス、出典の規約の確認.根拠、出典の規約の確認.使えるか、出典の規約の確認.確かめた日時）、候補（data-model.md の 候補.候補 ID、候補.名前・都県、候補.出典、候補.山域、候補.取り込んだ行）、施設（data-model.md の 施設.施設 ID、施設.候補 ID、施設.名前、施設.種別、施設.都県、施設.公式サイト、施設.規約の確認、施設.個人情報の確認、施設.位置、施設.休業・廃業）、取得の記録（data-model.md の 取得の記録.取得 ID、取得の記録.施設 ID、取得の記録.URL、取得の記録.日時、取得の記録.結果、取得の記録.最後に本文を返した URL、取得の記録.原文の置き場所）
 - [ ] T012 記録（人が書く YAML、機械が書く JSON Lines）と原文の読み書き（contracts/cli.md の記録のパス、data-model.md の冒頭の記録の形）、必須の項目が欠けた記録での停止を `data/src/yamagoya_data/storage.py` に作る（data-model.md の冒頭）
 - [ ] T013 Typer のアプリと、終了コード（0・1・2）と標準エラーへの理由の出力を `data/src/yamagoya_data/cli.py` に作り、コマンド `yamagoya-data` の入口を `yamagoya_data.cli:app` として `data/pyproject.toml` に登録する（contracts/cli.md）
-- [ ] T014 1つの URL の取得を `data/src/yamagoya_data/fetcher.py` に作る: 差し替えられる httpx のクライアント、urllib.robotparser による robots.txt の判定、手動の転送（呼び出し側が許す範囲の中で robots.txt が許すときだけ追う）、同じホストへの5秒の間隔、取得の結果と最後に本文を返した URL（data-model.md の 取得の記録.結果、取得の記録.最後に本文を返した URL）
+- [ ] T014 1つの URL の取得を `data/src/yamagoya_data/fetcher.py` に作る: 差し替えられる httpx のクライアント、urllib.robotparser による robots.txt の判定（応答が 4xx ならすべて許し、5xx か届かなければすべて許さない）、手動の転送（呼び出し側が許す範囲の中で robots.txt が許すときだけ追う）、同じホストへの5秒の間隔、取得の結果と最後に本文を返した URL（data-model.md の 取得の記録.結果、取得の記録.最後に本文を返した URL）
 
 **Checkpoint**: 記録を読み書きでき、1つの URL を robots.txt の範囲で取得できる
 
