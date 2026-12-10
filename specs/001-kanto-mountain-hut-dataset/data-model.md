@@ -47,7 +47,7 @@
 | サイト | ○ | 出典の URL のスキームとホスト。出典はこれで記録と結びつく。 |
 | 規約・ライセンス | ○ | 適用される規約・ライセンスの名前か URL。 |
 | 根拠 | ○ | 判断の根拠。 |
-| 使えるか | ○ | `使える`（取得・原文の保存・LLM への送信をすべて許す）か `使えない`。 |
+| 使えるか | ○ | `使える`（取得・原文の保存・LLM への送信をすべて許す）か `使えない`。都県・市町村の一覧のサイトは、取り込む一覧に個人の氏名が載っていれば `使えない` にする（[research.md](research.md) の5.）。 |
 | 確かめた日時 | ○ | |
 
 出典は URL のサイトでこの記録と結びつく。`使える` のサイトの出典だけを使う。取り込み・収録・比較の一覧は、すべてこの規則で出典を判定する。robots.txt は人が記録せず、プログラムが取得するときに確かめる（[contracts/cli.md](contracts/cli.md) の `import-moe-list`・`import-list`）。robots.txt が許したことは、取得したこと（候補の出典の取得した日時、取得の記録の結果）で残り、許さなかった公式サイトの URL は取得の記録の `見送り（robots.txt）` で残る（FR-011）。
@@ -213,7 +213,7 @@ FR-005 の項目のキーは、営業期間 `business_period`、宿泊の可否�
 | 項目 | 値とコード |
 |---|---|
 | 真偽（`usable`、`has_personal_names`） | `使える`・載っているは `true`、それ以外は `false` |
-| 種別 | 営業小屋 `staffed_hut`、避難小屋 `emergency_shelter` |
+| 種別（施設の `type`。候補の `type` は書かれたまま） | 営業小屋 `staffed_hut`、避難小屋 `emergency_shelter` |
 | 状態 | 休業 `temporarily_closed`（出力の `status`）、廃業 `permanently_closed`（施設の記録の `status`） |
 | 公式サイト | なし `none` |
 | 対象か | 対象 `in_scope`、対象外 `out_of_scope` |
