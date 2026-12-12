@@ -67,7 +67,7 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
 - `closed_days`: 休業日がなければ `null`。`weekdays` は曜日で表せる休業日のコードの配列（表せなければ空）、`ranges` は休業日が適用される範囲（`periods` と同じ形の配列）で、範囲が書かれていなければ `null`（期間全体に適用）、`complete` は `weekdays` が引用の休業日のすべてを表しているか（「水曜と祝日」なら `false`）。
 - 値を構造で表せなければ、`year_round` を `false`、`periods` を空の配列にする。
 
-`booking_urls` の URL は、`sources` にある公式サイトのページのどれかの `a` 要素の `href` にある（[data-model.md](../data-model.md) の「引用の照合」）。予約のリンクは、どのページで見つけたかを持たず、出典と時点は `sources` からたどる。
+`booking_urls` の URL は、`sources` にある公式サイトのページのどれかにある。HTML のページでは、`a` 要素の `href` をそのページの URL で解決したもののどれかと同じで、PDF のページでは、URL が本文にある（[data-model.md](../data-model.md) の「引用の照合」）。予約のリンクは、どのページで見つけたかを持たず、出典と時点は `sources` からたどる。
 
 ## `excluded.json`
 
