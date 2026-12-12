@@ -24,3 +24,24 @@ dev = [
     "ruff>=0.17.7",
     "ty>=1.4.0",
 ]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+# 日本語の文字列と注釈には全角の文字が入るので、紛らわしい文字の検査を外す。
+# 行の長さは formatter に任せ、折り返せない日本語の文字列では検査しない。
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]
+
+[tool.ty.src]
+include = ["src", "tests"]
+
+[tool.ty.environment]
+extra-paths = ["tests"]
+
+[tool.pytest]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = ["--import-mode=importlib"]
+strict = true
