@@ -28,12 +28,12 @@ plan.md の Source Code のとおり、`data/` の Python プロジェクトに�
 
 **Purpose**: ランタイムと `data/` のプロジェクトを用意する
 
-- [ ] T001 Python 3.15 と uv を固定する `mise.toml` をリポジトリのルートに作る
-- [ ] T002 `uv init` のアプリの構成で `data/` に `yamagoya-data` プロジェクトを作り、ビルドを uv_build、src レイアウト（`data/src/yamagoya_data/__init__.py`）にして、記録と取得で使う依存（pydantic、Typer、httpx、PyYAML、platformdirs）と dev 依存（Ruff、ty、pytest）を `data/pyproject.toml` に加え、`data/uv.lock` を作る。ほかの依存は、使うタスク（T018）で加える
-- [ ] T003 Ruff（lint と format）、ty、pytest（`data/tests` を対象）の設定を `data/pyproject.toml` に書く
-- [ ] T004 [P] uv のエコシステム（ディレクトリ `/data`）を `.github/dependabot.yml` に作る
-- [ ] T005 [P] `.venv` とツールのキャッシュを無視する設定を `.gitignore` に書く
-- [ ] T006 [P] `data/` の構成と、lint・format・型検査・テストのコマンド（quickstart.md の1.）を `AGENTS.md` に書く
+- [x] T001 Python 3.15 と uv を固定する `mise.toml` をリポジトリのルートに作る
+- [x] T002 `uv init` のアプリの構成で `data/` に `yamagoya-data` プロジェクトを作り、ビルドを uv_build、src レイアウト（`data/src/yamagoya_data/__init__.py`）にして、記録と取得で使う依存（pydantic、Typer、httpx、PyYAML、platformdirs）と dev 依存（Ruff、ty、pytest）を `data/pyproject.toml` に加え、`data/uv.lock` を作る。ほかの依存は、使うタスク（T018）で加える
+- [x] T003 Ruff（lint と format）、ty、pytest（`data/tests` を対象）の設定を `data/pyproject.toml` に書く
+- [x] T004 [P] uv のエコシステム（ディレクトリ `/data`）を `.github/dependabot.yml` に作る
+- [x] T005 [P] `.venv` とツールのキャッシュを無視する設定を `.gitignore` に書く
+- [x] T006 [P] `data/` の構成と、lint・format・型検査・テストのコマンド（quickstart.md の1.）を `AGENTS.md` に書く
 
 ---
 
@@ -151,7 +151,7 @@ US1 の山域と位置は、一覧の候補の値だけで出す。山域は US2
 ### Parallel Opportunities
 
 - Setup の T004〜T006
-- Foundational のテスト T007〜T012（先に書いて失敗を確かめる）と、そのあとの T013・T014、T018・T019
+- Foundational の同じ PR の中の、別のファイルのテストと実装（PR の分け方は Implementation Strategy）
 - 各ユーザー機能のテスト（[P] の付いたもの）
 - US1 の T026 と T027（T024 と T025 の確認のあと）、US2 の T037 と T038
 
@@ -197,7 +197,15 @@ Task: "data/src/yamagoya_data/fetcher.py のリンクのたどり"
 
 AGENTS.md のとおり、実装の PR はユーザー機能ごとに分ける。
 
-1. Setup と Foundational の PR（共通の基盤）。400行を超えるなら、記録と取得（T001〜T009、T013〜T017）と、構造解析の共通部分（T010〜T012、T018、T019）の2つの PR に分ける
+1. Setup と Foundational の PR（共通の基盤）。400行を目安に収めるため、次の6つの PR に分け、この順に、前の PR がマージされてから次の PR を作る
+   1. 開発環境の用意（T001〜T006）
+   2. 設定と記録の読み書き（T007、T008、T013、T015、T016 と、T014 のうち照合する値を除く型）
+   3. サイトの取得（T009、T017）
+   4. LLM に送る本文の用意（T010 と、T011 のうち HTML の本文と相対リンクの取り出しのテストと、T018 のうち本文の取り出しと電話番号とメールアドレスの伏せ。selectolax と pypdf はこの PR で加える）
+   5. 値を出典で確かめる（T011 の残りと、T014 の照合する値の型と、T018 の残りの引用・数・通年・リンクの照合と度・分・秒と和暦の年の変換）
+   6. Workers AI の窓口（T012、T019）
+
+   各 PR では、その PR で作る部分のテストを先に書き、失敗することを確かめてから実装する。2つの PR に分けた T011、T014、T018 は、残りを入れる PR で `[x]` にする。
 2. US1 の PR（MVP）
 3. US2 の PR（Polish を含める）
 

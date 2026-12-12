@@ -1,0 +1,47 @@
+[project]
+name = "yamagoya-data"
+version = "0.1.0"
+description = "関東の山小屋データセットを作る CLI"
+authors = [
+    { name = "hrysdev", email = "hrysdev@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "httpx>=0.29.0",
+    "platformdirs>=4.14.10",
+    "pydantic>=2.14.4",
+    "pyyaml>=6.0.4",
+    "typer>=0.29.3",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+    "ty>=1.4.0",
+]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+# 日本語の文字列と注釈には全角の文字が入るので、紛らわしい文字の検査を外す。
+# 行の長さは formatter に任せ、折り返せない日本語の文字列では検査しない。
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]
+
+[tool.ty.src]
+include = ["src", "tests"]
+
+[tool.ty.environment]
+extra-paths = ["tests"]
+
+[tool.pytest]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = ["--import-mode=importlib"]
+strict = true

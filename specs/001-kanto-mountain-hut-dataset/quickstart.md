@@ -6,7 +6,7 @@
 
 ## 前提
 
-- `mise install`、`uv sync --project data`
+- mise を有効にしたシェルで、`mise install`、`uv sync --project data`
 - 実データでの通しには、Cloudflare のアカウント ID を `CLOUDFLARE_ACCOUNT_ID` に、Workers AI を使える API トークンを `CLOUDFLARE_API_TOKEN` に設定する。
 
 ## 1. 外部に接続しない検証
@@ -14,7 +14,7 @@
 ```bash
 uv run --project data ruff check data
 uv run --project data ruff format --check data
-uv run --project data ty check data
+uv run --project data ty check --project data
 uv run --project data pytest data/tests
 uv run --project data yamagoya-data schema
 git diff --exit-code data/schema
