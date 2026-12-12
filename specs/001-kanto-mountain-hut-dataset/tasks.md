@@ -28,12 +28,12 @@ plan.md の Source Code のとおり、`data/` の Python プロジェクトに�
 
 **Purpose**: ランタイムと `data/` のプロジェクトを用意する
 
-- [ ] T001 Python 3.15 と uv を固定する `mise.toml` をリポジトリのルートに作る
-- [ ] T002 `uv init` のアプリの構成で `data/` に `yamagoya-data` プロジェクトを作り、ビルドを uv_build、src レイアウト（`data/src/yamagoya_data/__init__.py`）にして、記録と取得で使う依存（pydantic、Typer、httpx、PyYAML、platformdirs）と dev 依存（Ruff、ty、pytest）を `data/pyproject.toml` に加え、`data/uv.lock` を作る。ほかの依存は、使うタスク（T018）で加える
-- [ ] T003 Ruff（lint と format）、ty、pytest（`data/tests` を対象）の設定を `data/pyproject.toml` に書く
-- [ ] T004 [P] uv のエコシステム（ディレクトリ `/data`）を `.github/dependabot.yml` に作る
-- [ ] T005 [P] `.venv` とツールのキャッシュを無視する設定を `.gitignore` に書く
-- [ ] T006 [P] `data/` の構成と、lint・format・型検査・テストのコマンド（quickstart.md の1.）を `AGENTS.md` に書く
+- [x] T001 Python 3.15 と uv を固定する `mise.toml` をリポジトリのルートに作る
+- [x] T002 `uv init` のアプリの構成で `data/` に `yamagoya-data` プロジェクトを作り、ビルドを uv_build、src レイアウト（`data/src/yamagoya_data/__init__.py`）にして、記録と取得で使う依存（pydantic、Typer、httpx、PyYAML、platformdirs）と dev 依存（Ruff、ty、pytest）を `data/pyproject.toml` に加え、`data/uv.lock` を作る。ほかの依存は、使うタスク（T018）で加える
+- [x] T003 Ruff（lint と format）、ty、pytest（`data/tests` を対象）の設定を `data/pyproject.toml` に書く
+- [x] T004 [P] uv のエコシステム（ディレクトリ `/data`）を `.github/dependabot.yml` に作る
+- [x] T005 [P] `.venv` とツールのキャッシュを無視する設定を `.gitignore` に書く
+- [x] T006 [P] `data/` の構成と、lint・format・型検査・テストのコマンド（quickstart.md の1.）を `AGENTS.md` に書く
 
 ---
 
@@ -197,7 +197,13 @@ Task: "data/src/yamagoya_data/fetcher.py のリンクのたどり"
 
 AGENTS.md のとおり、実装の PR はユーザー機能ごとに分ける。
 
-1. Setup と Foundational の PR（共通の基盤）。400行を超えるなら、記録と取得（T001〜T009、T013〜T017）と、構造解析の共通部分（T010〜T012、T018、T019）の2つの PR に分ける
+1. Setup と Foundational の PR（共通の基盤）。400行を目安に収めるため、次の6つの PR に分け、この順に、前の PR がマージされてから次の PR を作る
+   1. 開発環境の用意（T001〜T006）
+   2. 設定と記録の読み書き（T007、T008、T013、T015、T016 と、T014 のうち照合する値を除く型）
+   3. サイトの取得（T009、T017）
+   4. LLM に送る本文の用意（T010 と、T018 のうち本文の取り出しと電話番号とメールアドレスの伏せ）
+   5. 値を出典で確かめる（T011 と、T014 の照合する値の型と、T018 の残りの引用・数・通年・リンクの照合と度・分・秒と和暦の年の変換）
+   6. Workers AI の窓口（T012、T019）
 2. US1 の PR（MVP）
 3. US2 の PR（Polish を含める）
 
