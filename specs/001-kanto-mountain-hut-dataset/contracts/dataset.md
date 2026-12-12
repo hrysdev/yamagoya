@@ -48,7 +48,7 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
 | `batch_started_at` | 日時 | データセットを作ったバッチを始めた日時。 |
 | `facilities[]` | 配列 | 収録する施設。 |
 | `id` | 文字列 | 施設 ID（記録の `facility_id`）。 |
-| `sources` | 配列（1件以上） | 施設の出典の一覧。1件は `url` と `retrieved_at`（取得した日時）を持つ。施設の値の `url` は、どれもこのどれかの `url` と同じ。同じ `url` と `retrieved_at` の組は1件にまとめる。 |
+| `sources` | 配列（1件以上） | 施設の出典の一覧。1件は `url` と `retrieved_at`（取得した日時）を持つ。施設の値の `url` は、どれもこのどれかの `url` と同じ。同じ `url` は1件にまとめ、`retrieved_at` は最新の取得の日時にする。 |
 | `names`、`prefectures` | 配列（1件以上） | 名前（1つ目が代表）と都県。1件は `name`（書かれたまま）と `url`。 |
 | `type` | オブジェクト | 種別。`code`（コード）と `url`。 |
 | `mountain_area` | オブジェクトか `null` | 山域。`name`（書かれたまま）と `url`。公式サイトに書かれていれば公式サイトのもの、なければ一覧のもの。`null` なら取れなかった。 |
