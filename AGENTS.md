@@ -40,14 +40,14 @@ Claude Code では `/speckit-<名前>`、Codex では `$speckit-<名前>` で呼
 | `data/src/yamagoya_data/` | CLI `yamagoya-data` のソース |
 | `data/tests/` | テスト（`unit/`、`integration/`、手で作った固定の入力の `fixtures/`） |
 
-コマンドはリポジトリのルートで実行する。
+コマンドは、mise を有効にしたシェルで、リポジトリのルートで実行する。
 
 ```bash
 mise install                              # ランタイムを入れる
 uv sync --project data                    # 依存を入れる
 uv run --project data ruff check data     # lint
 uv run --project data ruff format --check data  # format の確認
-uv run --project data ty check data       # 型検査
+uv run --project data ty check --project data  # 型検査
 uv run --project data pytest data/tests   # テスト
 ```
 
