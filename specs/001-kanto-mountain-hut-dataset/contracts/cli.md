@@ -25,7 +25,7 @@
 
 | サブコマンド | 内容 |
 |---|---|
-| `import-list --url <URL> [--model <モデル>]` | 一覧（環境省の一覧表か都県・市町村の一覧）の1ページ（HTML か PDF）を取得し、構造解析して施設ごとに候補にする（[data-model.md](../data-model.md) の「候補」）。同じ URL で同じハッシュのページを取り込み済みなら、LLM に送らずに終える。 |
+| `import-list --url <URL> [--model <モデル>]` | 一覧（環境省の一覧表か都県・市町村の一覧）の1ページ（HTML か PDF）を取得し、構造解析して施設ごとに候補にする（[data-model.md](../data-model.md) の「候補」）。同じ URL で同じハッシュのページを取り込み済みなら、LLM に送らずに終える。ハッシュが違えば、その URL から作った候補を捨て、新しい候補に置き換える（候補 ID と人が書き加えた公式サイトの URL の引き継ぎは [data-model.md](../data-model.md) の「候補」）。 |
 | `build [--resume] [--model <モデル>] [--rpm <回数>] [--output-dir <DIR>]` | 1回のバッチで、公式サイトの取得、構造解析、出力を通す（[data-model.md](../data-model.md) の「バッチ」）。`--rpm` は LLM への1分あたりの要求の上限で、既定は既定のモデルの無料枠の値（[research.md](../research.md) の3.）。データセットと収録しなかった施設の記録を、既定では作業データの置き場所の `output/` に出力する（[dataset.md](dataset.md)）。API の上限で止まったら、`--resume` で最後のバッチを続きから再開する。再開するバッチがなければ止まる。 |
 | `evaluate [--dataset-dir <DIR>] [--output <PATH>]` | 比較の一覧と `<DIR>/dataset.json`（既定は `build` の既定の出力先）で収録率を出す（SC-001）。収録数は、その `dataset.json` に施設 ID が載っているかで数える。既定の出力先は `<DIR>/evaluation.json`。比較の一覧の行の出典に規約の確認がなければ止まる（[data-model.md](../data-model.md) の「比較の一覧」）。 |
 | `schema [--output-dir <DIR>]` | 出力の JSON Schema を書き出す。既定は `data/schema/`。 |
