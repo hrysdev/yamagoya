@@ -30,6 +30,7 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
         {
           "quote": "2027年の営業期間 6月下旬〜10月下旬（11月は天候により延長）、水曜定休",
           "url": "https://hut.example.jp/",
+          "year_round": false,
           "periods": [{"start": {"year": 2027, "month": 6, "part": "late", "day": null}, "end": {"year": 2027, "month": 10, "part": "late", "day": null}}],
           "condition_ranges": [{"start": {"year": 2027, "month": 11, "part": "month", "day": null}, "end": {"year": 2027, "month": 11, "part": "month", "day": null}}],
           "closed_days": {"weekdays": ["wed"], "ranges": null, "complete": true}
@@ -60,10 +61,11 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
 
 構造解析で取り出した値は、`quote`（ページの本文からそのまま写した部分。値の文はこれだけで、整形・編集しない）と `url`（`quote` があったページの URL）を持つ。`lodging` は `available`（泊まれるかの真偽値。管理人はいるが泊まれない営業小屋は `false`）を、`business_periods` は次も持つ。
 
-- `periods`: 期間の配列。`start`・`end` は `month`（1〜12）、`year`（その端に適用される年が引用に書かれていれば数、なければ `null`、FR-010）、`part`（コード）、`day` を持つ。日が書かれていれば `part` は `day` で `day` は1〜31、そうでなければ `part` は `early`・`mid`・`late`・`month` で `day` は `null`。
+- `periods`: 期間の配列。`start`・`end` は `month`（1〜12）、`year`（その端に適用される年が引用に書かれていれば数、なければ `null`。和暦で書かれていれば西暦に直した数。FR-010）、`part`（コード）、`day` を持つ。日が書かれていれば `part` は `day` で `day` は1〜31、そうでなければ `part` は `early`・`mid`・`late`・`month` で `day` は `null`。
+- `year_round`: 通年で営業すると引用に書かれているか。期間が書かれず休業日だけが書かれていれば `true`。`true` なら `periods` は空。
 - `condition_ranges`: 条件（天候しだいの延長など）が適用される範囲（`periods` と同じ形の配列）。条件がなければ空。範囲が書かれていない条件（天候の注記など）は持たない。
 - `closed_days`: 休業日がなければ `null`。`weekdays` は曜日で表せる休業日のコードの配列（表せなければ空）、`ranges` は休業日が適用される範囲（`periods` と同じ形の配列）で、範囲が書かれていなければ `null`（期間全体に適用）、`complete` は `weekdays` が引用の休業日のすべてを表しているか（「水曜と祝日」なら `false`）。
-- 値を構造で表せなければ、`periods` を空の配列にする。
+- 値を構造で表せなければ、`year_round` を `false`、`periods` を空の配列にする。
 
 `booking_urls` の URL は、`sources` にある公式サイトのページのどれかの `a` 要素の `href` にある（[data-model.md](../data-model.md) の「引用の照合」）。予約のリンクは、どのページで見つけたかを持たず、出典と時点は `sources` からたどる。
 
