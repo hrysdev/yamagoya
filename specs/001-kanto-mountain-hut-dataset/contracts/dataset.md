@@ -49,7 +49,7 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
 | `batch_started_at` | 日時 | データセットを作ったバッチを始めた日時。 |
 | `facilities[]` | 配列 | 収録する施設。 |
 | `id` | 文字列 | 施設 ID（記録の `facility_id`）。 |
-| `sources` | 配列（1件以上） | 施設の出典の一覧。1件は `url` と `retrieved_at`（取得した日時）を持つ。施設の値の `url` は、どれもこのどれかの `url` と同じ。同じ `url` は1件にまとめ、`retrieved_at` は最新の取得の日時にする。 |
+| `sources` | 配列（1件以上） | 施設の出典の一覧。1件は `url` と `retrieved_at`（取得した日時）を持つ。施設の値の `url` は、どれもこのどれかの `url` と同じ。同じ `url` は1件にまとめ、`retrieved_at` は最新の取得の日時にする。公式サイトの URL の取得が `失敗` か `対象外`（robots.txt が届かないかエラーを返した場合を含む）の施設では、`official_site` の `url` の `retrieved_at` は、人が公式サイトと確かめた日時にする（FR-013）。 |
 | `names`、`prefectures` | 配列（1件以上） | 名前（1つ目が代表）と都県。1件は `name`（書かれたまま）と `url`。 |
 | `type` | オブジェクト | 種別。`code`（コード）と `url`。 |
 | `mountain_area` | オブジェクトか `null` | 山域。`name`（書かれたまま）と `url`。一覧に書かれたものだけを使い、公式サイトからは取らない。`null` なら取れなかった。 |
