@@ -160,6 +160,37 @@ def test_duplicate_official_site_stops(tmp_path: Path) -> None:
         storage.load_facilities(tmp_path)
 
 
+def test_duplicate_facility_id_stops(tmp_path: Path) -> None:
+    second = FACILITY_YAML.replace(
+        "https://hut.example.jp/", "https://other.example.jp/"
+    )
+    write(tmp_path / "records/facilities.yaml", FACILITY_YAML + second)
+
+    with pytest.raises(storage.RecordError, match="hut-0001"):
+        storage.load_facilities(tmp_path)
+
+
+def test_duplicate_yaml_key_stops(tmp_path: Path) -> None:
+    write(
+        tmp_path / "records/facilities.yaml",
+        FACILITY_YAML
+        + '  terms_check: {usable: false, basis: "転載禁止", checked_at: "2027-04-05T09:00:00+09:00"}\n',
+    )
+
+    with pytest.raises(storage.RecordError, match="terms_check"):
+        storage.load_facilities(tmp_path)
+
+
+def test_empty_string_stops(tmp_path: Path) -> None:
+    write(
+        tmp_path / "records/facilities.yaml",
+        FACILITY_YAML.replace('basis: "利用規約に禁止の記載なし"', 'basis: ""'),
+    )
+
+    with pytest.raises(storage.RecordError, match="basis"):
+        storage.load_facilities(tmp_path)
+
+
 def test_naive_datetime_is_rejected(tmp_path: Path) -> None:
     naive = FACILITY_YAML.replace(
         'confirmed_at: "2027-04-05T09:00:00+09:00"',
@@ -219,6 +250,18 @@ def test_json_lines_missing_required_field_stops(tmp_path: Path) -> None:
     write(path, '{"fetch_id": "fetch-0001", "facility_id": "hut-0001"}\n')
 
     with pytest.raises(storage.RecordError, match="url"):
+        storage.read_jsonl(path, Fetch)
+
+
+def test_successful_fetch_without_body_stops(tmp_path: Path) -> None:
+    path = tmp_path / "runs/b/fetches.jsonl"
+    write(
+        path,
+        '{"fetch_id": "fetch-0001", "facility_id": "hut-0001", "url": "https://hut.example.jp/",'
+        ' "fetched_at": "2027-04-05T09:00:00+09:00", "result": "success"}\n',
+    )
+
+    with pytest.raises(storage.RecordError, match="raw_path"):
         storage.read_jsonl(path, Fetch)
 
 

@@ -1,19 +1,20 @@
 """記録の型（data-model.md の「キーとコード」）。"""
 
 from enum import StrEnum
+from typing import Self
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 
 class Record(BaseModel):
     """記録の共通の設定。
 
     知らない項目は止める。人が書く YAML の綴り違い（`permanantly_closed` など）を黙って
-    捨てると、廃業などの記録が効かなくなる。LLM の応答の値も、知らない項目を持つ応答を
-    形に合わない応答としてやり直す。
+    捨てると、廃業などの記録が効かなくなる。値がないことは null で表すので、空の文字列も
+    欠けた項目として止める。
     """
 
-    model_config = ConfigDict(frozen=True, extra="forbid")
+    model_config = ConfigDict(frozen=True, extra="forbid", str_min_length=1)
 
 
 class FacilityTypeCode(StrEnum):
@@ -107,3 +108,11 @@ class Fetch(Record):
     result: FetchResult
     final_url: str | None = None
     raw_path: str | None = None
+
+    @model_validator(mode="after")
+    def _success_has_body(self) -> Self:
+        if self.result is FetchResult.SUCCESS and not (
+            self.final_url and self.raw_path
+        ):
+            raise ValueError("成功した取得は final_url と raw_path を持つ")
+        return self
