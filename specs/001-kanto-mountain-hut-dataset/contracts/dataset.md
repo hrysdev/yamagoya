@@ -57,7 +57,7 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
 | `closed_url` | 文字列か `null` | 休業と書かれた公式サイトのページの URL（[data-model.md](../data-model.md) の「休業の状態」）。休業でなければ `null`。 |
 | `official_site` | 文字列 | 公式サイトの URL。出典は `sources` の同じ `url`。 |
 | `business_periods`、`lodging` | 配列 | 構造解析で取り出した値。空なら取れなかった。 |
-| `booking_urls` | 文字列の配列 | 予約のリンクの URL。空なら取れなかった。 |
+| `booking_urls` | 文字列の配列 | 予約のリンクの URL（`http` か `https`。予約の方法を案内するページへのリンクを含み、`mailto:`・`tel:` は含まない）。空なら取れなかった。 |
 
 構造解析で取り出した値は、`quote`（ページの本文からそのまま写した部分。値の文はこれだけで、整形・編集しない）と `url`（`quote` があったページの URL）を持つ。`lodging` は `available`（泊まれるかの真偽値。管理人はいるが泊まれない営業小屋は `false`）を、`business_periods` は次も持つ。
 
