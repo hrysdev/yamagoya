@@ -51,8 +51,8 @@ JSON の形は `data/schema/` の JSON Schema で検証できる。キーと決�
 | `sources` | 配列（1件以上） | 施設の出典の一覧。1件は `url` と `retrieved_at`（取得した日時）を持つ。施設の値の `url` は、どれもこのどれかの `url` と同じ。同じ `url` は1件にまとめ、`retrieved_at` は最新の取得の日時にする。 |
 | `names`、`prefectures` | 配列（1件以上） | 名前（1つ目が代表）と都県。1件は `name`（書かれたまま）と `url`。 |
 | `type` | オブジェクト | 種別。`code`（コード）と `url`。 |
-| `mountain_area` | オブジェクトか `null` | 山域。`name`（書かれたまま）と `url`。公式サイトに書かれていれば公式サイトのもの、なければ一覧のもの。`null` なら取れなかった。 |
-| `position` | オブジェクトか `null` | 位置。`lat`・`lon`（10進の度の数。度分秒で書かれた位置は10進の度に直したもの）と `url`。山域と同じく公式サイトのものを優先する。`null` なら取れなかった。 |
+| `mountain_area` | オブジェクトか `null` | 山域。`name`（書かれたまま）と `url`。一覧に書かれたものだけを使い、公式サイトからは取らない。`null` なら取れなかった。 |
+| `position` | オブジェクトか `null` | 位置。`lat`・`lon`（10進の度の数。度分秒で書かれた位置は10進の度に直したもの）と `url`。公式サイトに書かれていれば公式サイトのもの、なければ一覧のもの。`null` なら取れなかった。 |
 | `closed_url` | 文字列か `null` | 休業と書かれた公式サイトのページの URL（[data-model.md](../data-model.md) の「休業の状態」）。休業でなければ `null`。 |
 | `official_site` | 文字列 | 公式サイトの URL。出典は `sources` の同じ `url`。 |
 | `business_periods`、`lodging` | 配列 | 構造解析で取り出した値。空なら取れなかった。 |
