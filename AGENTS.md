@@ -30,6 +30,27 @@ Claude Code では `/speckit-<名前>`、Codex では `$speckit-<名前>` で呼
 
 依存の更新は Dependabot で行う。依存のマニフェスト（`pyproject.toml`、`package.json`）や GitHub Actions のワークフローを初めて追加する PR で、同じ PR で `.github/dependabot.yml` にそのエコシステムを追加する。
 
+## ディレクトリ構成とコマンド
+
+| パス | 内容 |
+|---|---|
+| `mise.toml` | ランタイム（Python、uv）の版 |
+| `specs/` | 設計書 |
+| `data/` | Python のデータ処理（scope `data`）。自分の `pyproject.toml` と `uv.lock` を持つ uv のプロジェクト |
+| `data/src/yamagoya_data/` | CLI `yamagoya-data` のソース |
+| `data/tests/` | テスト（`unit/`、`integration/`、手で作った固定の入力の `fixtures/`） |
+
+コマンドはリポジトリのルートで実行する。
+
+```bash
+mise install                              # ランタイムを入れる
+uv sync --project data                    # 依存を入れる
+uv run --project data ruff check data     # lint
+uv run --project data ruff format --check data  # format の確認
+uv run --project data ty check data       # 型検査
+uv run --project data pytest data/tests   # テスト
+```
+
 ## 文書
 
 `README.md` は [Standard Readme](https://github.com/RichardLitt/standard-readme/blob/main/spec.md) の仕様に従う。仕様の節だけを使い、独自の節は作らない。本文は日本語で書く。見出しは、仕様の例外として、翻訳せずに仕様の英語の名前のままにする。冒頭の短い説明は、GitHub のリポジトリの Description と同じにする。
