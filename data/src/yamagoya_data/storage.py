@@ -1,7 +1,5 @@
 """記録と原文の読み書き（contracts/cli.md の記録のパス）。"""
 
-import os
-import tempfile
 from collections import Counter
 from collections.abc import Iterable
 from pathlib import Path
@@ -26,7 +24,12 @@ class _UniqueKeyLoader(yaml.SafeLoader):
     """同じキーが2つある対応を止める。safe_load は黙って後ろの値を使う。"""
 
     def construct_mapping(self, node: yaml.MappingNode, deep: bool = False) -> dict:
-        keys = [self.construct_object(key, deep=deep) for key, _ in node.value]
+        # マージキー `<<` は、マージした値を上書きする書き方なので数えない。
+        keys = [
+            self.construct_object(key, deep=deep)
+            for key, _ in node.value
+            if key.tag != "tag:yaml.org,2002:merge"
+        ]
         if duplicated := sorted({str(key) for key in keys if keys.count(key) > 1}):
             raise ConstructorError(
                 None,
@@ -64,12 +67,11 @@ def write_records(path: Path, records: Iterable[BaseModel]) -> None:
     """人が書く YAML の記録を書く。途中で落ちても元の記録を残すよう、書き終えてから置き換える。"""
     path.parent.mkdir(parents=True, exist_ok=True)
     data = [record.model_dump(mode="json") for record in records]
-    text = yaml.safe_dump(data, allow_unicode=True, sort_keys=False)
-    with tempfile.NamedTemporaryFile(
-        "w", encoding="utf-8", dir=path.parent, suffix=".tmp", delete=False
-    ) as file:
-        file.write(text)
-    os.replace(file.name, path)
+    temporary = path.with_name(f"{path.name}.tmp")
+    temporary.write_text(
+        yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8"
+    )
+    temporary.replace(path)
 
 
 def load_source_terms_checks(data_dir: Path) -> list[SourceTermsCheck]:

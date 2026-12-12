@@ -181,6 +181,22 @@ def test_duplicate_yaml_key_stops(tmp_path: Path) -> None:
         storage.load_facilities(tmp_path)
 
 
+def test_yaml_merge_key_is_not_a_duplicate(tmp_path: Path) -> None:
+    write(
+        tmp_path / "records/source_terms_checks.yaml",
+        """\
+        - &base {site: "a.example.jp", terms: "https://a.example.jp/terms", basis: "禁止の記載なし", usable: true, checked_at: "2027-04-05T09:00:00+09:00"}
+        - <<: *base
+          site: "b.example.jp"
+        """,
+    )
+
+    assert [check.site for check in storage.load_source_terms_checks(tmp_path)] == [
+        "a.example.jp",
+        "b.example.jp",
+    ]
+
+
 def test_empty_string_stops(tmp_path: Path) -> None:
     write(
         tmp_path / "records/facilities.yaml",

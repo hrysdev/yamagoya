@@ -111,8 +111,9 @@ class Fetch(Record):
 
     @model_validator(mode="after")
     def _success_has_body(self) -> Self:
-        if self.result is FetchResult.SUCCESS and not (
-            self.final_url and self.raw_path
-        ):
-            raise ValueError("成功した取得は final_url と raw_path を持つ")
+        present = {self.final_url is not None, self.raw_path is not None}
+        if present != {self.result is FetchResult.SUCCESS}:
+            raise ValueError(
+                "final_url と raw_path は、成功した取得だけが持ち、必ず持つ"
+            )
         return self
