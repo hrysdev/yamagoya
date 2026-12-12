@@ -108,7 +108,7 @@ US1 の山域と位置は、一覧の候補の値だけで出す。山域は US2
 
 - [ ] T036 [P] [US2] 構造解析の記録（data-model.md の 構造解析の記録.施設 ID、構造解析の記録.解析したか、構造解析の記録.引用、構造解析の記録.ページ、構造解析の記録.休業する年、構造解析の記録.予約のリンクの URL、構造解析の記録.緯度・経度、構造解析の記録.泊まれるか、構造解析の記録.営業期間の構造、構造解析の記録の項目の休業の情報と位置）の型と、出力の `dataset.json` の施設に加える FR-005 の項目（`business_periods`、`lodging`、`official_site`、`booking_urls`。`condition_ranges` と `closed_days` の形は contracts/dataset.md）と `closed_url` の型を `data/src/yamagoya_data/models.py` に加える
 - [ ] T037 [P] [US2] 公式サイトの範囲のリンクのたどり（幅優先、フラグメントの除去、ページでない拡張子・クエリ付き・`.cgi` のリンクの除外、すでに取得した URL の除外、別のページの `失敗` での継続、`成功` 30件まで）を、HTML の `a` 要素を selectolax で読んで `data/src/yamagoya_data/fetcher.py` に加える（data-model.md の「取得の記録」）
-- [ ] T038 [US2] 公式サイトの構造解析を `data/src/yamagoya_data/extraction.py` に加える: 全ページの本文を、電話番号とメールアドレスを伏せてページの URL 付きで、FR-005 の項目・休業の情報・位置の JSON Schema（山域を含めない）で LLM に1回送る（data-model.md の「構造解析の記録」）
+- [ ] T038 [US2] 公式サイトの構造解析を `data/src/yamagoya_data/extraction.py` に加える: 全ページの本文を、電話番号とメールアドレスを伏せてページの URL 付きで、FR-005 の項目・休業の情報・位置の JSON Schema（山域を含めない）で、休業の情報を施設が長く営業しないことを書いた文（年が書かれた文か「休業中」と明示した文）に限り、定休日・悪天候による休み・臨時の休みを含めないよう指示して、LLM に1回送る（data-model.md の「構造解析の記録」）
 - [ ] T039 [US2] バッチで、ホストごとの並行で施設ごとに公式サイトの範囲を取得してから構造解析し、取得の記録と構造解析の記録をバッチごとに書き、公式サイトの URL の取得が `失敗` か `対象外` の施設は `見送り` の記録を残して続け、`--resume` で最後のバッチを続ける処理と、構造解析の値から FR-005 の項目（公式サイトの項目の出典は FR-013 の例外を含む）と休業のページと位置（公式サイトを優先し、10進の度に直す）を作り、施設の出典の一覧に加えて `dataset.json` に書き出す処理を `data/src/yamagoya_data/build.py` に加える（data-model.md の「バッチ」、「休業の状態」、「値の決め方」）
 - [ ] T040 [US2] `build` に `--resume`・`--model <モデル>`・`--rpm <回数>` を加え、`GEMINI_API_KEY` を記録にも出力にも書かない処理を `data/src/yamagoya_data/cli.py` に加え、`--resume`・`--model`・`--rpm` を `AGENTS.md` に加える（contracts/cli.md）
 - [ ] T041 [US2] `schema` で `data/schema/` の JSON Schema を作り直してコミットする
